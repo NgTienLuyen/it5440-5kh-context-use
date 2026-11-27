@@ -1,0 +1,3 @@
+# Lõi chạy được chỉ với thư viện chuẩn Python >= 3.9. Gói dưới đây là tùy chọn.
+matplotlib>=3.5   # vẽ hình trong `analyze` (không có thì bỏ qua hình, vẫn xuất CSV/Markdown)
+# tiktoken        # tùy chọn: token_counter = "tiktoken" (chỉ đúng cho họ mô hình OpenAI, không đúng cho Qwen/Llama)

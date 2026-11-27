@@ -1,0 +1,9 @@
+{
+  "_source": "Bảng 1 của Štorek và cộng sự (arXiv:2505.13353v5), độ chính xác (%) KHÔNG có hàm gây nhiễu. Đã đối chiếu với văn bản Bảng 1 trong bản PDF v5 (đọc ngày 12/11/2026).",
+  "Codestral 22B":       {"CRUXEval-I": 44.62, "CRUXEval-O": 50.38, "SemTrace": 23.25},
+  "GPT-4.1":             {"CRUXEval-I": 79.00, "CRUXEval-O": 77.00, "SemTrace": 100.00},
+  "DeepSeek Coder V2":   {"CRUXEval-I": 36.50, "CRUXEval-O": 54.00, "SemTrace": 96.00},
+  "Gemma 3 27B":         {"CRUXEval-I": 50.62, "CRUXEval-O": 25.87, "SemTrace": 12.25},
+  "Llama 3.3 70B":       {"CRUXEval-I": 18.25, "CRUXEval-O": 56.75, "SemTrace": 87.12},
+  "Qwen 2.5 Coder 32B":  {"CRUXEval-I": 45.50, "CRUXEval-O": 61.75, "SemTrace": 85.25}
+}

@@ -1,0 +1,24 @@
+{
+  "group": "replication",
+  "builds": [
+    {
+      "name": "d1_digits2",
+      "dataset": "d1",
+      "n": 200,
+      "params": {
+        "digits": 2,
+        "pool_tokens": 1000
+      },
+      "out": "data/{split}/d1_digits2.jsonl"
+    },
+    {
+      "name": "d3_crux_rep",
+      "dataset": "d3",
+      "n": 200,
+      "params": {
+        "pool_tokens": 1000
+      },
+      "out": "data/{split}/d3_crux_rep.jsonl"
+    }
+  ]
+}

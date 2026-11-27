@@ -1,0 +1,46 @@
+10:22:31 == 1. Dữ liệu
+10:22:32 == 2. Phần cứng
+10:22:32    python                       3.14.6
+10:22:32    platform                     macOS-26.5.1-arm64-arm-64bit-Mach-O
+10:22:32    machine                      arm64
+10:22:32    hw.model                     Mac16,7
+10:22:32    machdep.cpu.brand_string     Apple M4 Pro
+10:22:32    hw.memsize                   51539607552
+10:22:32    hw.ncpu                      14
+10:22:32    hw.perflevel0.physicalcpu    10
+10:22:32    hw.perflevel1.physicalcpu    4
+10:22:32    memory_gb                    48.0
+10:22:32    Chipset Model                Apple M4 Pro
+10:22:32    Total Number of Cores        20
+10:22:32    Metal Support                Metal 4
+10:22:32    macos                        26.5.1
+10:22:32    power_source                 Now drawing from 'AC Power'
+10:22:32    lowpowermode                 ?
+10:22:32    disk_free_gb                 178.4
+10:22:32    runner                       m4-run-1
+10:22:32    data_version                 m4-v1
+10:22:32 == 3. Ollama
+10:22:32    version 0.40.16
+10:22:32    qwen2.5-coder:7b       OK
+10:22:32    qwen2.5-coder:14b      OK
+10:22:32    qwen2.5-coder:3b       OK
+10:22:32    gemma3:12b             THIẾU  -> ollama pull gemma3:12b (tuỳ chọn)
+10:22:32 == 4. Đo tốc độ (2 truy vấn mỗi mô hình, mục 59 ngoài tập chính)
+10:22:39    qwen2.5-coder:7b       C0      in   407 tok (ước  460) | out  199 tok |   7.4s | đáp án 2244 / đúng 2154
+10:23:09    qwen2.5-coder:7b       C1@0.5  in  3691 tok (ước 3693) | out 1024 tok |  29.2s | đáp án None / đúng 2154  (chạm giới hạn)
+10:23:09    qwen2.5-coder:7b       đọc 465 tok/s | sinh 50.0 tok/s
+10:23:24    qwen2.5-coder:14b      C0      in   407 tok (ước  460) | out  315 tok |  15.3s | đáp án 2154 / đúng 2154
+10:23:50    qwen2.5-coder:14b      C1@0.5  in  3691 tok (ước 3693) | out  251 tok |  26.6s | đáp án 1506 / đúng 2154
+10:23:50    qwen2.5-coder:14b      đọc 225 tok/s | sinh 25.5 tok/s
+10:23:52    qwen2.5-coder:3b       C0      in   407 tok (ước  460) | out   25 tok |   2.0s | đáp án 1000 / đúng 2154
+10:23:56    qwen2.5-coder:3b       C1@0.5  in  3691 tok (ước 3693) | out    5 tok |   3.7s | đáp án UNKNOWN / đúng 2154
+10:23:56    qwen2.5-coder:3b       đọc 1008 tok/s | sinh 85.5 tok/s
+10:23:56 == 5. Lịch dự kiến (hạn 4.5 giờ)
+10:23:56    P1  A qwen2.5-coder:7b     40 mục x  75s =    50 phút (trần  65) | cộng dồn    50 phút | OK
+10:23:56    P2  A qwen2.5-coder:14b    40 mục x 123s =    82 phút (trần 120) | cộng dồn   132 phút | OK
+10:23:56    P3  B qwen2.5-coder:7b     40 mục x  61s =    41 phút (trần  50) | cộng dồn   172 phút | OK
+10:23:56    P4  A qwen2.5-coder:3b     40 mục x  34s =    22 phút (trần  35) | cộng dồn   195 phút | OK
+10:23:56    X1  B qwen2.5-coder:14b    40 mục x  94s =    63 phút (trần  75) | cộng dồn   257 phút | OK  [thưởng]
+10:23:56    X2  A gemma3:12b           40 mục x 126s =    84 phút (trần  90) | cộng dồn   257 phút | bỏ qua (chưa pull)  [thưởng]
+10:23:56    X3  A qwen2.5-coder:7b     20 mục x  75s =    25 phút (trần  30) | cộng dồn   282 phút | một phần  [thưởng]
+10:23:56 SẴN SÀNG. Chạy: caffeinate -dims python3 run_pilot.py run --hours 4.5

@@ -1,0 +1,54 @@
+{
+  "group": "main",
+  "builds": [
+    {
+      "name": "d2_main",
+      "dataset": "d2",
+      "n": 200,
+      "params": {
+        "k": [
+          3,
+          5
+        ],
+        "depth": [
+          1,
+          2
+        ],
+        "m": 3,
+        "branch": true,
+        "noise_mix": 0.5,
+        "pool_tokens": 17500
+      },
+      "out": "data/{split}/d2_main.jsonl"
+    },
+    {
+      "name": "d1_digits3",
+      "dataset": "d1",
+      "n": 200,
+      "params": {
+        "digits": 3,
+        "pool_tokens": 17500
+      },
+      "out": "data/{split}/d1_digits3.jsonl"
+    },
+    {
+      "name": "d1_digits4",
+      "dataset": "d1",
+      "n": 200,
+      "params": {
+        "digits": 4,
+        "pool_tokens": 17500
+      },
+      "out": "data/{split}/d1_digits4.jsonl"
+    },
+    {
+      "name": "d3_crux",
+      "dataset": "d3",
+      "n": 200,
+      "params": {
+        "pool_tokens": 17500
+      },
+      "out": "data/{split}/d3_crux.jsonl"
+    }
+  ]
+}

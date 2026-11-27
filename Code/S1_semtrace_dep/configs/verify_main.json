@@ -1,0 +1,23 @@
+{
+  "_note": "Chạy sau run_main_p0; mặc định kiểm chứng dự đoán C1 ở giữa, L=16k, cho một mô hình.",
+  "name": "main",
+  "base_run_cfg": "configs/run_main_p0.json",
+  "model_tag": "qwen7b",
+  "source": {
+    "task_name": "d2_main",
+    "cond": "C1",
+    "L": 16000,
+    "pos": 0.5
+  },
+  "verify_context": "C3",
+  "methods": [
+    "exec",
+    "judge",
+    "sc"
+  ],
+  "max_retries": 2,
+  "sc_k": 5,
+  "sc_temperature": 0.7,
+  "n_max": 200,
+  "exec_timeout_s": 10
+}

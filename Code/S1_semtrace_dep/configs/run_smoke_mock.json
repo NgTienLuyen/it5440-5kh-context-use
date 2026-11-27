@@ -1,0 +1,91 @@
+{
+  "_note": "Kiểm thử đường ống bằng mô hình GIẢ LẬP. Không phải kết quả thật.",
+  "run_name": "smoke_mock",
+  "split": "dev",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "embedder": {
+    "kind": "hashing"
+  },
+  "models": [
+    {
+      "tag": "mockU",
+      "backend": "mock",
+      "model": "mock-u-shape",
+      "profile": "u_shape",
+      "temperature": 0,
+      "seed": 1,
+      "max_out": 512,
+      "mode": "cot",
+      "workers": 1
+    }
+  ],
+  "tasks": [
+    {
+      "name": "d2_main",
+      "dataset": "d2",
+      "data": "data/dev/d2_smoke.jsonl",
+      "task": "output",
+      "n": 12,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4a",
+        "C4b"
+      ],
+      "lengths": [
+        4000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d1_sem4",
+      "dataset": "d1",
+      "data": "data/dev/d1_smoke.jsonl",
+      "task": "output",
+      "n": 10,
+      "conditions": [
+        "C1"
+      ],
+      "lengths": [
+        4000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d1_lex4",
+      "dataset": "d1",
+      "data": "data/dev/d1_smoke.jsonl",
+      "task": "retrieval",
+      "n": 10,
+      "conditions": [
+        "C1"
+      ],
+      "lengths": [
+        4000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

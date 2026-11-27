@@ -1,0 +1,4 @@
+# keep LF everywhere so data/manifest.json SHA-256 checks pass on every OS
+* text=auto eol=lf
+data/** -text
+results/** -text

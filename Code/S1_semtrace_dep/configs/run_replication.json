@@ -1,0 +1,69 @@
+{
+  "_note": "Kiểm tra tái lập số liệu cơ sở của [2] (II.11.1): không có hàm gây nhiễu (C0), SemTrace 2 chữ số theo khoảng [-100,99] của [2] và CRUXEval-O, khuôn lời nhắc dạng assertion, trả lời trực tiếp. 'reference_model' ánh xạ tới khóa trong data/reference/storek_table1.json.",
+  "run_name": "replication",
+  "split": "dev",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "models": [
+    {
+      "tag": "qwen7b_direct",
+      "backend": "openai",
+      "model": "qwen2.5-coder-7b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 4096,
+      "max_out": 256,
+      "temperature": 0,
+      "seed": 1,
+      "mode": "direct",
+      "workers": 1,
+      "reference_model": "Qwen 2.5 Coder 32B",
+      "_warn": "7B không cùng cỡ với 32B của [2]: chỉ là kiểm tra khả thi, không phải tái lập đúng nghĩa. Đổi model sang đúng mô hình/cỡ của [2] để tái lập.",
+      "_lmstudio": "Máy chủ cục bộ LM Studio. Phải TẢI mô hình với Context Length >= num_ctx (chương trình không gửi num_ctx được)."
+    }
+  ],
+  "tasks": [
+    {
+      "name": "rep_semtrace",
+      "dataset": "d1",
+      "data": "data/dev/d1_digits2.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C0"
+      ],
+      "lengths": [
+        0
+      ],
+      "positions": [
+        0.5
+      ],
+      "style": "assertion",
+      "reference_column": "SemTrace"
+    },
+    {
+      "name": "rep_cruxeval_o",
+      "dataset": "d3",
+      "data": "data/dev/d3_crux_rep.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C0"
+      ],
+      "lengths": [
+        0
+      ],
+      "positions": [
+        0.5
+      ],
+      "style": "assertion",
+      "reference_column": "CRUXEval-O"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "group": "smoke",
+  "builds": [
+    {
+      "name": "d2_smoke",
+      "dataset": "d2",
+      "n": 12,
+      "params": {
+        "k": 3,
+        "depth": 2,
+        "m": 2,
+        "branch": true,
+        "pool_tokens": 5000
+      },
+      "out": "data/{split}/d2_smoke.jsonl"
+    },
+    {
+      "name": "d1_smoke",
+      "dataset": "d1",
+      "n": 10,
+      "params": {
+        "digits": 4,
+        "pool_tokens": 5000
+      },
+      "out": "data/{split}/d1_smoke.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "version": "m4-v1",
+  "seed": 20261116,
+  "n_items": {
+    "A": 60,
+    "B": 40
+  },
+  "conditions": {
+    "A": [
+      "C0",
+      "C1@0.0",
+      "C1@0.5",
+      "C1@1.0"
+    ],
+    "B": [
+      "C0",
+      "C3ref",
+      "C3call",
+      "C1@0.5"
+    ]
+  },
+  "chars_per_token": 2.3,
+  "target_prompt_tokens": 3650,
+  "est_prompt_tokens": {
+    "A/C0": {
+      "mean": 426,
+      "min": 392,
+      "max": 460
+    },
+    "A/C1@0.0": {
+      "mean": 3701,
+      "min": 3650,
+      "max": 3803
+    },
+    "A/C1@0.5": {
+      "mean": 3701,
+      "min": 3650,
+      "max": 3803
+    },
+    "A/C1@1.0": {
+      "mean": 3701,
+      "min": 3650,
+      "max": 3803
+    },
+    "B/C0": {
+      "mean": 466,
+      "min": 447,
+      "max": 486
+    },
+    "B/C3ref": {
+      "mean": 466,
+      "min": 447,
+      "max": 486
+    },
+    "B/C3call": {
+      "mean": 373,
+      "min": 355,
+      "max": 391
+    },
+    "B/C1@0.5": {
+      "mean": 3705,
+      "min": 3650,
+      "max": 3854
+    }
+  },
+  "checks": {
+    "A_c3call_exact": "180/180",
+    "B_c3call_missing_evidence": "40/40",
+    "B_c3call_raises_NameError": "40/40",
+    "B_c3ref_exact": "40/40",
+    "A_k": {
+      "2": 30,
+      "3": 30
+    },
+    "B_kind": {
+      "dispatch": 20,
+      "callback": 20
+    }
+  },
+  "sha256": {
+    "items.jsonl": "c3a6ddbdd9f242d33860fb041156b83bfa80fb9839b72cdefa60cadb5bf3860a",
+    "prompts.jsonl": "13e305d9b75a35740240c717d06a0c324f31071cd49755aaeaa0141cbcaa3f92",
+    "../prereg.json": "b17f7a10ab0b99811daf88bc1b028e8d4135d75c781e8936002e08e87214da73"
+  }
+}

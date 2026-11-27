@@ -1,0 +1,19 @@
+{
+  "group": "pilot",
+  "builds": [
+    {
+      "name": "d2_pilot",
+      "dataset": "d2",
+      "n": 50,
+      "params": {
+        "k": 3,
+        "depth": 2,
+        "m": 2,
+        "branch": true,
+        "noise_mix": 0.5,
+        "pool_tokens": 4500
+      },
+      "out": "data/{split}/d2_pilot.jsonl"
+    }
+  ]
+}

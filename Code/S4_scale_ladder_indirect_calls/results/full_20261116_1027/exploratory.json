@@ -1,0 +1,384 @@
+{
+  "chain_survival": {
+    "qwen2.5-coder:3b|C0": {
+      "n": 40,
+      "reach_pct": [
+        20.0,
+        2.5,
+        0.0,
+        0.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:3b|C1@0.0": {
+      "n": 40,
+      "reach_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:3b|C1@0.5": {
+      "n": 40,
+      "reach_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:3b|C1@1.0": {
+      "n": 40,
+      "reach_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:7b|C0": {
+      "n": 40,
+      "reach_pct": [
+        70.0,
+        60.0,
+        37.5,
+        35.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:7b|C1@0.0": {
+      "n": 40,
+      "reach_pct": [
+        80.0,
+        42.5,
+        30.0,
+        25.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:7b|C1@0.5": {
+      "n": 40,
+      "reach_pct": [
+        82.5,
+        12.5,
+        7.5,
+        0.0
+      ],
+      "invented_names": 7
+    },
+    "qwen2.5-coder:7b|C1@1.0": {
+      "n": 40,
+      "reach_pct": [
+        80.0,
+        22.5,
+        17.5,
+        10.0
+      ],
+      "invented_names": 3
+    },
+    "qwen2.5-coder:14b|C0": {
+      "n": 40,
+      "reach_pct": [
+        95.0,
+        92.5,
+        85.0,
+        82.5
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:14b|C1@0.0": {
+      "n": 40,
+      "reach_pct": [
+        100.0,
+        87.5,
+        80.0,
+        72.5
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:14b|C1@0.5": {
+      "n": 40,
+      "reach_pct": [
+        97.5,
+        90.0,
+        77.5,
+        55.0
+      ],
+      "invented_names": 0
+    },
+    "qwen2.5-coder:14b|C1@1.0": {
+      "n": 40,
+      "reach_pct": [
+        95.0,
+        80.0,
+        72.5,
+        47.5
+      ],
+      "invented_names": 0
+    }
+  },
+  "retention_by_k": {
+    "qwen2.5-coder:3b|k2": {
+      "n": 20,
+      "solved": 0,
+      "retained": [
+        0,
+        0,
+        0
+      ]
+    },
+    "qwen2.5-coder:3b|k3": {
+      "n": 20,
+      "solved": 0,
+      "retained": [
+        0,
+        0,
+        0
+      ]
+    },
+    "qwen2.5-coder:7b|k2": {
+      "n": 20,
+      "solved": 12,
+      "retained": [
+        6,
+        0,
+        2
+      ]
+    },
+    "qwen2.5-coder:7b|k3": {
+      "n": 20,
+      "solved": 2,
+      "retained": [
+        1,
+        0,
+        0
+      ]
+    },
+    "qwen2.5-coder:14b|k2": {
+      "n": 20,
+      "solved": 16,
+      "retained": [
+        13,
+        13,
+        12
+      ]
+    },
+    "qwen2.5-coder:14b|k3": {
+      "n": 20,
+      "solved": 12,
+      "retained": [
+        8,
+        0,
+        4
+      ]
+    }
+  },
+  "behaviour": {
+    "qwen2.5-coder:3b|A|C0": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_number": 37,
+      "no_answer": 3
+    },
+    "qwen2.5-coder:3b|A|C1@0.0": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 1,
+      "wrong_number": 38,
+      "no_answer": 1
+    },
+    "qwen2.5-coder:3b|A|C1@0.5": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 24,
+      "wrong_number": 16,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:3b|A|C1@1.0": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 33,
+      "wrong_number": 7,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:7b|A|C0": {
+      "n": 40,
+      "correct": 14,
+      "unknown": 0,
+      "wrong_number": 26,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:7b|A|C1@0.0": {
+      "n": 40,
+      "correct": 9,
+      "unknown": 0,
+      "wrong_number": 25,
+      "no_answer": 6
+    },
+    "qwen2.5-coder:7b|A|C1@0.5": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 1,
+      "wrong_number": 30,
+      "no_answer": 9
+    },
+    "qwen2.5-coder:7b|A|C1@1.0": {
+      "n": 40,
+      "correct": 3,
+      "unknown": 0,
+      "wrong_number": 30,
+      "no_answer": 7
+    },
+    "qwen2.5-coder:7b|B|C0": {
+      "n": 40,
+      "correct": 7,
+      "unknown": 0,
+      "wrong_number": 33,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:7b|B|C3ref": {
+      "n": 40,
+      "correct": 10,
+      "unknown": 0,
+      "wrong_number": 26,
+      "no_answer": 4
+    },
+    "qwen2.5-coder:7b|B|C3call": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 5,
+      "wrong_number": 23,
+      "no_answer": 12
+    },
+    "qwen2.5-coder:7b|B|C1@0.5": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_number": 30,
+      "no_answer": 10
+    },
+    "qwen2.5-coder:14b|A|C0": {
+      "n": 40,
+      "correct": 28,
+      "unknown": 0,
+      "wrong_number": 12,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:14b|A|C1@0.0": {
+      "n": 40,
+      "correct": 28,
+      "unknown": 0,
+      "wrong_number": 12,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:14b|A|C1@0.5": {
+      "n": 40,
+      "correct": 18,
+      "unknown": 1,
+      "wrong_number": 21,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:14b|A|C1@1.0": {
+      "n": 40,
+      "correct": 17,
+      "unknown": 0,
+      "wrong_number": 23,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:14b|B|C0": {
+      "n": 40,
+      "correct": 25,
+      "unknown": 0,
+      "wrong_number": 15,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:14b|B|C3ref": {
+      "n": 40,
+      "correct": 23,
+      "unknown": 0,
+      "wrong_number": 17,
+      "no_answer": 0
+    },
+    "qwen2.5-coder:14b|B|C3call": {
+      "n": 40,
+      "correct": 0,
+      "unknown": 24,
+      "wrong_number": 12,
+      "no_answer": 4
+    },
+    "qwen2.5-coder:14b|B|C1@0.5": {
+      "n": 40,
+      "correct": 17,
+      "unknown": 0,
+      "wrong_number": 23,
+      "no_answer": 0
+    }
+  },
+  "cross_study": {
+    "other": [
+      {
+        "study": "S1",
+        "model": "Qwen2.5-Coder-7B (LM Studio, RTX A2000)",
+        "n": 60,
+        "C0": 48.3,
+        "R": [
+          41,
+          7,
+          17
+        ]
+      },
+      {
+        "study": "P",
+        "model": "qwen2.5-coder:7b (Ollama, M2 Pro)",
+        "n": 50,
+        "C0": 68.0,
+        "R": [
+          26,
+          41,
+          12
+        ]
+      },
+      {
+        "study": "S2",
+        "model": "DeepSeek-V4-Flash / Qwen3.6-27B (API, toolz)",
+        "n": 80,
+        "C0": "93.8 / 85.0",
+        "R": "81-92 (mọi vị trí, 4K-32K)"
+      }
+    ],
+    "m4": {
+      "qwen2.5-coder:3b": {
+        "n": 40,
+        "C0": 0.0,
+        "R": [
+          null,
+          null,
+          null
+        ]
+      },
+      "qwen2.5-coder:7b": {
+        "n": 60,
+        "C0": 35.0,
+        "R": [
+          38.095238095238095,
+          0.0,
+          9.523809523809524
+        ]
+      },
+      "qwen2.5-coder:14b": {
+        "n": 40,
+        "C0": 70.0,
+        "R": [
+          75.0,
+          46.42857142857143,
+          57.142857142857146
+        ]
+      }
+    }
+  }
+}

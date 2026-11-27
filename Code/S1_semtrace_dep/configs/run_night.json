@@ -1,0 +1,54 @@
+{
+  "_note": "Chạy qua đêm (khám phá, split dev, chưa đóng băng): C0, C1 ở ba vị trí, C3; L=3500; 48 mục = 240 truy vấn. Dữ liệu data/dev/d2_night.jsonl sinh từ mức khó đã chọn sau hiệu chỉnh. Chưa gồm C2 và C4a (tốn thời gian hơn). Chạy từng mục một nên dừng giữa chừng (Ctrl+C) vẫn cho dữ liệu ghép cặp; chạy lại cùng lệnh sẽ tiếp tục.",
+  "run_name": "night_qwen7b",
+  "split": "dev",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "embedder": {
+    "kind": "hashing"
+  },
+  "models": [
+    {
+      "tag": "qwen7b",
+      "backend": "openai",
+      "model": "qwen2.5-coder-7b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 8192,
+      "max_out": 3072,
+      "temperature": 0,
+      "seed": 2,
+      "mode": "cot",
+      "workers": 1,
+      "_lmstudio": "Phải TẢI mô hình với Context Length >= num_ctx (8192)."
+    }
+  ],
+  "tasks": [
+    {
+      "name": "d2_night",
+      "dataset": "d2",
+      "data": "data/dev/d2_night.jsonl",
+      "task": "output",
+      "n": 48,
+      "conditions": [
+        "C0",
+        "C1",
+        "C3"
+      ],
+      "lengths": [
+        3500
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

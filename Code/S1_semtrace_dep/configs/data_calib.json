@@ -1,0 +1,48 @@
+{
+  "group": "calib",
+  "_note": "Hiệu chỉnh độ khó D2 cho mô hình 7–8B cục bộ: chỉ chạy C0 (đưa đúng mã cần thiết) để chọn mức khó mà C0 ≥ ~70%. Pilot 14/11 với k=3, depth=2, m=2 chỉ đạt C0 = 1/6.",
+  "builds": [
+    {
+      "name": "d2_cal_a",
+      "dataset": "d2",
+      "n": 60,
+      "params": {
+        "k": 2,
+        "depth": 1,
+        "m": 1,
+        "branch": true,
+        "noise_mix": 0.5,
+        "pool_tokens": 4500
+      },
+      "out": "data/{split}/d2_cal_a.jsonl"
+    },
+    {
+      "name": "d2_cal_b",
+      "dataset": "d2",
+      "n": 60,
+      "params": {
+        "k": 3,
+        "depth": 1,
+        "m": 2,
+        "branch": true,
+        "noise_mix": 0.5,
+        "pool_tokens": 4500
+      },
+      "out": "data/{split}/d2_cal_b.jsonl"
+    },
+    {
+      "name": "d2_cal_c",
+      "dataset": "d2",
+      "n": 60,
+      "params": {
+        "k": 3,
+        "depth": 2,
+        "m": 1,
+        "branch": true,
+        "noise_mix": 0.5,
+        "pool_tokens": 4500
+      },
+      "out": "data/{split}/d2_cal_c.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# python caches
+__pycache__/
+*.pyc
+
+# local runs and bundles (publish a run by copying it to results/)
+outputs/
+bundle_*.zip
+*.zip
+
+# OS files
+.DS_Store
+__MACOSX/
+Thumbs.db

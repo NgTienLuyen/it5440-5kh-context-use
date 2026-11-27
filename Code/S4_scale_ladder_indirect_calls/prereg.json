@@ -1,0 +1,36 @@
+{
+  "study": "Pilot M4 - thang quy mô có kiểm soát (A) và gọi gián tiếp tách khả dụng/sử dụng (B)",
+  "frozen_on": "2026-11-16",
+  "data_version": "m4-v1",
+  "note": "Ghi trước khi chạy. Mọi phân tích khác trong report.md được gắn nhãn THĂM DÒ. Không sửa dataset, prompt, bộ chấm sau khi xem kết quả; nếu buộc phải sửa bộ chấm thì chấm lại từ phản hồi gốc và ghi phiên bản.",
+  "decoding": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 1024, "prompt": "trace ngắn + dòng cuối 'ANSWER: <integer>' hoặc 'ANSWER: UNKNOWN'"},
+  "scoring": {
+    "primary": "strict: lấy dòng 'ANSWER:' cuối cùng, so khớp số nguyên chính xác; UNKNOWN, không có dòng ANSWER, chạm num_predict đều tính sai",
+    "secondary": "lenient: nếu không có dòng ANSWER thì lấy số nguyên cuối cùng (chỉ dùng phân tích độ nhạy)"
+  },
+  "hypotheses": {
+    "H1_noise": {
+      "exp": "A",
+      "claim": "Với mỗi mô hình, độ chính xác C0 > trung bình ba vị trí C1 (cùng mục).",
+      "test": "paired bootstrap theo mục (2000 lần) cho C0 - mean(C1@0,0.5,1); ủng hộ nếu CI95 > 0"
+    },
+    "H2_scale": {
+      "exp": "A",
+      "claim": "Trên cùng tập mục, độ chính xác có nhiễu và tỷ số giữ lại tăng theo quy mô: 3B < 7B < 14B (cùng họ Qwen2.5-Coder).",
+      "test": "chính: hiệu số điểm mục mean(C1) giữa 14B và 7B, paired bootstrap; ủng hộ nếu CI95 > 0. Phụ: 7B - 3B; tỷ số Acc(C1)/Acc(C0) theo mô hình kèm bootstrap CI."
+    },
+    "H3_position": {
+      "exp": "A",
+      "claim": "Hồ sơ vị trí: hai phép so sánh khai báo trước mỗi mô hình là đầu-vs-giữa và cuối-vs-giữa.",
+      "test": "McNemar chính xác hai phía, hiệu chỉnh Holm trong mỗi mô hình (họ 2 phép). Chỉ số E = cuối - đầu, D = TB(đầu,cuối) - giữa, Pi = max - min, bootstrap CI (mô tả).",
+      "exploratory": "E có đổi dấu theo quy mô không (7B: đầu > cuối như S1/P; mô hình lớn: cuối >= đầu như S2)"
+    },
+    "H4_indirect": {
+      "exp": "B",
+      "claim": "Trên mã có lời gọi gián tiếp, bao đóng chỉ theo cạnh gọi (C3call) làm mất bằng chứng (a = 0) và hạ độ chính xác; bao đóng theo tham chiếu (C3ref) khôi phục về mức C0.",
+      "test": "McNemar chính xác C3ref vs C3call (ủng hộ nếu C3ref > C3call, p < 0.05). Mô tả: C3ref vs C0, C3ref vs C1@0.5 (ảnh hưởng của nhiễu lên u)."
+    }
+  },
+  "power": "n = 40 mục mỗi ô; MDE ghép cặp khoảng 20-25 đ.p.t.; kết quả âm tính được báo cáo kèm CI, không diễn giải là 'không có hiệu ứng'.",
+  "stopping_rule": "Chạy theo thứ tự ưu tiên trong plan.json đến hạn giờ; mỗi pha dừng ở ranh giới mục nên mọi so sánh ghép cặp trong pha luôn đủ cặp. So sánh giữa mô hình dùng tập mục chung."
+}

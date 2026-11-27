@@ -1,0 +1,112 @@
+{
+  "_note": "Mở rộng P1/P2: C4b, C3r, 32k, gọi gián tiếp (R4). Chạy sau khi P0 xong. D3 (CRUXEval) là P1 theo đề cương Bảng bộ dữ liệu nên nằm ở đây, không ở P0.",
+  "run_name": "p1_ext",
+  "split": "test",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "embedder": {
+    "kind": "hashing"
+  },
+  "models": [
+    {
+      "tag": "qwen7b",
+      "backend": "openai",
+      "model": "qwen2.5-coder-7b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 40960,
+      "max_out": 2048,
+      "temperature": 0,
+      "seed": 1,
+      "mode": "cot",
+      "workers": 1,
+      "reference_model": null,
+      "_lmstudio": "Máy chủ cục bộ LM Studio. Phải TẢI mô hình với Context Length >= num_ctx (chương trình không gửi num_ctx được)."
+    },
+    {
+      "tag": "llama8b",
+      "backend": "openai",
+      "model": "meta-llama-3.1-8b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 40960,
+      "max_out": 2048,
+      "temperature": 0,
+      "seed": 1,
+      "mode": "cot",
+      "workers": 1,
+      "_lmstudio": "Máy chủ cục bộ LM Studio. Phải TẢI mô hình với Context Length >= num_ctx (chương trình không gửi num_ctx được)."
+    }
+  ],
+  "tasks": [
+    {
+      "name": "d2_main",
+      "dataset": "d2",
+      "data": "data/test/d2_p1_32k.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C1",
+        "C2",
+        "C3",
+        "C4a",
+        "C4b"
+      ],
+      "lengths": [
+        32000
+      ],
+      "positions": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ]
+    },
+    {
+      "name": "d2_indirect",
+      "dataset": "d2",
+      "data": "data/test/d2_p1_indirect.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C0",
+        "C3",
+        "C3r",
+        "C4a",
+        "C4b"
+      ],
+      "lengths": [
+        4000
+      ],
+      "positions": [
+        0.5
+      ]
+    },
+    {
+      "name": "d3_crux",
+      "dataset": "d3",
+      "data": "data/test/d3_crux.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C0",
+        "C1"
+      ],
+      "lengths": [
+        4000,
+        16000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

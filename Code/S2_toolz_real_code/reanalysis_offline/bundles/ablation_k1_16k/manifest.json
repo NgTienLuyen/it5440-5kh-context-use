@@ -1,0 +1,63 @@
+{
+ "plan": "ablation",
+ "created": "2026-11-12T20:47:56",
+ "built_with_python": "3.15.2",
+ "chars_per_token": 3.9,
+ "filler_seed": 0,
+ "lengths": [
+  16000
+ ],
+ "conditions": [
+  "mixed",
+  "libblock",
+  "nosib",
+  "sib_before",
+  "sib_after"
+ ],
+ "n_items": 176,
+ "n_jobs": 2559,
+ "est_input_tokens_total": 40763871,
+ "jobs_per_cell": {
+  "libblock|16000|end": 176,
+  "libblock|16000|middle": 176,
+  "libblock|16000|start": 176,
+  "mixed|16000|end": 176,
+  "mixed|16000|middle": 176,
+  "mixed|16000|start": 176,
+  "nosib|16000|end": 167,
+  "nosib|16000|middle": 167,
+  "nosib|16000|start": 167,
+  "sib_after|16000|end": 167,
+  "sib_after|16000|middle": 167,
+  "sib_after|16000|start": 167,
+  "sib_before|16000|end": 167,
+  "sib_before|16000|middle": 167,
+  "sib_before|16000|start": 167
+ },
+ "command": "reference-materials\\hieu\\offline\\bundle.py build --plan ablation --out reference-materials\\hieu\\bundles\\ablation_k1_16k",
+ "self_tests": {
+  "n_jobs": 2559,
+  "unique_job_ids": true,
+  "prompt_rebuild_ok": 2559,
+  "mixed_equals_current_harness_mismatches": 0,
+  "filler_identical_across_layouts_violations": 0,
+  "sib_minimal_pair_violations": 0,
+  "sibling_placement_violations": 0,
+  "jobs_with_duplicate_library_names": 0,
+  "jobs_with_duplicate_stdlib_names_only (harmless, also in current harness)": 237,
+  "est_tokens_over_target": {
+   "16000": [
+    0.986,
+    0.996,
+    0.998
+   ]
+  },
+  "skipped": {
+   "nosib:no_sibling_or_k>1": 9,
+   "sib_before:no_sibling_or_k>1": 9,
+   "sib_after:no_sibling_or_k>1": 9
+  },
+  "ALL_OK": true
+ },
+ "note": "Prompts are frozen: run_bundle.py rebuilds them from jobs.jsonl + units_snapshot.json and checks prompt_sha1, so the API machine's own stdlib is never used."
+}

@@ -1,0 +1,38 @@
+{
+  "group": "p1",
+  "builds": [
+    {
+      "name": "d2_p1_32k",
+      "dataset": "d2",
+      "n": 200,
+      "params": {
+        "k": [
+          3,
+          5
+        ],
+        "depth": [
+          1,
+          2
+        ],
+        "m": 3,
+        "branch": true,
+        "pool_tokens": 33500
+      },
+      "out": "data/{split}/d2_p1_32k.jsonl"
+    },
+    {
+      "name": "d2_p1_indirect",
+      "dataset": "d2",
+      "n": 200,
+      "params": {
+        "k": 5,
+        "depth": 2,
+        "m": 2,
+        "branch": true,
+        "indirect": true,
+        "pool_tokens": 17500
+      },
+      "out": "data/{split}/d2_p1_indirect.jsonl"
+    }
+  ]
+}

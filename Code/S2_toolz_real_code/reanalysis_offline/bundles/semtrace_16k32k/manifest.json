@@ -1,0 +1,61 @@
+{
+ "plan": "semtrace",
+ "created": "2026-11-12T20:47:58",
+ "built_with_python": "3.15.2",
+ "chars_per_token": 3.9,
+ "filler_seed": 0,
+ "lengths": [
+  0,
+  16000,
+  32000
+ ],
+ "conditions": [
+  "mixed",
+  "libblock"
+ ],
+ "n_items": 60,
+ "n_jobs": 780,
+ "est_input_tokens_total": 17250503,
+ "jobs_per_cell": {
+  "libblock|16000|end": 60,
+  "libblock|16000|middle": 60,
+  "libblock|16000|start": 60,
+  "libblock|32000|end": 60,
+  "libblock|32000|middle": 60,
+  "libblock|32000|start": 60,
+  "mixed|16000|end": 60,
+  "mixed|16000|middle": 60,
+  "mixed|16000|start": 60,
+  "mixed|32000|end": 60,
+  "mixed|32000|middle": 60,
+  "mixed|32000|start": 60,
+  "oracle|0|oracle": 60
+ },
+ "command": "reference-materials\\hieu\\offline\\bundle.py build --plan semtrace --out reference-materials\\hieu\\bundles\\semtrace_16k32k",
+ "self_tests": {
+  "n_jobs": 780,
+  "unique_job_ids": true,
+  "prompt_rebuild_ok": 780,
+  "mixed_equals_current_harness_mismatches": 0,
+  "filler_identical_across_layouts_violations": 0,
+  "sib_minimal_pair_violations": 0,
+  "sibling_placement_violations": 0,
+  "jobs_with_duplicate_library_names": 0,
+  "jobs_with_duplicate_stdlib_names_only (harmless, also in current harness)": 117,
+  "est_tokens_over_target": {
+   "16000": [
+    0.995,
+    0.997,
+    0.998
+   ],
+   "32000": [
+    0.998,
+    0.998,
+    0.999
+   ]
+  },
+  "skipped": {},
+  "ALL_OK": true
+ },
+ "note": "Prompts are frozen: run_bundle.py rebuilds them from jobs.jsonl + units_snapshot.json and checks prompt_sha1, so the API machine's own stdlib is never used."
+}

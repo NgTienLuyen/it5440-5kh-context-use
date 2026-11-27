@@ -1,0 +1,51 @@
+{
+  "version": "draft-1 (2026-11-12)",
+  "status": "DỰ THẢO - chưa đóng băng. Ngưỡng là đề xuất của người soạn đề cương (II.6), không có cơ sở từ tài liệu; nhóm cần chốt rồi chạy `python run.py freeze` TRƯỚC khi chạy tập kiểm tra.",
+  "alpha": 0.05,
+  "ci_level": 0.95,
+  "bootstrap_resamples": 10000,
+  "replication_tolerance_pp": 10,
+
+  "H1": {
+    "text": "Với >= 2 mô hình, ở L=16k trên SemTrace 4 chữ số, biên độ vị trí A >= 15 điểm phần trăm trong khi lexical recall >= 95%. Bác bỏ nếu cận trên KTC 95% của A < 5 điểm phần trăm với mọi mô hình; khoảng giữa: không kết luận.",
+    "task_name": "d1_sem4",
+    "lexical_task_name": "d1_lex4",
+    "cond": "C1",
+    "L": 16000,
+    "min_models": 2,
+    "amplitude_min_pp": 15,
+    "lexical_min": 0.95,
+    "reject_if_upper_ci_below_pp": 5
+  },
+
+  "H2": {
+    "text": "Ở L=16k, vị trí giữa, acc(C3) - acc(C1) >= 15 điểm phần trăm với >= 2 mô hình. Bác bỏ nếu cận trên KTC của hiệu < 5 điểm phần trăm.",
+    "task_name": "d2_main",
+    "L": 16000,
+    "pos": 0.5,
+    "a": "C3",
+    "b": "C1",
+    "min_models": 2,
+    "diff_min_pp": 15,
+    "reject_if_upper_ci_below_pp": 5
+  },
+
+  "H3": {
+    "text": "Giám khảo LLM không thực thi chấp nhận sai >= 15% các dự đoán sai (cận dưới KTC > 10%). Bác bỏ nếu cận trên < 5%. Không dùng để khẳng định lợi ích thực tế của kiểm chứng bằng thực thi.",
+    "method": "judge",
+    "false_accept_min": 0.15,
+    "lower_ci_min": 0.10,
+    "reject_if_upper_ci_below": 0.05
+  },
+
+  "contrast_task": "d2_main",
+  "contrast_note": "Họ 6 phép kiểm (K5 tách K5a, K5b), hiệu chỉnh Holm trong từng họ (mô hình x L). Bảo thủ hơn mức 5 của đề cương; nhóm cần xác nhận. Hiệu = acc(a) - acc(b).",
+  "contrasts": [
+    {"id": "K1",  "kind": "mid_vs_ends", "cond": "C1", "meaning": "hiệu ứng vị trí: trung bình hai đầu - giữa (RQ1)"},
+    {"id": "K2",  "kind": "paired", "a": {"cond": "C2"}, "b": {"cond": "C1", "pos": 0.5}, "meaning": "gom và sắp xếp lại: C2 - C1(giữa)"},
+    {"id": "K3",  "kind": "paired", "a": {"cond": "C0"}, "b": {"cond": "C2"}, "meaning": "thêm hàm gây nhiễu khi thứ tự thuận lợi: C0 - C2"},
+    {"id": "K4",  "kind": "paired", "a": {"cond": "C3"}, "b": {"cond": "C0"}, "meaning": "tổn thất do phân tích tĩnh không hoàn hảo: C3 - C0 (âm = bỏ sót/thừa)"},
+    {"id": "K5a", "kind": "paired", "a": {"cond": "C3"}, "b": {"cond": "C1", "pos": 0.5}, "meaning": "lợi ích tổng thể của chọn lọc theo phụ thuộc: C3 - C1(giữa) (RQ2)"},
+    {"id": "K5b", "kind": "paired", "a": {"cond": "C3"}, "b": {"cond": "C4a"}, "meaning": "so với truy xuất theo tương đồng: C3 - C4a (RQ2)"}
+  ]
+}

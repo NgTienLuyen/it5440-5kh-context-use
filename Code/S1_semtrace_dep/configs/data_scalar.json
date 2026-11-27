@@ -1,0 +1,21 @@
+{
+  "group": "scalar",
+  "_note": "Bản D2 trả về MỘT số (giá trị cuối v_last), như SemTrace; tránh bước ghép danh sách làm lẫn lỗi ghép đáp án với lỗi định vị mã. Cùng mức khó k=3, depth=1, m=2 như lần chạy đêm 14/11. Sinh 120 mục; lần chạy dùng mục 48–107 (offset 48) để độc lập với 48 mục đã xem.",
+  "builds": [
+    {
+      "name": "d2_scalar",
+      "dataset": "d2",
+      "n": 120,
+      "params": {
+        "k": 3,
+        "depth": 1,
+        "m": 2,
+        "branch": true,
+        "noise_mix": 0.5,
+        "pool_tokens": 4500,
+        "ret": "last"
+      },
+      "out": "data/{split}/d2_scalar.jsonl"
+    }
+  ]
+}

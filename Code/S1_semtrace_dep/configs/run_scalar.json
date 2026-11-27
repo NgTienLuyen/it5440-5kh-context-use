@@ -1,0 +1,54 @@
+{
+  "_note": "Xác nhận trên D2 trả về một số (xem data_scalar.json). 60 mục (offset 48) x [C0, C1 ở p=0, 0,5, 1], L=3500 = 240 truy vấn, ước tính 5–6 giờ. Chỉ số chính (khai báo trước khi chạy): đúng/sai của giá trị cuối. Kiểm tra thao tác: C0 so với C1. Giả thuyết vị trí: A = trung bình(C1@0, C1@1) - C1@0.5, so cặp McNemar chính xác, hai so sánh (đầu so với giữa, cuối so với giữa) hiệu chỉnh Holm. Mọi phân tích khác là khám phá.",
+  "run_name": "scalar_qwen7b",
+  "split": "dev",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "embedder": {
+    "kind": "hashing"
+  },
+  "models": [
+    {
+      "tag": "qwen7b",
+      "backend": "openai",
+      "model": "qwen2.5-coder-7b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 8192,
+      "max_out": 3072,
+      "temperature": 0,
+      "seed": 2,
+      "mode": "cot",
+      "workers": 1,
+      "_lmstudio": "Phải TẢI mô hình với Context Length >= num_ctx (8192)."
+    }
+  ],
+  "tasks": [
+    {
+      "name": "d2_scalar",
+      "dataset": "d2",
+      "data": "data/dev/d2_scalar.jsonl",
+      "offset": 48,
+      "task": "output",
+      "n": 60,
+      "conditions": [
+        "C0",
+        "C1"
+      ],
+      "lengths": [
+        3500
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "_note": "Lần chạy chính mức P0 (II.8.8, Bảng 13). DANH SÁCH MÔ HÌNH LÀ MẪU: nhóm chọn theo ngân sách/phần cứng (II.15). Với Ollama, num_ctx phải >= lời nhắc dài nhất + max_out (L=16000: tác vụ truy xuất hàm ~23k token vì có khóa từng dòng, nên cần ~26k). Tách 'run_name' khác khi đổi mô hình. Chỉ chạy split=test sau khi `python run.py freeze`.",
+  "run_name": "main_p0",
+  "split": "test",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "embedder": {
+    "kind": "hashing"
+  },
+  "models": [
+    {
+      "tag": "qwen7b",
+      "backend": "openai",
+      "model": "qwen2.5-coder-7b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 26624,
+      "max_out": 2048,
+      "temperature": 0,
+      "seed": 1,
+      "mode": "cot",
+      "workers": 1,
+      "reference_model": null,
+      "_lmstudio": "Máy chủ cục bộ LM Studio. Phải TẢI mô hình với Context Length >= num_ctx (chương trình không gửi num_ctx được)."
+    },
+    {
+      "tag": "llama8b",
+      "backend": "openai",
+      "model": "meta-llama-3.1-8b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 26624,
+      "max_out": 2048,
+      "temperature": 0,
+      "seed": 1,
+      "mode": "cot",
+      "workers": 1,
+      "_lmstudio": "Máy chủ cục bộ LM Studio. Phải TẢI mô hình với Context Length >= num_ctx (chương trình không gửi num_ctx được)."
+    },
+    {
+      "tag": "api_model",
+      "backend": "openai",
+      "model": "THAY_BANG_TEN_MO_HINH",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "max_out": 2048,
+      "temperature": 0,
+      "seed": 1,
+      "mode": "cot",
+      "workers": 4,
+      "max_rpm": 60
+    }
+  ],
+  "tasks": [
+    {
+      "name": "d2_main",
+      "dataset": "d2",
+      "data": "data/test/d2_main.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4a"
+      ],
+      "lengths": [
+        4000,
+        16000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d1_sem3",
+      "dataset": "d1",
+      "data": "data/test/d1_digits3.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C1"
+      ],
+      "lengths": [
+        4000,
+        16000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d1_sem4",
+      "dataset": "d1",
+      "data": "data/test/d1_digits4.jsonl",
+      "task": "output",
+      "n": 200,
+      "conditions": [
+        "C1"
+      ],
+      "lengths": [
+        4000,
+        16000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d1_lex4",
+      "dataset": "d1",
+      "data": "data/test/d1_digits4.jsonl",
+      "task": "retrieval",
+      "n": 200,
+      "conditions": [
+        "C1"
+      ],
+      "lengths": [
+        4000,
+        16000
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

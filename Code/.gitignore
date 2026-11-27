@@ -1,0 +1,28 @@
+# Python, editors, OS
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+
+# secrets: never commit API keys (S3 ships .env.example as a template)
+.env
+.env.*
+!.env.example
+.claude/
+
+# regenerable data and outputs
+S1_semtrace_dep/data/test/
+S1_semtrace_dep/logs/_t_it5440_test_*/
+S2_toolz_real_code/reanalysis_offline/bundles/*/mock/
+S3_repo_context_strategies/results/*.log
+S3_repo_context_strategies/results/combined_*/results.jsonl
+S4_scale_ladder_indirect_calls/outputs/
+S4_scale_ladder_indirect_calls/bundle_*.zip
+S5_fixed_filler_local/queue*/
+analysis/02_S1_statistics/rescored/
+analysis/03_cross_study/s3_*.jsonl

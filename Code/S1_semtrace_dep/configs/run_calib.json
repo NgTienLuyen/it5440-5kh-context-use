@@ -1,0 +1,88 @@
+{
+  "_note": "Hiệu chỉnh độ khó: chỉ C0, 12 mục mỗi mức khó (36 truy vấn, ước tính 25–45 phút). Chọn mức có C0 >= ~70%.",
+  "run_name": "calib_qwen7b",
+  "split": "dev",
+  "token_counter": "heuristic",
+  "token_scale": 1.0,
+  "context": {
+    "layout": "scattered",
+    "scatter_spread": 0.05,
+    "k_r": 5,
+    "c4_rounds": 3,
+    "c4_order": "doc"
+  },
+  "embedder": {
+    "kind": "hashing"
+  },
+  "models": [
+    {
+      "tag": "qwen7b",
+      "backend": "openai",
+      "model": "qwen2.5-coder-7b-instruct",
+      "base_url": "http://localhost:1234/v1",
+      "num_ctx": 8192,
+      "max_out": 3072,
+      "temperature": 0,
+      "seed": 2,
+      "mode": "cot",
+      "workers": 1,
+      "_lmstudio": "Phải TẢI mô hình với Context Length >= num_ctx (8192)."
+    }
+  ],
+  "tasks": [
+    {
+      "name": "d2_cal_a",
+      "dataset": "d2",
+      "data": "data/dev/d2_cal_a.jsonl",
+      "task": "output",
+      "n": 12,
+      "conditions": [
+        "C0"
+      ],
+      "lengths": [
+        3500
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d2_cal_b",
+      "dataset": "d2",
+      "data": "data/dev/d2_cal_b.jsonl",
+      "task": "output",
+      "n": 12,
+      "conditions": [
+        "C0"
+      ],
+      "lengths": [
+        3500
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "d2_cal_c",
+      "dataset": "d2",
+      "data": "data/dev/d2_cal_c.jsonl",
+      "task": "output",
+      "n": 12,
+      "conditions": [
+        "C0"
+      ],
+      "lengths": [
+        3500
+      ],
+      "positions": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

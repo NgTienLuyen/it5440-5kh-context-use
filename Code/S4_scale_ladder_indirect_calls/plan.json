@@ -1,0 +1,21 @@
+{
+  "deadline_hours_default": 4.5,
+  "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 1024},
+  "keep_alive": "30m",
+  "phases": [
+    {"id": "P1", "exp": "A", "model": "qwen2.5-coder:7b",  "items": [0, 40], "cap_min": 65,  "core": true,
+     "why": "Mốc 7B: tái lập S1/P trên máy thứ ba, nhiễu cố định theo mục (V1)"},
+    {"id": "P2", "exp": "A", "model": "qwen2.5-coder:14b", "items": [0, 40], "cap_min": 120, "core": true,
+     "why": "Thang quy mô: cùng dữ liệu, cùng prompt, cùng máy, chỉ đổi số tham số"},
+    {"id": "P3", "exp": "B", "model": "qwen2.5-coder:7b",  "items": [0, 40], "cap_min": 50,  "core": true,
+     "why": "Gọi gián tiếp: C3call (a=0) vs C3ref (a=1) vs C1 (nhiễu) - tách a và u trên cùng mục"},
+    {"id": "P4", "exp": "A", "model": "qwen2.5-coder:3b",  "items": [0, 40], "cap_min": 35,  "core": true,
+     "why": "Điểm thấp của thang quy mô"},
+    {"id": "X1", "exp": "B", "model": "qwen2.5-coder:14b", "items": [0, 40], "cap_min": 75,  "core": false,
+     "why": "Thưởng: quy mô có đổi tỷ lệ bỏ phiếu trắng/bịa đáp án khi thiếu bằng chứng không"},
+    {"id": "X2", "exp": "A", "model": "gemma3:12b",        "items": [0, 40], "cap_min": 90,  "core": false,
+     "why": "Thưởng: họ mô hình khác (có trong danh sách của [2]) để kiểm tra hồ sơ vị trí"},
+    {"id": "X3", "exp": "A", "model": "qwen2.5-coder:7b",  "items": [40, 60], "cap_min": 30, "core": false,
+     "why": "Thưởng: tăng n của mốc 7B lên 60"}
+  ]
+}

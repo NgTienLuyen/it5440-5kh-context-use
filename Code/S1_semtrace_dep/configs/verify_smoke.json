@@ -1,0 +1,21 @@
+{
+  "name": "smoke",
+  "base_run_cfg": "configs/run_smoke_mock.json",
+  "model_tag": "mockU",
+  "source": {
+    "task_name": "d2_main",
+    "cond": "C1",
+    "L": 4000,
+    "pos": 0.5
+  },
+  "verify_context": "C3",
+  "methods": [
+    "exec",
+    "judge",
+    "sc"
+  ],
+  "max_retries": 2,
+  "sc_k": 5,
+  "sc_temperature": 0.7,
+  "n_max": 12
+}

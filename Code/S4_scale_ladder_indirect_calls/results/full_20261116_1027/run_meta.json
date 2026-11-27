@@ -1,0 +1,142 @@
+{
+  "sessions": [
+    {
+      "start": "2026-11-16 10:27:54",
+      "hours": 5.0,
+      "args": {
+        "host": "http://localhost:11434",
+        "cmd": "run",
+        "hours": 5.0,
+        "resume": null,
+        "tag": "full",
+        "only": null,
+        "core_only": false,
+        "max_items": 0,
+        "workers": 1
+      },
+      "env": {
+        "python": "3.14.6",
+        "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "hw.model": "Mac16,7",
+        "machdep.cpu.brand_string": "Apple M4 Pro",
+        "hw.memsize": "51539607552",
+        "hw.ncpu": "14",
+        "hw.perflevel0.physicalcpu": "10",
+        "hw.perflevel1.physicalcpu": "4",
+        "memory_gb": 48.0,
+        "Chipset Model": "Apple M4 Pro",
+        "Total Number of Cores": "20",
+        "Metal Support": "Metal 4",
+        "macos": "26.5.1",
+        "power_source": "Now drawing from 'AC Power'",
+        "lowpowermode": "?",
+        "disk_free_gb": 178.4,
+        "ollama_version": "0.40.16",
+        "runner": "m4-run-1",
+        "data_version": "m4-v1",
+        "data_sha256": {
+          "items.jsonl": "c3a6ddbdd9f242d33860fb041156b83bfa80fb9839b72cdefa60cadb5bf3860a",
+          "prompts.jsonl": "13e305d9b75a35740240c717d06a0c324f31071cd49755aaeaa0141cbcaa3f92",
+          "../prereg.json": "b17f7a10ab0b99811daf88bc1b028e8d4135d75c781e8936002e08e87214da73"
+        }
+      }
+    }
+  ],
+  "plan": {
+    "deadline_hours_default": 4.5,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    },
+    "keep_alive": "30m",
+    "phases": [
+      {
+        "id": "P1",
+        "exp": "A",
+        "model": "qwen2.5-coder:7b",
+        "items": [
+          0,
+          40
+        ],
+        "cap_min": 65,
+        "core": true,
+        "why": "Mốc 7B: tái lập S1/P trên máy thứ ba, nhiễu cố định theo mục (V1)"
+      },
+      {
+        "id": "P2",
+        "exp": "A",
+        "model": "qwen2.5-coder:14b",
+        "items": [
+          0,
+          40
+        ],
+        "cap_min": 120,
+        "core": true,
+        "why": "Thang quy mô: cùng dữ liệu, cùng prompt, cùng máy, chỉ đổi số tham số"
+      },
+      {
+        "id": "P3",
+        "exp": "B",
+        "model": "qwen2.5-coder:7b",
+        "items": [
+          0,
+          40
+        ],
+        "cap_min": 50,
+        "core": true,
+        "why": "Gọi gián tiếp: C3call (a=0) vs C3ref (a=1) vs C1 (nhiễu) - tách a và u trên cùng mục"
+      },
+      {
+        "id": "P4",
+        "exp": "A",
+        "model": "qwen2.5-coder:3b",
+        "items": [
+          0,
+          40
+        ],
+        "cap_min": 35,
+        "core": true,
+        "why": "Điểm thấp của thang quy mô"
+      },
+      {
+        "id": "X1",
+        "exp": "B",
+        "model": "qwen2.5-coder:14b",
+        "items": [
+          0,
+          40
+        ],
+        "cap_min": 75,
+        "core": false,
+        "why": "Thưởng: quy mô có đổi tỷ lệ bỏ phiếu trắng/bịa đáp án khi thiếu bằng chứng không"
+      },
+      {
+        "id": "X2",
+        "exp": "A",
+        "model": "gemma3:12b",
+        "items": [
+          0,
+          40
+        ],
+        "cap_min": 90,
+        "core": false,
+        "why": "Thưởng: họ mô hình khác (có trong danh sách của [2]) để kiểm tra hồ sơ vị trí"
+      },
+      {
+        "id": "X3",
+        "exp": "A",
+        "model": "qwen2.5-coder:7b",
+        "items": [
+          40,
+          60
+        ],
+        "cap_min": 30,
+        "core": false,
+        "why": "Thưởng: tăng n của mốc 7B lên 60"
+      }
+    ]
+  }
+}
