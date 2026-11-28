@@ -16,7 +16,7 @@ Cửa sổ ngữ cảnh của LLM ngày càng dài, nhưng đưa đúng mã vào
 - **Thiếu bằng chứng:** mã cần thiết không có trong ngữ cảnh. Khi đó cần truy xuất tốt hơn.
 - **Không dùng được bằng chứng:** mã đã có, nhưng bị mã giống nó che lấp hoặc nằm ở vị trí bất lợi. Khi đó truy xuất thêm không giúp gì; phải thu gọn hoặc sắp xếp lại ngữ cảnh.
 
-Phần lớn benchmark hiện nay chỉ báo cáo một con số độ chính xác, nên không phân biệt được hai trường hợp này. Nhóm tách độ chính xác thành hai thành phần:
+Phần lớn benchmark hiện nay chỉ báo cáo một con số độ chính xác, nên không phân biệt được hai trường hợp này. Nhóm tách độ chính xác thành hai thành phần bằng **công thức xác suất toàn phần**:
 
 $$\mathrm{Acc} = a \cdot u + (1 - a) \cdot g$$
 
@@ -24,6 +24,90 @@ trong đó:
 - $a$ (**khả dụng**, *availability*): xác suất bằng chứng cần thiết có mặt trong ngữ cảnh;
 - $u$ (**sử dụng**, *utilization*): độ chính xác khi bằng chứng đã có mặt;
 - $g$: độ chính xác khi thiếu bằng chứng (đoán).
+
+### 1.1. Công thức được dựng từ đâu
+
+**Đối tượng.** Mỗi mục đánh giá gồm:
+- một câu hỏi $q$ về hành vi của mã, ví dụ "hàm `f(42)` trả về gì?";
+- đáp án $y$, lấy bằng cách **chạy mã thật**;
+- tập đơn vị mã cần thiết $\mathcal{S}$, gồm các hàm và lớp mà lần thực thi thực sự đi qua, xác định bằng **vết thực thi**.
+
+Một bộ dựng ngữ cảnh $c$ chọn mã từ cơ sở mã $K$ theo câu hỏi $q$ và ngân sách token $B$, rồi đưa ngữ cảnh đó cho mô hình trả lời.
+
+**Hai biến cố.** Với mỗi lần hỏi, xét:
+- $V$: mọi đơn vị trong $\mathcal{S}$ **có mặt đầy đủ** trong ngữ cảnh ("đủ bằng chứng"); $\neg V$ là trường hợp ngược lại;
+- $C$: mô hình **trả lời đúng** $y$.
+
+**Áp dụng xác suất toàn phần.** Hai biến cố $V$ và $\neg V$ xung khắc và hợp lại thành toàn bộ không gian (một hệ đầy đủ), nên với bất kỳ biến cố $C$ nào:
+
+$$P(C) = P(C \mid V)\,P(V) + P(C \mid \neg V)\,P(\neg V)$$
+
+Đặt tên cho từng đại lượng:
+
+| Ký hiệu | Định nghĩa | Ý nghĩa | Ai quyết định |
+|---|---|---|---|
+| $\mathrm{Acc}(c)$ | $P(C)$ | Độ chính xác chung, con số benchmark thường báo cáo | Cả hệ thống |
+| $a(c)$ | $P(V)$ | **Khả dụng**: tỷ lệ câu hỏi có đủ bằng chứng trong ngữ cảnh | Bộ dựng ngữ cảnh (truy xuất, chọn lọc, cắt) |
+| $u(c)$ | $P(C \mid V)$ | **Sử dụng**: độ chính xác khi bằng chứng đã có đủ | Mô hình và cách trình bày ngữ cảnh (vị trí, nhiễu, độ dài) |
+| $g(c)$ | $P(C \mid \neg V)$ | Độ chính xác khi thiếu bằng chứng: đoán đúng, hoặc tự suy ra được | Mô hình và độ khó của câu hỏi |
+
+Thay $P(\neg V) = 1 - a$ vào là được $\mathrm{Acc} = a\,u + (1-a)\,g$.
+
+**Đây là một đẳng thức, không phải một định luật hay một mô hình.** Công thức luôn đúng và không giả định $u$, $g$ độc lập với $a$. Giá trị của nó nằm ở chỗ cho phép **gán mỗi thao tác cho đúng thành phần mà thao tác đó tác động**:
+
+| Thao tác trên ngữ cảnh | Thành phần bị tác động |
+|---|---|
+| Chọn lọc (BM25, đồ thị phụ thuộc), cắt ngữ cảnh, ngân sách token | $a$ |
+| Vị trí của mã cần thiết, khối lượng mã gây nhiễu, độ dài ngữ cảnh, quy mô mô hình | $u$ |
+| Thu gọn về bao đóng phụ thuộc | giữ $a$, giảm nhiễu nên tăng $u$; nếu bao đóng bỏ sót phụ thuộc gián tiếp thì $a$ giảm |
+
+### 1.2. Vì sao một con số độ chính xác là không đủ
+
+Cùng $\mathrm{Acc} = 60\%$ có thể đến từ hai tình huống trái ngược, mỗi tình huống cần một cách sửa khác:
+
+| Tình huống | $a$ | $u$ | $g$ | Acc | Nút thắt | Cách cải thiện |
+|---|---|---|---|---|---|---|
+| A | 0,6 | 1,0 | 0 | 0,6 | Khả dụng | Truy xuất, xếp hạng ngữ cảnh tốt hơn |
+| B | 1,0 | 0,6 | — | 0,6 | Sử dụng | Bớt nhiễu, thu gọn ngữ cảnh; truy xuất thêm vô ích |
+
+Vì vậy giao thức đo **từng thành phần riêng**, bằng cách cố định thành phần kia qua thiết kế thí nghiệm:
+
+| Nghiên cứu | Cách xử lý $a$ | Đại lượng đo được |
+|---|---|---|
+| S1, P, S2, S4 (thí nghiệm A), S5 | Mã cần thiết luôn có trong ngữ cảnh, nên $a = 1$ theo cấu tạo | $\mathrm{Acc} = u$; đo $u$ theo vị trí, nhiễu, độ dài, quy mô |
+| S4 (thí nghiệm B) | Điều khiển trực tiếp: bao đóng theo cạnh gọi làm mất phụ thuộc gián tiếp ($a = 0$); bao đóng theo mọi tham chiếu giữ đủ ($a = 1$) | $g$ khi $a=0$; $u$ khi $a=1$ |
+| S3 | Đo $a$ bằng độ bao phủ các đơn vị gold trong ngữ cảnh | Ước lượng cả $a$, $u$, $g$ cho từng chiến lược × ngân sách |
+
+### 1.3. Tách thêm phần thiếu bằng chứng: từ chối hay đoán sai
+
+Khi $\neg V$, một phản hồi không đúng có thể là **từ chối** ("không đủ thông tin") hoặc **đoán sai**. Hai loại này cho cùng một $g$ thấp nhưng hệ quả thực tế khác nhau. Từ chối là tín hiệu để hệ thống truy xuất thêm. Đoán sai đưa lỗi vào kết quả mà không có cảnh báo. Ở S4, khi thiếu bằng chứng ($a=0$), mô hình 14B từ chối 24/40 mục, còn mô hình 7B đoán sai 23/40 mục.
+
+### 1.4. Hồ sơ vị trí: phân tích $u$ theo vị trí
+
+Khi $a = 1$, đặt mã cần thiết ở đầu, giữa hoặc cuối ngữ cảnh, đo $u_{\mathrm{start}}$, $u_{\mathrm{mid}}$, $u_{\mathrm{end}}$, rồi tính hai chỉ số:
+
+$$E = u_{\mathrm{end}} - u_{\mathrm{start}} \qquad D = \tfrac{1}{2}\left(u_{\mathrm{start}} + u_{\mathrm{end}}\right) - u_{\mathrm{mid}}$$
+
+- $E < 0$: mô hình ưu tiên mã ở đầu; $E > 0$: ưu tiên mã ở cuối.
+- $D > 0$: mức giữa thấp hơn hai đầu, tức dạng chữ U kiểu *Lost in the Middle*.
+
+Tách $E$ và $D$ giúp trả lời riêng hai câu hỏi thường bị gộp: mô hình có bỏ sót phần giữa không, và mô hình thiên về đầu hay cuối ngữ cảnh.
+
+### 1.5. Cách dùng công thức để chẩn đoán một hệ thống
+
+1. Đo $a$ trước. Nếu $a < 1$, nút thắt nằm ở **khả dụng**: cải thiện chọn lọc và xếp hạng ngữ cảnh, hoặc dùng tín hiệu từ chối để truy xuất thêm nếu mô hình biết từ chối.
+2. Nếu $a = 1$ mà độ chính xác vẫn thấp, nút thắt nằm ở **sử dụng**: giảm mã gây nhiễu, thu gọn về các phụ thuộc cần thiết. Sắp xếp lại vị trí chỉ có ích khi mô hình có mức giữa thấp ($D > 0$).
+
+Áp dụng vào dữ liệu của nhóm:
+- Ở S3, khi đã đủ bằng chứng thì $u$ đạt 88–100% với Claude, nên khác biệt giữa các chiến lược nằm ở $a$, và xếp hạng là thành phần quyết định.
+- Ở S1, P, S4, S5, $a = 1$ nhưng khoảng 3,7K token nhiễu cùng cấu trúc làm mô hình 7B mất 26–53 điểm phần trăm; chỉ thu gọn ngữ cảnh mới khôi phục được.
+
+**Giới hạn của cách đo:**
+- $V$ là biến cố nhị phân, nên chưa phân biệt thiếu một phần nhỏ với thiếu phần lớn bằng chứng.
+- $a$ ở S3 đo bằng gold viết tay nên chỉ là cận dưới.
+- Hai bối cảnh "nút thắt khả dụng" và "nút thắt sử dụng" khác nhau đồng thời về mô hình và cách thao tác ngữ cảnh, nên đây là mô tả hai tình huống đã đo, chưa phải quy luật theo quy mô mô hình.
+
+### 1.6. Giao thức đo
 
 Giao thức đo gồm bốn phần:
 - đáp án lấy bằng **thực thi mã** (không dùng LLM sinh đáp án);
