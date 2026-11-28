@@ -40,7 +40,7 @@ Một bộ dựng ngữ cảnh $c$ chọn mã từ cơ sở mã $K$ theo câu h�
 
 **Áp dụng xác suất toàn phần.** Hai biến cố $V$ và $\neg V$ xung khắc và hợp lại thành toàn bộ không gian (một hệ đầy đủ), nên với bất kỳ biến cố $C$ nào:
 
-$$P(C) = P(C \mid V)\,P(V) + P(C \mid \neg V)\,P(\neg V)$$
+$$P(C) = P(C \mid V) \cdot P(V) + P(C \mid \neg V) \cdot P(\neg V)$$
 
 Đặt tên cho từng đại lượng:
 
@@ -51,7 +51,7 @@ $$P(C) = P(C \mid V)\,P(V) + P(C \mid \neg V)\,P(\neg V)$$
 | $u(c)$ | $P(C \mid V)$ | **Sử dụng**: độ chính xác khi bằng chứng đã có đủ | Mô hình và cách trình bày ngữ cảnh (vị trí, nhiễu, độ dài) |
 | $g(c)$ | $P(C \mid \neg V)$ | Độ chính xác khi thiếu bằng chứng: đoán đúng, hoặc tự suy ra được | Mô hình và độ khó của câu hỏi |
 
-Thay $P(\neg V) = 1 - a$ vào là được $\mathrm{Acc} = a\,u + (1-a)\,g$.
+Thay $P(\neg V) = 1 - a$ vào là được $\mathrm{Acc} = a \cdot u + (1-a) \cdot g$.
 
 **Đây là một đẳng thức, không phải một định luật hay một mô hình.** Công thức luôn đúng và không giả định $u$, $g$ độc lập với $a$. Giá trị của nó nằm ở chỗ cho phép **gán mỗi thao tác cho đúng thành phần mà thao tác đó tác động**:
 
