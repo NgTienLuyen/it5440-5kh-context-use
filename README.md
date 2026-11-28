@@ -69,11 +69,10 @@ Các công trình đối chiếu chính: Lost in the Middle (Liu và cộng sự
 | 2 | Nguyễn Đức Thịnh | 20262442M | Thành viên | *chưa xác nhận* | |
 | 3 | Nguyễn Ngọc Tuấn | 20262434M | Thành viên | S3: repository `frostline`, 13 chiến lược dựng ngữ cảnh (theo kho mã, chờ xác nhận) | [tuannt2906/code-context-benchmark](https://github.com/tuannt2906/code-context-benchmark) |
 | 4 | Vũ Ngọc Vinh | 20262094M | Thành viên | S2: mã thật của thư viện toolz, DeepSeek-V4-Flash và Qwen3.6-27B | [ngocvinhvu/Principles-of-Program-Analysis](https://github.com/ngocvinhvu/Principles-of-Program-Analysis) |
-| 5 | Lattana Aphixay | 20262696M | Thành viên | *chưa xác nhận* | |
+| 5 | Lattana Aphixay | 20262696M | Thành viên | P và S5: chạy cục bộ trên Ollama, Qwen2.5-Coder-7B và qwen3.5-9B; tài liệu tham khảo | [infinityrbx/it5440-5kh-local-runs](https://github.com/infinityrbx/it5440-5kh-local-runs) |
 | 6 | Trần Thanh Lâm | 20262440M | Thành viên | *chưa xác nhận* | |
 | 7 | Nguyễn Văn Hiếu | 20262227M | Thành viên | S4: thang quy mô Qwen2.5-Coder 3B/7B/14B và lời gọi gián tiếp (theo kho mã, chờ xác nhận) | [hieunv183534/llm4code-benmark](https://github.com/hieunv183534/llm4code-benmark) |
 
-- **Chưa xác định:** người thực hiện S5 (kho `infinityrbx/it5440-5kh-local-runs`) và người chạy P.
 - **Tỷ lệ đóng góp:** nhóm thống nhất sau (Phụ lục B của báo cáo).
 
 ## 4. Kết quả đạt được
