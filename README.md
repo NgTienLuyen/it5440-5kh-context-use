@@ -10,9 +10,10 @@ Kho của nhóm KHMT 2 cho tiểu luận học phần **IT5440 – Nguyên lý v
 | Thư mục | Nội dung |
 |---|---|
 | [`Code/`](Code) | Mã nguồn, dữ liệu, nhật ký thô và phân tích của năm nghiên cứu S1–S5 và lần chạy lặp P. Xem [`Code/README.md`](Code/README.md) |
-| `Reference/` | Tài liệu tham khảo (PDF) nhóm đã sử dụng |
-| `Paper/` | Báo cáo tiểu luận và bài báo |
-| `Presentation/` | Slide các buổi báo cáo |
+| [`Paper_references/`](Paper_references) | Tài liệu tham khảo (PDF) nhóm đã sử dụng |
+| [`Paper_publish/`](Paper_publish) | Bài báo: bản tiếng Anh theo mẫu IEEE (`main_ieee.pdf`) và Springer Nature (`main_springer.pdf`), bản tiếng Việt (`paper_khung_vi.pdf`) |
+| [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ (`BaoCaoTieuLuan_5KH_KHMT2_final.docx`) |
+| [`Slide/`](Slide) | Slide báo cáo tiến độ lần 1 và lần 2 |
 
 ## Tái lập nhanh
 
