@@ -63,7 +63,7 @@ Thay $P(\neg V) = 1 - a$ vào là được $\mathrm{Acc} = a \cdot u + (1-a) \cd
 
 ### 1.2. Vì sao một con số độ chính xác là không đủ
 
-Cùng $\mathrm{Acc} = 60\%$ có thể đến từ hai tình huống trái ngược, mỗi tình huống cần một cách sửa khác:
+Cùng độ chính xác 60% có thể đến từ hai tình huống trái ngược, mỗi tình huống cần một cách sửa khác:
 
 | Tình huống | $a$ | $u$ | $g$ | Acc | Nút thắt | Cách cải thiện |
 |---|---|---|---|---|---|---|
