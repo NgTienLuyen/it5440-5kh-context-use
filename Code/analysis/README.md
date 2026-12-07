@@ -16,10 +16,11 @@ python analysis/run_all.py --skip-optional    # bỏ các bước cần numpy, s
 | | `stats_rescored.py` | `rescored/` | `stats_rescored.json`: độ chính xác, McNemar, Holm, tỷ lệ giữ lại |
 | | `analysis2.py`, `mech.py`, `figures2.py` | `rescored/`, `S1_semtrace_dep/data/dev` | `analysis2.json` (Cochran Q, MDE, đo lại), `mech_steps.json` (bước suy luận hỏng đầu tiên), `figures/` |
 | `03_cross_study/` | `s3_rescore.py`, `s3_analysis.py`, `extra.py` | `S3_repo_context_strategies/results` | `s3.json`, `s3_dec.json` (phân rã $a$, $u$, $g$), `extra.json` |
+| | `s3_dec_v2.py` (bổ sung 07/12/2026) | `s3_*.jsonl`, `S3_repo_context_strategies/data/items.v1.jsonl` | `s3_dec_v2.json`, `tab_s3d_v2.tex`, `tab_s3u_level.tex`: $u$, $g$ theo mức L1–L5, trên tập câu chung đủ bằng chứng ở cả BM25 và DGC, và $a$ theo gold từ vết thực thi |
 | | `cross_analysis.py` | S1, S2, S3 | `cross.json`: tỷ lệ giữ lại và chỉ số vị trí $E$, $D$ |
 | | `pilot/regen.py`, `pilot_analysis.py` | `P_replication_ollama/results` | `pilot/regen.json` (kiểm tra V1), `pilot.json` |
 | | `gen_tables.py`, `figs.py` | các tệp JSON trên | `tab_*.tex`, `figures/` (bản tiếng Việt) |
-| `04_meta_analysis_S4_S5/` | `synth_v2.py` | S1, P, S4, S5, `03_cross_study/s3.json` | `v2.json`: phân tích gộp DerSimonian–Laird năm lần chạy, S4, S5; `output/tab_s4*.tex`, `tab_s5.tex`, `tab_meta.tex`, `output/figures/f_meta.pdf` |
+| `04_meta_analysis_S4_S5/` | `synth_v2.py` | S1, P, S4, S5, `03_cross_study/s3.json` | `v2.json`: phân tích gộp DerSimonian–Laird năm lần chạy (kể cả phân tích độ nhạy của $D$: bỏ P, bỏ từng lần chạy), S4, S5; `output/tab_s4*.tex`, `tab_s5.tex`, `tab_meta.tex`, `output/figures/f_meta.pdf` |
 | `05_figures_en/` | `make_figs_en.py` | JSON của 02–04 | `output/`: năm hình tiếng Anh của bài báo cuối |
 
 ## Kiểm tra tái lập
@@ -29,3 +30,5 @@ Ngày 28/11/2026, chạy `run_all.py` trong cấu trúc này cho 11 tệp JSON *
 `02_S1_statistics/AD_rescored.json` là kết quả lưu sẵn, không có tập lệnh sinh trong bộ này.
 
 Các tệp trung gian lớn (`02_S1_statistics/rescored/`, `03_cross_study/s3_*.jsonl`) sinh lại bằng `run_all.py` nên không đưa lên kho.
+
+Bổ sung 07/12/2026 (sau nhận xét của giảng viên): thêm `s3_dec_v2.py` và phân tích độ nhạy của $D$ trong `synth_v2.py`. Các tệp kết quả cũ không đổi; `v2.json` có thêm hai khóa `D_without_P` và `D_leave_one_out`.

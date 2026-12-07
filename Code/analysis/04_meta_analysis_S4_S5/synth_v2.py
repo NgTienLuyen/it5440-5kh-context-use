@@ -219,6 +219,11 @@ META = {
     'E_7B_only': dersimonian_laird([R[k]['E'] for k in fam if k != 'S4_14B'], [R[k]['E_se'] for k in fam if k != 'S4_14B']),
     'runs': fam,
 }
+# Sensitivity of pooled D (added after the 07/12/2026 review): the analysis WITH P is the primary one;
+# dropping P and leave-one-out are sensitivity analyses. P's negative D is not attributed to V1 here,
+# because the distractor-pool composition of P does not differ by position (03_cross_study/pilot/regen.json).
+META['D_without_P'] = dersimonian_laird([R[k]['D'] for k in fam if k != 'P'], [R[k]['D_se'] for k in fam if k != 'P'])
+META['D_leave_one_out'] = {k: dersimonian_laird([R[j]['D'] for j in fam if j != k], [R[j]['D_se'] for j in fam if j != k]) for k in fam}
 
 # ---------------- S3: tương quan mức ô không gồm ô tham chiếu ----------------
 s3 = json.load(open(os.path.join(ROOT, 'analysis/03_cross_study/s3.json'), encoding='utf8'))

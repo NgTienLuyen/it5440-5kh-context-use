@@ -24,6 +24,7 @@ STEPS = [
     ('02_S1_statistics', 'figures2.py', ['matplotlib', 'numpy', 'scipy'], 'figures/: S1 figures (Vietnamese)'),
     ('03_cross_study', 's3_rescore.py', [], 's3_*.jsonl: S3 records rescored with the ccbench scorer'),
     ('03_cross_study', 's3_analysis.py', [], 's3.json: S3 cell accuracies, coverage, decomposition'),
+    ('03_cross_study', 's3_dec_v2.py', [], 's3_dec_v2.json, tab_s3d_v2.tex, tab_s3u_level.tex: u, g by level, common subset, trace gold'),
     ('03_cross_study', 'cross_analysis.py', [], 'cross.json: S1/S2/S3 retention and position indices'),
     ('03_cross_study', os.path.join('pilot', 'regen.py'), [], 'pilot/regen.json: P distractor-pool composition (V1 check)'),
     ('03_cross_study', 'pilot_analysis.py', [], 'pilot.json: P accuracy, retention, 7B pooled profile'),

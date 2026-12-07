@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-07",
+ "source": "arXiv API (export.arxiv.org/api/query), sortBy=relevance, top 100",
+ "queries": [
+  {
+   "name": "Q1 position and length on code",
+   "query": "(abs:\"long context\" OR abs:\"lost in the middle\" OR abs:\"position bias\") AND (abs:code OR abs:\"program comprehension\")",
+   "total_hits": 910,
+   "top100_ours": [
+    "FILM (fully utilize)",
+    "RepoQA",
+    "Storek (Sense and Sensitivity)"
+   ]
+  },
+  {
+   "name": "Q2 sufficient context, utilization",
+   "query": "(abs:\"sufficient context\" OR abs:\"context utilization\") AND (abs:RAG OR abs:retrieval)",
+   "total_hits": 56,
+   "top100_ours": [
+    "Sufficient Context"
+   ]
+  },
+  {
+   "name": "Q3 repository-level context construction",
+   "query": "abs:\"repository-level\" AND (abs:context OR abs:retrieval) AND abs:code",
+   "total_hits": 219,
+   "top100_ours": [
+    "CodeRAG-Bench",
+    "RepoBench",
+    "RepoCoder"
+   ]
+  },
+  {
+   "name": "Q4 context compression for code",
+   "query": "(abs:compress OR abs:compression OR abs:pruning) AND abs:context AND abs:code AND abs:LLM",
+   "total_hits": 335,
+   "top100_ours": [
+    "Jia (compressing code context)",
+    "LongCodeZip"
+   ]
+  },
+  {
+   "name": "Q5 abstention under missing information",
+   "query": "(abs:abstention OR abs:abstain OR abs:unanswerable) AND abs:\"language model\"",
+   "total_hits": 659,
+   "top100_ours": [
+    "AbstentionBench"
+   ]
+  },
+  {
+   "name": "Q6 distractors, irrelevant context",
+   "query": "(abs:distractor OR abs:\"irrelevant context\") AND abs:\"language model\"",
+   "total_hits": 490,
+   "top100_ours": [
+    "GSM-IC (distracted)",
+    "NoLiMa"
+   ]
+  },
+  {
+   "name": "Q7 execution-based code reasoning benchmarks",
+   "query": "(abs:\"code reasoning\" OR abs:\"execution prediction\") AND abs:benchmark",
+   "total_hits": 112,
+   "top100_ours": [
+    "CRUXEval"
+   ]
+  },
+  {
+   "name": "Q8 measurement validity of LLM evaluation",
+   "query": "(abs:\"construct validity\" OR abs:reproducibility OR abs:\"error bars\") AND abs:\"language model\" AND (abs:evaluation OR abs:benchmark)",
+   "total_hits": 2702,
+   "top100_ours": [
+    "Construct validity (Bean)"
+   ]
+  }
+ ]
+}

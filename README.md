@@ -99,7 +99,7 @@ Tách $E$ và $D$ giúp trả lời riêng hai câu hỏi thường bị gộp: 
 2. Nếu $a = 1$ mà độ chính xác vẫn thấp, nút thắt nằm ở **sử dụng**: giảm mã gây nhiễu, thu gọn về các phụ thuộc cần thiết. Sắp xếp lại vị trí chỉ có ích khi mô hình có mức giữa thấp ($D > 0$).
 
 Áp dụng vào dữ liệu của nhóm:
-- Ở S3, khi đã đủ bằng chứng thì $u$ đạt 88–100% với Claude, nên khác biệt giữa các chiến lược nằm ở $a$, và xếp hạng là thành phần quyết định.
+- Ở S3, trên những câu mà cả BM25 lẫn DGC đều đưa đủ bằng chứng, hai mô hình Claude trả lời đúng 94–100% với cả hai chiến lược, nên khác biệt giữa các chiến lược nằm ở $a$, và xếp hạng là thành phần quyết định. Ngoại lệ là câu luồng dữ liệu nhiều bước (L4): dù đủ bằng chứng, $u$ chỉ 33%, tức ở loại câu này nút thắt nằm cả ở sử dụng.
 - Ở S1, P, S4, S5, $a = 1$ nhưng khoảng 3,7K token nhiễu cùng cấu trúc làm mô hình 7B mất 26–53 điểm phần trăm; chỉ thu gọn ngữ cảnh mới khôi phục được.
 
 **Giới hạn của cách đo:**
@@ -127,10 +127,11 @@ Giao thức đo gồm bốn phần:
 | V8 | Không tất định ở nhiệt độ 0, nhạy thứ tự trình bày | Chạy lặp; đo tỷ lệ đổi kết quả khi chỉ đổi thứ tự |
 
 **Câu hỏi nghiên cứu**
-- **RQ1 (khả dụng):** Ở cùng ngân sách token, chiến lược chọn ngữ cảnh ảnh hưởng thế nào đến độ chính xác? Độ bao phủ bằng chứng giải thích được bao nhiêu, và mô hình xử lý ra sao khi thiếu bằng chứng?
-- **RQ2 (vị trí):** Khi đủ bằng chứng, độ chính xác thay đổi thế nào theo vị trí của mã cần thiết?
-- **RQ3 (khối lượng nhiễu):** Nhiễu, độ dài và quy mô mô hình ảnh hưởng thế nào? Thu gọn hay sắp xếp lại ngữ cảnh có khôi phục được độ chính xác không?
-- **RQ4 (hiệu lực đo):** Các nguồn sai lệch đo lớn đến đâu?
+- **RQ1 (hiệu lực đo):** Những lựa chọn thiết kế nào của phép đo (nội dung độn, bộ phân tích đầu ra, giới hạn đầu ra, thứ tự trình bày, oracle) làm thay đổi kết luận, và thay đổi bao nhiêu?
+- **RQ2 (khả dụng):** Ở cùng ngân sách token, chiến lược chọn ngữ cảnh ảnh hưởng thế nào đến $a$ và độ chính xác khi đã tính đến độ khó của câu hỏi, và thành phần nào của bộ dựng theo đồ thị là quyết định?
+- **RQ3 (sử dụng theo vị trí):** Khi $a = 1$, hồ sơ vị trí ($E$, $D$) có lặp lại qua các lần chạy độc lập không, và có đổi theo quy mô, độ dài không?
+- **RQ4 (sử dụng dưới nhiễu):** Mã nhiễu cùng cấu trúc làm giảm $u$ bao nhiêu, và thu gọn hay sắp xếp lại khôi phục được bao nhiêu?
+- **RQ5 (thiếu bằng chứng):** Khi $a = 0$, mô hình từ chối hay đoán sai, và tỷ lệ từ chối có đủ để kích hoạt truy xuất thêm không?
 
 ## 2. Các bài báo gốc của Đề tài 5
 
@@ -176,17 +177,18 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 
 ### 4.2. Trả lời câu hỏi nghiên cứu
 
-- **RQ1:** Ở cùng ngân sách token, chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t.; xếp hạng là thành phần quyết định. Dựng ngữ cảnh theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng nhưng không tăng độ chính xác, vì khi đã đủ bằng chứng các mô hình lớn dùng được gần như trọn vẹn (tương quan bao phủ–độ chính xác $r$ = 0,98 / 0,96). Khi thiếu bằng chứng, mô hình 14B phần lớn từ chối, còn 7B phần lớn đoán sai.
-- **RQ2:** Hiệu ứng vị trí gắn với **họ mô hình** hơn là với quy mô.
-  - Họ Qwen2.5-Coder ưu ái mã ở đầu ngữ cảnh, ổn định qua năm lần chạy: $E$ gộp = −18,2 [−24,1; −12,2] đ.p.t., $I^2$ = 0%; hiệu ứng vẫn giữ ở bản 14B.
-  - qwen3.5-9B chỉ có dạng chữ U khi ngữ cảnh dài 16K.
-  - Hai mô hình lớn trên mã thật có ưu thế nhẹ ở vị trí cuối.
-  - Đường cong chữ U của *Lost in the Middle* không phải hồ sơ vị trí phổ quát.
+- **RQ1:** Bốn nguồn sai lệch đủ lớn để tạo ra hoặc che mất một hiệu ứng nếu không được kiểm soát: độn thay đổi theo vị trí, lỗi bộ phân tích đầu ra, cắt cụt đầu ra và tính không tất định. Ví dụ, sửa bộ phân tích đầu ra ở S1 làm C0 tăng từ 16/60 lên 29/60; chỉ đổi thứ tự khối mã đã làm 22–30% mục đổi kết quả (S4).
+- **RQ2:** Ở cùng ngân sách token, chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t.; xếp hạng là thành phần quyết định. Dựng ngữ cảnh theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng nhưng không tăng độ chính xác. Trên tập câu mà cả hai chiến lược đều đủ bằng chứng, $u$ như nhau (94–100%), nên khác biệt nằm ở $a$; riêng câu luồng dữ liệu nhiều bước (L4), $u$ vẫn thấp dù đủ bằng chứng.
 - **RQ3:**
+  - Họ Qwen2.5-Coder ưu ái mã ở đầu ngữ cảnh, ổn định qua năm lần chạy: $E$ gộp = −18,2 [−24,1; −12,2] đ.p.t., $I^2$ = 0%; hiệu ứng vẫn giữ ở bản 14B, nên không đổi chiều theo quy mô trong họ này.
+  - Có phải đặc tính của họ mô hình hay không thì **chưa kết luận được**: qwen3.5-9B không có ưu thế đầu nhưng gần trần (C0 100%).
+  - Mức giữa thấp ($D$) kém vững hơn: gộp năm lần chạy $D$ = +9,3 [3,3; 15,3], $I^2$ = 45%; bỏ một lần chạy bất kỳ ngoài P thì khoảng tin cậy chạm 0.
+  - Hai mô hình lớn trên mã thật có ưu thế nhẹ ở vị trí cuối; đường cong chữ U của *Lost in the Middle* không phải hồ sơ vị trí phổ quát.
+- **RQ4:**
   - Mã nhiễu có cấu trúc giống mã cần thiết làm mô hình 7B mất 26–53 đ.p.t., dù bằng chứng luôn có mặt.
-  - **Thu gọn** ngữ cảnh về đúng các phụ thuộc cần thiết khôi phục được độ chính xác.
+  - **Thu gọn** ngữ cảnh về đúng các phụ thuộc cần thiết khôi phục được độ chính xác (trên mã tổng hợp, nơi bao đóng trùng tập cần thiết: đây là cận trên).
   - **Sắp xếp lại** chỉ có ích với mô hình có mức giữa thấp kiểu chữ U.
-- **RQ4:** Bốn nguồn sai lệch đủ lớn để tạo ra hoặc che mất một hiệu ứng nếu không được kiểm soát: độn thay đổi theo vị trí, lỗi bộ phân tích đầu ra, cắt cụt đầu ra và tính không tất định. Ví dụ, sửa bộ phân tích đầu ra ở S1 làm C0 tăng từ 16/60 lên 29/60; chỉ đổi thứ tự khối mã đã làm 22–30% mục đổi kết quả (S4).
+- **RQ5:** Khi thiếu bằng chứng ($a = 0$), mô hình 14B từ chối 24/40 mục, còn 7B đoán sai 23/40 mục.
 
 **Thông điệp chung:** một con số độ chính xác không đủ để đánh giá cách dựng ngữ cảnh. Cần biết bằng chứng có mặt hay không, mô hình có dùng được hay không, và kết quả có lặp lại khi đo lại hay không.
 
@@ -196,6 +198,8 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 |---|---|
 | Bài báo tiếng Anh, mẫu IEEE | [`Paper_publish/main_ieee.pdf`](Paper_publish/main_ieee.pdf) |
 | Bài báo tiếng Anh, mẫu Springer Nature | [`Paper_publish/main_springer.pdf`](Paper_publish/main_springer.pdf) |
+| Bài báo tiếng Anh, bản hội nghị 11 trang và phụ lục trực tuyến | [`Paper_publish/main_conference_ieee.pdf`](Paper_publish/main_conference_ieee.pdf), [`Paper_publish/appendix_online.pdf`](Paper_publish/appendix_online.pdf) |
+| Nhật ký tìm kiếm tài liệu (chạy lại được) | [`Paper_references/search_log/`](Paper_references/search_log) |
 | Bài báo tiếng Việt | [`Paper_publish/paper_khung_vi.pdf`](Paper_publish/paper_khung_vi.pdf) |
 | Báo cáo tiểu luận cuối kỳ | [`Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx`](Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx) |
 | Slide báo cáo tiến độ lần 1 và lần 2 | [`Slide/`](Slide) |
@@ -213,7 +217,7 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 |---|---|
 | [`Code/`](Code) | Mã nguồn, dữ liệu, nhật ký thô và phân tích của S1–S5 và P; `analysis/` sinh lại bảng và hình của bài báo |
 | [`Paper_references/`](Paper_references) | Tài liệu tham khảo nhóm đã dùng |
-| [`Paper_publish/`](Paper_publish) | Bài báo (IEEE, Springer Nature, tiếng Việt) |
+| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 23 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 11 trang) kèm `appendix_online.pdf`, mẫu Springer Nature (`main_springer.pdf`), tiếng Việt (`paper_khung_vi.pdf`) |
 | [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ |
 | [`Slide/`](Slide) | Slide báo cáo tiến độ |
 
