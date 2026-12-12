@@ -24,4 +24,4 @@
 
 ## Kết quả (12/12/2026)
 
-Phiếu gốc của hai người duyệt lưu ngoài kho; nhóm trưởng nhập lại kết quả vào `ket_qua_nhap_lai.csv`. Hai file `S3_audit_*.xlsx` trong thư mục này là mẫu trống. Chạy `python tinh_dong_thuan.py` ra `audit_result.json` và `manual_audit_sample_human.csv`: hai người đồng ý với nhau và với bộ chấm ở 40/40 bản ghi, κ = 1,0; không có bản ghi nào bộ chấm sai.
+Phiếu gốc của hai người duyệt lưu ngoài kho; nhóm trưởng nhập lại kết quả vào `ket_qua_nhap_lai.csv` và vào cột ĐÁNH GIÁ của hai file `S3_audit_*.xlsx` (sheet `NguonDuLieu` trong mỗi file ghi rõ nguồn). Chạy `python tinh_dong_thuan.py` ra `audit_result.json` và `manual_audit_sample_human.csv`: hai người đồng ý với nhau và với bộ chấm ở 40/40 bản ghi, κ = 1,0; không có bản ghi nào bộ chấm sai.

@@ -32,6 +32,9 @@ def kappa(a, b):
 
 t, l = read(os.path.join(HERE, 'S3_audit_Thịnh.xlsx')), read(os.path.join(HERE, 'S3_audit_Lâm.xlsx'))
 source = 'S3_audit_Thịnh.xlsx, S3_audit_Lâm.xlsx'
+_wb = load_workbook(os.path.join(HERE, 'S3_audit_Thịnh.xlsx'))
+if 'NguonDuLieu' in _wb.sheetnames:
+    source += ' (nhóm trưởng nhập lại từ phiếu gốc của hai người duyệt, lưu ngoài kho; xem sheet NguonDuLieu)'
 if all(x is None for x in t + l):
     m = {'đúng': True, 'dung': True, 'sai': False}
     with open(os.path.join(HERE, 'ket_qua_nhap_lai.csv'), encoding='utf8') as f:

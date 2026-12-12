@@ -1,5 +1,5 @@
 {
- "source": "ket_qua_nhap_lai.csv (nhóm trưởng nhập lại từ phiếu gốc của hai người duyệt, lưu ngoài kho)",
+ "source": "S3_audit_Thịnh.xlsx, S3_audit_Lâm.xlsx (nhóm trưởng nhập lại từ phiếu gốc của hai người duyệt, lưu ngoài kho; xem sheet NguonDuLieu)",
  "n": 40,
  "rater_vs_rater": {
   "agree": 40,
