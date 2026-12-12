@@ -205,6 +205,24 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 | Slide báo cáo tiến độ lần 1 và lần 2 | [`Slide/`](Slide) |
 | Mã nguồn, dữ liệu, nhật ký thô, phân tích | [`Code/`](Code) (xem [`Code/README.md`](Code/README.md)) |
 
+### 4.4. Công cụ dùng lại được
+
+| Công cụ | Dùng để | Vị trí |
+|---|---|---|
+| `ccbench` + repository `frostline` | Benchmark hiểu repository: đáp án tính bằng thực thi, đơn vị gold, vết động, 13 chiến lược dựng ngữ cảnh theo ngân sách token | [`Code/S3_repo_context_strategies/`](Code/S3_repo_context_strategies) |
+| Bộ sinh SemTrace-Dep | Sinh chuỗi hàm có đáp án thực thi; kiểm soát V1 qua `filler_hash`, điều khiển $a$ theo cấu tạo (C3call, C3ref) | [`Code/S4_scale_ladder_indirect_calls/`](Code/S4_scale_ladder_indirect_calls), [`Code/S5_fixed_filler_local/pilot/pilot.py`](Code/S5_fixed_filler_local/pilot/pilot.py) |
+| Bộ phân tích hồ sơ vị trí | Tính độ chính xác theo vị trí, $E$, $D$ (KTC 95% bootstrap), $R$ và McNemar cho một mô hình bất kỳ | [`Code/analysis/position_profile.py`](Code/analysis/position_profile.py); gộp nhiều lần chạy (DerSimonian–Laird): [`Code/analysis/04_meta_analysis_S4_S5/`](Code/analysis/04_meta_analysis_S4_S5) |
+
+Đo hồ sơ vị trí cho mô hình của bạn (Ollama, khoảng 50 mục, 200 lời gọi; thêm C2, C3 thì 300):
+
+```bash
+cd Code/S5_fixed_filler_local/pilot
+python pilot.py --model <tên-mô-hình> --n 50 --tokens 4000 --cot --k 5 --depth 2 --max-out 2048 --conds C0,C1 --seed 3
+python ../../analysis/position_profile.py results/<tệp-kết-quả>.jsonl
+```
+
+Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai tệp qwen3.5-9B 16K của S5 cho $D=+20{,}0$ [10,0; 32,0], trên tệp của P cho $E=-18{,}0$, khớp bài báo. Gói pip và bản lưu trữ có DOI (Zenodo) sẽ được bổ sung khi nộp hội nghị.
+
 **Giới hạn** (chi tiết ở Mục 6 của báo cáo):
 - Mỗi ô chỉ chạy một lần; mỗi lần chạy trên chuỗi hàm tổng hợp chỉ có 40–60 mục.
 - Mô hình mở đều thuộc dòng Qwen, tối đa 14B.
