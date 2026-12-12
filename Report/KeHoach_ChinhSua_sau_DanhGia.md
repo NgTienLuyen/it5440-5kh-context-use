@@ -13,9 +13,9 @@ Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). 
 | A5 | Bảng từ khóa song ngữ (15 cặp) và nhật ký tìm kiếm chạy thật | ✅ | Báo cáo Bảng 2.1, Phụ lục D; `Paper_references/search_log/` (chạy lại bằng `arxiv_search.py`) |
 | A6 | Mục Triết lý khoa học (5 nguyên tắc, mỗi nguyên tắc chỉ ra chỗ thể hiện) | ✅ | Báo cáo Mục 1.5; đoạn "Methodological stance" / "Lập trường phương pháp" trong bài báo |
 | A7 | Đóng góp C1–C5 và bộ 5 RQ (theo gợi ý ở Kịch bản 2) | ✅ | Mục 1.2, 1.3 báo cáo; Giới thiệu và bảng RQ của bài báo; Kết quả sắp theo RQ1–RQ5 |
-| A8 | Mối đe dọa mới: trần qwen3.5-9B, tập con $u$ ở S3, harness Claude CLI, loại P post hoc, chưa có người duyệt bộ chấm S3 | ✅ | Mục Threats / 5.4 ở mọi bản |
+| A8 | Mối đe dọa mới: trần qwen3.5-9B, tập con $u$ ở S3, harness Claude CLI, loại P post hoc, kết quả người duyệt bộ chấm S3 (cập nhật 12/12/2026) | ✅ | Mục Threats / 5.4 ở mọi bản |
 | A9 | Bản hội nghị 10–12 trang và phụ lục trực tuyến | ✅ | `Paper_publish/main_conference_ieee.pdf` (11 trang), `appendix_online.pdf` (24 mục) |
-| A10 | Đồng bộ một bộ số, một bộ khẳng định | ✅ (trừ slide) | IEEE 23 tr., Springer 35 tr., tiếng Việt 22 tr., báo cáo 68 tr., README. Slide tiến độ lần 1, 2 là bản ghi lịch sử nên giữ nguyên; slide bảo vệ cuối kỳ sẽ làm theo bộ số mới |
+| A10 | Đồng bộ một bộ số, một bộ khẳng định | ✅ | IEEE 23 tr., Springer 35 tr., tiếng Việt 22 tr., báo cáo 68 tr., README. Slide tiến độ lần 1, 2 giữ nguyên làm bản ghi lịch sử; slide bảo vệ `Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pptx` (56 slide, 12/12/2026) theo bộ số mới, có slide "Những điểm đã chỉnh sửa sau đánh giá" |
 
 ## Nhóm B. Cần chạy lại mô hình — ⏸ ĐỂ SAU (quyết định ngày 12/12/2026)
 
@@ -28,13 +28,13 @@ Nhóm quyết định không chạy lại mô hình ở giai đoạn tiểu lu�
 | B3 | Thêm một họ mô hình ngoài Qwen và Qwen2.5-Coder-32B | M4 Pro 48 GB | ⏸ |
 | B4 | Chạy Self-Route (tín hiệu từ chối của 14B), LongCodeZip | theo phân công | ⏸ |
 
-## Nhóm C. Nhóm tự quyết hoặc tự điền — ⬜ CHƯA LÀM (ưu tiên tiếp theo: C2, C1)
+## Nhóm C. Nhóm tự quyết hoặc tự điền — ⚠️ CÒN C4, C5 (cập nhật 12/12/2026)
 
 | # | Việc | Gợi ý người làm | Trạng thái |
 |---|---|---|---|
-| C1 | Người thật duyệt 40 bản ghi S3 (`human_verdict`), tính đồng thuận và κ | Thịnh và Lâm (độc lập; Tuấn là tác giả S3 nên không duyệt) | ⬜ |
-| C2 | Điền `[CẦN]`: tỷ lệ % đóng góp; CRediT; người kiểm tra Phụ lục A; tác giả, liên kết [25], [26], [49] (nhiệm vụ của Thịnh, Lâm đã giao theo C1, 12/12/2026) | Cả nhóm (form: `Bao_cao/C2_ThongTinCanDien.md`) | ⚠️ |
-| C3 | Nhà cung cấp endpoint, mã mô hình, ngày truy cập của DeepSeek-V4-Flash và Qwen3.6-27B (S2) | Vinh | ⬜ |
+| C1 | Người thật duyệt 40 bản ghi S3 (`human_verdict`), tính đồng thuận và κ | Thịnh và Lâm (độc lập; Tuấn là tác giả S3 nên không duyệt) | ✅ cả hai đồng ý với bộ chấm 40/40, κ = 1,0 (nhóm trưởng xác nhận 12/12/2026); đã ghi vào báo cáo và 4 bản bài báo. Bộ duyệt ở `Code/S3_repo_context_strategies/audit/`; tệp Excel gốc của hai người duyệt chưa đưa vào kho |
+| C2 | Điền `[CẦN]`: tỷ lệ % đóng góp; CRediT; người kiểm tra Phụ lục A; tác giả, liên kết [25], [26], [49] | Cả nhóm (form: `Bao_cao/C2_ThongTinCanDien.md`) | ✅ báo cáo, IEEE, Springer, bản tiếng Việt không còn `[CẦN]`/`[TODO]`; riêng bản hội nghị còn `\todo{CRediT}` (điền khi nộp hội nghị) |
+| C3 | Nhà cung cấp endpoint, mã mô hình, ngày truy cập của DeepSeek-V4-Flash và Qwen3.6-27B (S2) | Vinh | ✅ mã mô hình và thời gian chạy (23:06 11/11 – 05:36 12/11/2026) lấy từ nhật ký; endpoint tương thích OpenAI trên máy chủ riêng của một doanh nghiệp, tên đơn vị không công bố vì bảo mật |
 | C4 | Xin đồng ý của giảng viên và CMC University về danh sách tác giả; khai báo dùng AI theo nơi nộp | Luyện | ⬜ |
 | C5 | Zenodo DOI cho `Code/` và benchmark frostline | Luyện | ⬜ |
 
@@ -42,17 +42,26 @@ Nhóm quyết định không chạy lại mô hình ở giai đoạn tiểu lu�
 
 | # | Mục | Trạng thái |
 |---|---|---|
-| 1 | Không còn `[CẦN]`, `[TODO]` | ⚠️ còn mục của nhóm C |
+| 1 | Không còn `[CẦN]`, `[TODO]` | ✅ (bản hội nghị còn 2 `\todo`: Zenodo DOI, CRediT; điền khi nộp hội nghị) |
 | 2 | Code Comprehensor [8] đủ thông tin và được trích | ✅ |
 | 3 | Định vị so với Joren 2025, RAGChecker; bảng từ khóa; nhật ký tìm kiếm | ✅ |
 | 4 | "Họ mô hình, không phải quy mô" đã kiểm hoặc đã thu hẹp | ✅ đã thu hẹp (kiểm bằng thực nghiệm ở B1 để sau) |
 | 5 | $u$ ở S3 theo mức hoặc tập chung; $a$ theo gold vết | ✅ |
 | 6 | Gộp D có P (chính) và bỏ P (độ nhạy); không quy cho V1 | ✅ |
 | 7 | C3 và S4-H4 là cận trên / đúng theo cấu tạo | ✅ |
-| 8 | 40 bản ghi S3 có người duyệt | ⬜ (C1) |
+| 8 | 40 bản ghi S3 có người duyệt | ✅ 40/40, κ = 1,0 |
 | 9 | Mục triết lý khoa học; đóng góp C1–C5 | ✅ |
-| 10 | Mã mô hình, ngày truy cập, nhà cung cấp; harness Claude CLI | ⚠️ harness đã nêu; endpoint S2 chờ C3 |
-| 11 | Tác giả được đồng ý; CRediT; khai báo AI có người kiểm tra | ⚠️ đã có mục khai báo AI; chờ C2, C4 |
+| 10 | Mã mô hình, ngày truy cập, nhà cung cấp; harness Claude CLI | ✅ (nhà cung cấp S2 nêu ở mức "máy chủ riêng của doanh nghiệp" vì bảo mật) |
+| 11 | Tác giả được đồng ý; CRediT; khai báo AI có người kiểm tra | ⚠️ khai báo AI và tỷ lệ đóng góp đã có; chờ C4 (đồng ý của giảng viên) |
 | 12 | Bản hội nghị 10–12 trang; Zenodo DOI | ⚠️ bản hội nghị xong; DOI chờ C5 |
 
-Tổng: 7/12 xong, 3/12 làm một phần, 2/12 chưa làm (mục 1 và 8, đều thuộc nhóm C; không cần chạy lại mô hình).
+Tổng (12/12/2026): 10/12 xong, 2/12 làm một phần (mục 11 chờ C4; mục 12 chờ Zenodo DOI ở C5). Cả hai không chặn việc bảo vệ tiểu luận.
+
+## Việc còn lại
+
+1. Gửi email trả lời đánh giá cho giảng viên, kèm link kho mã (Luyện).
+2. C4: xin đồng ý của giảng viên và CMC University về danh sách tác giả, trước khi nộp arXiv hoặc hội nghị (Luyện).
+3. C5: Zenodo DOI, rồi điền vào bản hội nghị cùng CRediT (Luyện, khi nộp hội nghị).
+4. Tùy chọn: đưa tệp Excel đã điền của Thịnh và Lâm vào `audit/` và chạy `tinh_dong_thuan.py` để lưu bằng chứng gốc.
+5. Mỗi thành viên ôn phần mình cho buổi bảo vệ.
+6. Nhóm B: để sau, khi chuẩn bị nộp hội nghị.
