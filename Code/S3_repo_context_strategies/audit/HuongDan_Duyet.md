@@ -21,3 +21,7 @@
 - Nếu câu trả lời có nhiều giá trị mâu thuẫn nhau, lấy giá trị cuối cùng mô hình khẳng định là đáp án.
 
 **Nộp:** gửi lại file đã điền cho nhóm trưởng. Khi đủ cả hai file, chạy `python tinh_dong_thuan.py` để có tỷ lệ đồng thuận giữa hai người, giữa mỗi người với bộ chấm, và hệ số κ.
+
+## Kết quả (12/12/2026)
+
+Phiếu gốc của hai người duyệt lưu ngoài kho; nhóm trưởng nhập lại kết quả vào `ket_qua_nhap_lai.csv`. Hai file `S3_audit_*.xlsx` trong thư mục này là mẫu trống. Chạy `python tinh_dong_thuan.py` ra `audit_result.json` và `manual_audit_sample_human.csv`: hai người đồng ý với nhau và với bộ chấm ở 40/40 bản ghi, κ = 1,0; không có bản ghi nào bộ chấm sai.

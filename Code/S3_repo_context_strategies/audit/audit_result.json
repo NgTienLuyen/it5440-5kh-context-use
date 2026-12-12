@@ -1,0 +1,18 @@
+{
+ "source": "ket_qua_nhap_lai.csv (nhóm trưởng nhập lại từ phiếu gốc của hai người duyệt, lưu ngoài kho)",
+ "n": 40,
+ "rater_vs_rater": {
+  "agree": 40,
+  "kappa": 1.0
+ },
+ "thinh_vs_scorer": {
+  "agree": 40,
+  "kappa": 1.0
+ },
+ "lam_vs_scorer": {
+  "agree": 40,
+  "kappa": 1.0
+ },
+ "disagreements_between_raters": [],
+ "scorer_errors_on_consensus": []
+}

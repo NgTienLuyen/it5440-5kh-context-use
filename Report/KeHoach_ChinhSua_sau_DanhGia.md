@@ -32,7 +32,7 @@ Nhóm quyết định không chạy lại mô hình ở giai đoạn tiểu lu�
 
 | # | Việc | Gợi ý người làm | Trạng thái |
 |---|---|---|---|
-| C1 | Người thật duyệt 40 bản ghi S3 (`human_verdict`), tính đồng thuận và κ | Thịnh và Lâm (độc lập; Tuấn là tác giả S3 nên không duyệt) | ✅ cả hai đồng ý với bộ chấm 40/40, κ = 1,0 (nhóm trưởng xác nhận 12/12/2026); đã ghi vào báo cáo và 4 bản bài báo. Bộ duyệt ở `Code/S3_repo_context_strategies/audit/`; tệp Excel gốc của hai người duyệt chưa đưa vào kho |
+| C1 | Người thật duyệt 40 bản ghi S3 (`human_verdict`), tính đồng thuận và κ | Thịnh và Lâm (độc lập; Tuấn là tác giả S3 nên không duyệt) | ✅ cả hai đồng ý với bộ chấm 40/40, κ = 1,0 (nhóm trưởng xác nhận 12/12/2026); đã ghi vào báo cáo và 4 bản bài báo. Kết quả nhóm trưởng nhập lại từ phiếu gốc: `audit/ket_qua_nhap_lai.csv`; `tinh_dong_thuan.py` cho `audit_result.json` (40/40, κ = 1,0 cho cả hai cặp với bộ chấm và giữa hai người); phiếu gốc lưu ngoài kho |
 | C2 | Điền `[CẦN]`: tỷ lệ % đóng góp; CRediT; người kiểm tra Phụ lục A; tác giả, liên kết [25], [26], [49] | Cả nhóm (form: `Bao_cao/C2_ThongTinCanDien.md`) | ✅ báo cáo, IEEE, Springer, bản tiếng Việt không còn `[CẦN]`/`[TODO]`; riêng bản hội nghị còn `\todo{CRediT}` (điền khi nộp hội nghị) |
 | C3 | Nhà cung cấp endpoint, mã mô hình, ngày truy cập của DeepSeek-V4-Flash và Qwen3.6-27B (S2) | Vinh | ✅ mã mô hình và thời gian chạy (23:06 11/11 – 05:36 12/11/2026) lấy từ nhật ký; endpoint tương thích OpenAI trên máy chủ riêng của một doanh nghiệp, tên đơn vị không công bố vì bảo mật |
 | C4 | Xin đồng ý của giảng viên và CMC University về danh sách tác giả; khai báo dùng AI theo nơi nộp | Luyện | ⬜ |
@@ -62,6 +62,5 @@ Tổng (12/12/2026): 10/12 xong, 2/12 làm một phần (mục 11 chờ C4; mụ
 1. Gửi email trả lời đánh giá cho giảng viên, kèm link kho mã (Luyện).
 2. C4: xin đồng ý của giảng viên và CMC University về danh sách tác giả, trước khi nộp arXiv hoặc hội nghị (Luyện).
 3. C5: Zenodo DOI, rồi điền vào bản hội nghị cùng CRediT (Luyện, khi nộp hội nghị).
-4. Tùy chọn: đưa tệp Excel đã điền của Thịnh và Lâm vào `audit/` và chạy `tinh_dong_thuan.py` để lưu bằng chứng gốc.
-5. Mỗi thành viên ôn phần mình cho buổi bảo vệ.
-6. Nhóm B: để sau, khi chuẩn bị nộp hội nghị.
+4. Mỗi thành viên ôn phần mình cho buổi bảo vệ.
+5. Nhóm B: để sau, khi chuẩn bị nộp hội nghị.

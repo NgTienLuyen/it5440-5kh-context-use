@@ -1,6 +1,8 @@
 """Agreement between the two human raters and the S3 scorer (s2).
 
 Run after both workbooks are filled: python tinh_dong_thuan.py
+If the workbooks are blank, verdicts are read from ket_qua_nhap_lai.csv (re-entered by the
+team lead from the raters' original sheets, kept outside the repo); the source is recorded in the output.
 Writes audit_result.json and fills human_verdict in a copy of the sample (manual_audit_sample_human.csv).
 """
 import csv, json, os
@@ -29,6 +31,15 @@ def kappa(a, b):
 
 
 t, l = read(os.path.join(HERE, 'S3_audit_Thịnh.xlsx')), read(os.path.join(HERE, 'S3_audit_Lâm.xlsx'))
+source = 'S3_audit_Thịnh.xlsx, S3_audit_Lâm.xlsx'
+if all(x is None for x in t + l):
+    m = {'đúng': True, 'dung': True, 'sai': False}
+    with open(os.path.join(HERE, 'ket_qua_nhap_lai.csv'), encoding='utf8') as f:
+        rec = list(csv.DictReader(line for line in f if not line.startswith('#')))
+    assert [r['item_id'] for r in rec] == [r['item_id'] for r in rows], 'ket_qua_nhap_lai.csv lệch thứ tự mẫu'
+    t = [m.get(r['thinh'].strip().lower()) for r in rec]
+    l = [m.get(r['lam'].strip().lower()) for r in rec]
+    source = 'ket_qua_nhap_lai.csv (nhóm trưởng nhập lại từ phiếu gốc của hai người duyệt, lưu ngoài kho)'
 missing = [i + 1 for i, (x, y) in enumerate(zip(t, l)) if x is None or y is None]
 if missing:
     raise SystemExit(f'Chưa điền đủ: dòng {missing}')
@@ -37,6 +48,7 @@ n = len(rows)
 agree = lambda a, b: sum(x == y for x, y in zip(a, b))
 consensus = [x if x == y else None for x, y in zip(t, l)]
 res = {
+    'source': source,
     'n': n,
     'rater_vs_rater': {'agree': agree(t, l), 'kappa': round(kappa(t, l), 3)},
     'thinh_vs_scorer': {'agree': agree(t, auto), 'kappa': round(kappa(t, auto), 3)},
