@@ -71,3 +71,12 @@ Tổng (12/12/2026): 11/12 xong, 1/12 làm một phần (mục 12 chờ Zenodo D
 - Thêm định danh mô hình Claude (claude-haiku-5-5, claude-sonnet-5-5; 13/11/2026) và hệ quả thiên lệch chọn mẫu của S2 (oracle DeepSeek 93,8%).
 - Thêm đoạn "What would change our conclusions" vào bản IEEE, Springer, tiếng Việt.
 - Báo cáo: sửa ánh xạ khoảng trống → RQ ở Mục 2.3 theo bộ RQ mới; bỏ "(theo tóm tắt)" ở dòng Štorek; Mục 2.1 không còn mâu thuẫn với nhật ký tìm kiếm; ví dụ phân rã ở S3 dùng g = 17/44 nên ra đúng 56,2%.
+
+## Rà soát đối chiếu Phần II của bản đánh giá (12/12/2026)
+
+| Kịch bản | P0 | P1 | P2 |
+|---|---|---|---|
+| 1. Tài liệu | ✅ [8] trích ở mục dựng ngữ cảnh cấp repository, định vị DGC; Joren, RAGChecker, Bean và đoạn khác biệt của lăng kính $a\cdot u$; Bảng 2.1 (15 cặp); nhật ký tìm kiếm (Phụ lục D). Chưa có tiêu chí loại trừ chính thức và sơ đồ lọc, ghi là giới hạn | ✅ Long Code Arena, SWE-bench Lite, Agentless, AbstentionBench. Thông tin xuất bản chính thức cập nhật cho CRUXEval (ICML 2024), Found in the Middle (Findings ACL 2024), Serial Position Effects (Findings ACL 2025), Trace Gadgets (ASIA CCS 2026), RepoQA (ICML 2024 Workshop LCFM); các mục còn lại chưa có nơi đăng chính thức nên giữ arXiv. [25], [26] chờ Zenodo (C5) | ⬜ bảng so sánh theo trục chưa làm |
+| 2. RQ, thực nghiệm | ✅ bộ 5 RQ; A1, A2; C1 (người duyệt 40/40) | ⏸ Nhóm B | ⏸ |
+| 3. Đóng góp, triết lý | ✅ C1–C5; triết lý 5 nguyên tắc (báo cáo Mục 1.5, đoạn Methodological stance); thu hẹp C3 | ✅ đoạn "What would change our conclusions" ở mọi bản | – |
+| 4. Bài báo | ✅ không còn chỗ trống; Tóm tắt, Kết luận đồng bộ; bản hội nghị 11 trang; mã mô hình, ngày, nhà cung cấp, harness; tác giả được đồng ý | ⚠️ Zenodo DOI (C5); ⏸ chạy bổ sung | ⏸ bản tạp chí |
