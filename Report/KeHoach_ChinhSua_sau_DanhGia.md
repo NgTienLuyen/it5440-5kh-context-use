@@ -32,8 +32,8 @@ Nhóm quyết định không chạy lại mô hình ở giai đoạn tiểu lu�
 
 | # | Việc | Gợi ý người làm | Trạng thái |
 |---|---|---|---|
-| C1 | Người thật duyệt 40 bản ghi S3 (`human_verdict`), tính đồng thuận và κ | Tuấn + một bạn | ⬜ |
-| C2 | Điền `[CẦN]`: nhiệm vụ của Thịnh, Lâm; tỷ lệ % đóng góp; CRediT; người kiểm tra Phụ lục A; tác giả, liên kết [25], [26], [49] | Cả nhóm | ⬜ |
+| C1 | Người thật duyệt 40 bản ghi S3 (`human_verdict`), tính đồng thuận và κ | Thịnh và Lâm (độc lập; Tuấn là tác giả S3 nên không duyệt) | ⬜ |
+| C2 | Điền `[CẦN]`: tỷ lệ % đóng góp; CRediT; người kiểm tra Phụ lục A; tác giả, liên kết [25], [26], [49] (nhiệm vụ của Thịnh, Lâm đã giao theo C1, 12/12/2026) | Cả nhóm (form: `Bao_cao/C2_ThongTinCanDien.md`) | ⚠️ |
 | C3 | Nhà cung cấp endpoint, mã mô hình, ngày truy cập của DeepSeek-V4-Flash và Qwen3.6-27B (S2) | Vinh | ⬜ |
 | C4 | Xin đồng ý của giảng viên và CMC University về danh sách tác giả; khai báo dùng AI theo nơi nộp | Luyện | ⬜ |
 | C5 | Zenodo DOI cho `Code/` và benchmark frostline | Luyện | ⬜ |
