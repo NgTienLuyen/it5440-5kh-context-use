@@ -80,3 +80,10 @@ Tổng (12/12/2026): 11/12 xong, 1/12 làm một phần (mục 12 chờ Zenodo D
 | 2. RQ, thực nghiệm | ✅ bộ 5 RQ; A1, A2; C1 (người duyệt 40/40) | ⏸ Nhóm B | ⏸ |
 | 3. Đóng góp, triết lý | ✅ C1–C5; triết lý 5 nguyên tắc (báo cáo Mục 1.5, đoạn Methodological stance); thu hẹp C3 | ✅ đoạn "What would change our conclusions" ở mọi bản | – |
 | 4. Bài báo | ✅ không còn chỗ trống; Tóm tắt, Kết luận đồng bộ; bản hội nghị 11 trang; mã mô hình, ngày, nhà cung cấp, harness; tác giả được đồng ý | ⚠️ Zenodo DOI (C5); ⏸ chạy bổ sung | ⏸ bản tạp chí |
+
+## Rà soát phần tổng quan và mục "Thiên lệch và rò rỉ" (12/12/2026)
+
+- Ba điểm kéo điểm xuống ở phần kết luận chung (diễn giải vượt dữ liệu, loại P post hoc, phần hoàn thiện chưa xong): đã xử lý ở A2, A3, C1, C2.
+- `Code/S3_repo_context_strategies/docs/pilot_experiment_report.md` (câu thầy trích "chưa có người duyệt") và README của S3: thêm ghi chú cập nhật trỏ tới kết quả người duyệt trong `audit/`; nội dung gốc giữ làm bản ghi lịch sử.
+- Quét lại toàn bộ 623 tệp trong kho: không có khóa API, token, đường dẫn cá nhân; siêu dữ liệu tệp Office không chứa email. Sửa tiêu đề siêu dữ liệu của báo cáo từ "Báo cáo tiến độ (v2)" thành "Báo cáo tiểu luận cuối kỳ".
+- Thiên lệch tập "đủ bằng chứng" ở S3 lệch về câu dễ: đã nêu ở Threats (construct validity) và báo $u$ theo mức, trên tập chung.
