@@ -99,7 +99,7 @@ Tách $E$ và $D$ giúp trả lời riêng hai câu hỏi thường bị gộp: 
 2. Nếu $a = 1$ mà độ chính xác vẫn thấp, nút thắt nằm ở **sử dụng**: giảm mã gây nhiễu, thu gọn về các phụ thuộc cần thiết. Sắp xếp lại vị trí chỉ có ích khi mô hình có mức giữa thấp ($D > 0$).
 
 Áp dụng vào dữ liệu của nhóm:
-- Ở S3, trên những câu mà cả BM25 lẫn DGC đều đưa đủ bằng chứng, hai mô hình Claude trả lời đúng 94–100% với cả hai chiến lược, nên khác biệt giữa các chiến lược nằm ở $a$, và xếp hạng là thành phần quyết định. Ngoại lệ là câu luồng dữ liệu nhiều bước (L4): dù đủ bằng chứng, $u$ chỉ 33%, tức ở loại câu này nút thắt nằm cả ở sử dụng.
+- Ở S3, trên những câu mà cả BM25 lẫn DGC đều đưa đủ bằng chứng, hai mô hình Claude trả lời đúng 92–100% với cả hai chiến lược, nên khác biệt giữa các chiến lược nằm ở $a$, và xếp hạng là thành phần quyết định. Ngoại lệ là câu luồng dữ liệu nhiều bước (L4): dù đủ bằng chứng, $u$ chỉ 33% với DGC (2/6 cặp câu–ngân sách), tức ở loại câu này nút thắt nằm cả ở sử dụng.
 - Ở S1, P, S4, S5, $a = 1$ nhưng khoảng 3,7K token nhiễu cùng cấu trúc làm mô hình 7B mất 26–53 điểm phần trăm; chỉ thu gọn ngữ cảnh mới khôi phục được.
 
 **Giới hạn của cách đo:**
@@ -178,7 +178,7 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 ### 4.2. Trả lời câu hỏi nghiên cứu
 
 - **RQ1:** Bốn nguồn sai lệch đủ lớn để tạo ra hoặc che mất một hiệu ứng nếu không được kiểm soát: độn thay đổi theo vị trí, lỗi bộ phân tích đầu ra, cắt cụt đầu ra và tính không tất định. Ví dụ, sửa bộ phân tích đầu ra ở S1 làm C0 tăng từ 16/60 lên 29/60; chỉ đổi thứ tự khối mã đã làm 22–30% mục đổi kết quả (S4).
-- **RQ2:** Ở cùng ngân sách token, chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t.; xếp hạng là thành phần quyết định. Dựng ngữ cảnh theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng nhưng không tăng độ chính xác. Trên tập câu mà cả hai chiến lược đều đủ bằng chứng, $u$ như nhau (94–100%), nên khác biệt nằm ở $a$; riêng câu luồng dữ liệu nhiều bước (L4), $u$ vẫn thấp dù đủ bằng chứng.
+- **RQ2:** Ở cùng ngân sách token, chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t.; xếp hạng là thành phần quyết định. Dựng ngữ cảnh theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng nhưng không tăng độ chính xác. Trên tập câu mà cả hai chiến lược đều đủ bằng chứng, $u$ như nhau (92–100%), nên khác biệt nằm ở $a$; riêng câu luồng dữ liệu nhiều bước (L4), $u$ vẫn thấp dù đủ bằng chứng.
 - **RQ3:**
   - Họ Qwen2.5-Coder ưu ái mã ở đầu ngữ cảnh, ổn định qua năm lần chạy: $E$ gộp = −18,2 [−24,1; −12,2] đ.p.t., $I^2$ = 0%; hiệu ứng vẫn giữ ở bản 14B, nên không đổi chiều theo quy mô trong họ này.
   - Có phải đặc tính của họ mô hình hay không thì **chưa kết luận được**: qwen3.5-9B không có ưu thế đầu nhưng gần trần (C0 100%).
