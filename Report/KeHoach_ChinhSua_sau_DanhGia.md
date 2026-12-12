@@ -1,6 +1,6 @@
 # Kế hoạch chỉnh sửa sau đánh giá của giảng viên (07/12/2026)
 
-Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). Ký hiệu: ✅ xong · ⚠️ làm một phần · ⬜ chưa làm.
+Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). Ký hiệu: ✅ xong · ⚠️ làm một phần · ⬜ chưa làm · ⏸ để sau.
 
 ## Nhóm A. Sửa từ dữ liệu và tài liệu sẵn có — ✅ HOÀN THÀNH (07/12/2026)
 
@@ -17,16 +17,18 @@ Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). 
 | A9 | Bản hội nghị 10–12 trang và phụ lục trực tuyến | ✅ | `Paper_publish/main_conference_ieee.pdf` (11 trang), `appendix_online.pdf` (24 mục) |
 | A10 | Đồng bộ một bộ số, một bộ khẳng định | ✅ (trừ slide) | IEEE 23 tr., Springer 35 tr., tiếng Việt 22 tr., báo cáo 68 tr., README. Slide tiến độ lần 1, 2 là bản ghi lịch sử nên giữ nguyên; slide bảo vệ cuối kỳ sẽ làm theo bộ số mới |
 
-## Nhóm B. Cần chạy lại mô hình — ⬜ CHƯA LÀM
+## Nhóm B. Cần chạy lại mô hình — ⏸ ĐỂ SAU (quyết định ngày 12/12/2026)
+
+Nhóm quyết định không chạy lại mô hình ở giai đoạn tiểu luận. Khẳng định "hồ sơ vị trí gắn với họ mô hình" đã được thu hẹp (checklist mục 4, vế "hoặc đã thu hẹp"), nên không còn khẳng định nào phụ thuộc vào các lần chạy này. Các việc dưới đây chỉ thực hiện khi chuẩn bị nộp hội nghị; chúng không chặn việc bảo vệ tiểu luận hay nộp arXiv.
 
 | # | Việc | Người, máy | Trạng thái |
 |---|---|---|---|
-| B1 | Hiệu chỉnh độ khó cho qwen3.5-9B (C0 ≈ 60–70%), chạy C0 và C1 ba vị trí, 4K và 16K, 50 mục | Lattana, M2 Pro | ⬜ |
-| B2 | Lặp ba lần các ô then chốt S4 (7B, 14B); tăng lên 100 mục cho so sánh đầu–giữa | Hiếu, M4 Pro | ⬜ |
-| B3 | Thêm một họ mô hình ngoài Qwen và Qwen2.5-Coder-32B | M4 Pro 48 GB | ⬜ |
-| B4 | Chạy Self-Route (tín hiệu từ chối của 14B), LongCodeZip | theo phân công | ⬜ |
+| B1 | Hiệu chỉnh độ khó cho qwen3.5-9B (C0 ≈ 60–70%), chạy C0 và C1 ba vị trí, 4K và 16K, 50 mục | Lattana, M2 Pro | ⏸ |
+| B2 | Lặp ba lần các ô then chốt S4 (7B, 14B); tăng lên 100 mục cho so sánh đầu–giữa | Hiếu, M4 Pro | ⏸ |
+| B3 | Thêm một họ mô hình ngoài Qwen và Qwen2.5-Coder-32B | M4 Pro 48 GB | ⏸ |
+| B4 | Chạy Self-Route (tín hiệu từ chối của 14B), LongCodeZip | theo phân công | ⏸ |
 
-## Nhóm C. Nhóm tự quyết hoặc tự điền — ⬜ CHƯA LÀM
+## Nhóm C. Nhóm tự quyết hoặc tự điền — ⬜ CHƯA LÀM (ưu tiên tiếp theo: C2, C1)
 
 | # | Việc | Gợi ý người làm | Trạng thái |
 |---|---|---|---|
@@ -43,7 +45,7 @@ Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). 
 | 1 | Không còn `[CẦN]`, `[TODO]` | ⚠️ còn mục của nhóm C |
 | 2 | Code Comprehensor [8] đủ thông tin và được trích | ✅ |
 | 3 | Định vị so với Joren 2025, RAGChecker; bảng từ khóa; nhật ký tìm kiếm | ✅ |
-| 4 | "Họ mô hình, không phải quy mô" đã kiểm hoặc đã thu hẹp | ✅ đã thu hẹp (kiểm bằng thực nghiệm ở B1) |
+| 4 | "Họ mô hình, không phải quy mô" đã kiểm hoặc đã thu hẹp | ✅ đã thu hẹp (kiểm bằng thực nghiệm ở B1 để sau) |
 | 5 | $u$ ở S3 theo mức hoặc tập chung; $a$ theo gold vết | ✅ |
 | 6 | Gộp D có P (chính) và bỏ P (độ nhạy); không quy cho V1 | ✅ |
 | 7 | C3 và S4-H4 là cận trên / đúng theo cấu tạo | ✅ |
@@ -53,4 +55,4 @@ Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). 
 | 11 | Tác giả được đồng ý; CRediT; khai báo AI có người kiểm tra | ⚠️ đã có mục khai báo AI; chờ C2, C4 |
 | 12 | Bản hội nghị 10–12 trang; Zenodo DOI | ⚠️ bản hội nghị xong; DOI chờ C5 |
 
-Tổng: 7/12 xong, 3/12 làm một phần, 2/12 chưa làm (đều thuộc nhóm B, C).
+Tổng: 7/12 xong, 3/12 làm một phần, 2/12 chưa làm (mục 1 và 8, đều thuộc nhóm C; không cần chạy lại mô hình).
