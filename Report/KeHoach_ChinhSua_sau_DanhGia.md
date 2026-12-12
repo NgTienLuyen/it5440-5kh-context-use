@@ -14,8 +14,8 @@ Nguồn: `DanhGia_NhomKHMT2_5KH_ContextUse.docx` (điểm trung bình ≈ 7,8). 
 | A6 | Mục Triết lý khoa học (5 nguyên tắc, mỗi nguyên tắc chỉ ra chỗ thể hiện) | ✅ | Báo cáo Mục 1.5; đoạn "Methodological stance" / "Lập trường phương pháp" trong bài báo |
 | A7 | Đóng góp C1–C5 và bộ 5 RQ (theo gợi ý ở Kịch bản 2) | ✅ | Mục 1.2, 1.3 báo cáo; Giới thiệu và bảng RQ của bài báo; Kết quả sắp theo RQ1–RQ5 |
 | A8 | Mối đe dọa mới: trần qwen3.5-9B, tập con $u$ ở S3, harness Claude CLI, loại P post hoc, kết quả người duyệt bộ chấm S3 (cập nhật 12/12/2026) | ✅ | Mục Threats / 5.4 ở mọi bản |
-| A9 | Bản hội nghị 10–12 trang và phụ lục trực tuyến | ✅ | `Paper_publish/main_conference_ieee.pdf` (11 trang), `appendix_online.pdf` (24 mục) |
-| A10 | Đồng bộ một bộ số, một bộ khẳng định | ✅ | IEEE 23 tr., Springer 35 tr., tiếng Việt 22 tr., báo cáo 69 tr., README. Slide tiến độ lần 1, 2 giữ nguyên làm bản ghi lịch sử; slide bảo vệ `Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pptx` (56 slide, 12/12/2026) theo bộ số mới, có slide "Những điểm đã chỉnh sửa sau đánh giá" |
+| A9 | Bản hội nghị 10–12 trang và phụ lục trực tuyến | ✅ | `Paper_publish/main_conference_ieee.pdf` (11 trang), `appendix_online.pdf` (25 mục) |
+| A10 | Đồng bộ một bộ số, một bộ khẳng định | ✅ | IEEE 24 tr., Springer 37 tr., tiếng Việt 23 tr., báo cáo 70 tr., README. Slide tiến độ lần 1, 2 giữ nguyên làm bản ghi lịch sử; slide bảo vệ `Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pptx` (56 slide, 12/12/2026) theo bộ số mới, có slide "Những điểm đã chỉnh sửa sau đánh giá" |
 
 ## Nhóm B. Cần chạy lại mô hình — ⏸ ĐỂ SAU (quyết định ngày 12/12/2026)
 
@@ -76,7 +76,7 @@ Tổng (12/12/2026): 11/12 xong, 1/12 làm một phần (mục 12 chờ Zenodo D
 
 | Kịch bản | P0 | P1 | P2 |
 |---|---|---|---|
-| 1. Tài liệu | ✅ [8] trích ở mục dựng ngữ cảnh cấp repository, định vị DGC; Joren, RAGChecker, Bean và đoạn khác biệt của lăng kính $a\cdot u$; Bảng 2.1 (15 cặp); nhật ký tìm kiếm (Phụ lục D). Chưa có tiêu chí loại trừ chính thức và sơ đồ lọc, ghi là giới hạn | ✅ Long Code Arena, SWE-bench Lite, Agentless, AbstentionBench. Thông tin xuất bản chính thức cập nhật cho CRUXEval (ICML 2024), Found in the Middle (Findings ACL 2024), Serial Position Effects (Findings ACL 2025), Trace Gadgets (ASIA CCS 2026), RepoQA (ICML 2024 Workshop LCFM); các mục còn lại chưa có nơi đăng chính thức nên giữ arXiv. [25], [26] chờ Zenodo (C5) | ⬜ bảng so sánh theo trục chưa làm |
+| 1. Tài liệu | ✅ [8] trích ở mục dựng ngữ cảnh cấp repository, định vị DGC; Joren, RAGChecker, Bean và đoạn khác biệt của lăng kính $a\cdot u$; Bảng 2.1 (15 cặp); nhật ký tìm kiếm (Phụ lục D). Chưa có tiêu chí loại trừ chính thức và sơ đồ lọc, ghi là giới hạn | ✅ Long Code Arena, SWE-bench Lite, Agentless, AbstentionBench. Thông tin xuất bản chính thức cập nhật cho CRUXEval (ICML 2024), Found in the Middle (Findings ACL 2024), Serial Position Effects (Findings ACL 2025), Trace Gadgets (ASIA CCS 2026), RepoQA (ICML 2024 Workshop LCFM); các mục còn lại chưa có nơi đăng chính thức nên giữ arXiv. [25], [26] chờ Zenodo (C5) | ✅ bảng định vị theo sáu trục (báo cáo Bảng 2.3; IEEE, Springer, tiếng Việt; phụ lục trực tuyến A.25), mỗi ô lấy từ toàn văn bài gốc |
 | 2. RQ, thực nghiệm | ✅ bộ 5 RQ; A1, A2; C1 (người duyệt 40/40) | ⏸ Nhóm B | ⏸ |
 | 3. Đóng góp, triết lý | ✅ C1–C5; triết lý 5 nguyên tắc (báo cáo Mục 1.5, đoạn Methodological stance); thu hẹp C3 | ✅ đoạn "What would change our conclusions" ở mọi bản | – |
 | 4. Bài báo | ✅ không còn chỗ trống; Tóm tắt, Kết luận đồng bộ; bản hội nghị 11 trang; mã mô hình, ngày, nhà cung cấp, harness; tác giả được đồng ý | ⚠️ Zenodo DOI (C5); ⏸ chạy bổ sung | ⏸ bản tạp chí |

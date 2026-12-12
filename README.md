@@ -235,7 +235,7 @@ Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai
 |---|---|
 | [`Code/`](Code) | Mã nguồn, dữ liệu, nhật ký thô và phân tích của S1–S5 và P; `analysis/` sinh lại bảng và hình của bài báo |
 | [`Paper_references/`](Paper_references) | Tài liệu tham khảo nhóm đã dùng |
-| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 23 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 11 trang) kèm `appendix_online.pdf`, mẫu Springer Nature (`main_springer.pdf`), tiếng Việt (`paper_khung_vi.pdf`) |
+| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 24 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 11 trang) kèm `appendix_online.pdf`, mẫu Springer Nature (`main_springer.pdf`), tiếng Việt (`paper_khung_vi.pdf`) |
 | [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ |
 | [`Slide/`](Slide) | Slide báo cáo tiến độ |
 
