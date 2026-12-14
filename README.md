@@ -158,7 +158,7 @@ Các công trình đối chiếu chính: Lost in the Middle (Liu và cộng sự
 | 6 | Trần Thanh Lâm | 20262440M | Thành viên | Người duyệt độc lập thứ hai 40 bản ghi của bộ chấm S3; kiểm tra tái lập toàn bộ số liệu bằng `analysis/run_all.py` | [`Code/S3_repo_context_strategies/audit/`](Code/S3_repo_context_strategies/audit) |
 | 7 | Nguyễn Văn Hiếu | 20262227M | Thành viên | S4: thang quy mô Qwen2.5-Coder 3B/7B/14B và lời gọi gián tiếp | [hieunv183534/llm4code-benmark](https://github.com/hieunv183534/llm4code-benmark) |
 
-- **Tỷ lệ đóng góp:** nhóm thống nhất sau (Phụ lục B của báo cáo).
+- **Tỷ lệ đóng góp:** chia đều cho bảy thành viên, mỗi người khoảng 14,3% (Bảng B.1, Phụ lục B của báo cáo).
 
 ## 4. Kết quả đạt được
 
@@ -171,7 +171,7 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 | [S1](Code/S1_semtrace_dep/STUDY.md) | SemTrace-Dep tổng hợp (chuỗi 3 hàm, nhiễu cùng cấu trúc) | Qwen2.5-Coder-7B | 60 mục × 4 điều kiện, ghi trước | Không nhiễu (C0) 48,3%. Có ≈3,7K token nhiễu: đầu 27%, giữa 8%, cuối 13% |
 | [P](Code/P_replication_ollama/STUDY.md) | SemTrace-Dep, chạy lặp độc lập | Qwen2.5-Coder-7B | 50 × 6 | C0 68%, C1 30/32/12%. Thu gọn theo đồ thị gọi hàm (C3) đạt 74%, ngang C0; dồn mã cần thiết ra cuối (C2) chỉ 26% |
 | [S2](Code/S2_toolz_real_code/STUDY.md) | Mã thật toolz 1.0.0, đã đổi tên định danh | DeepSeek-V4-Flash, Qwen3.6-27B | 80 × 18 ô | Oracle 93,8% / 85,0%. Không có mức giữa thấp kiểu chữ U đến 32K; ưu thế nhẹ ở vị trí cuối, $E=+6{,}0$ [1,3; 10,8] đ.p.t. |
-| [S3](Code/S3_repo_context_strategies/STUDY.md) | Repository `frostline` viết tay, 26K token, 64 câu hỏi L1–L5 | Claude Haiku 5.5, Sonnet 5.5 | 64 × 33 × 2, ghi trước | Chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t. (Holm $p<10^{-4}$). Khi đủ bằng chứng, $u$ = 88–100% |
+| [S3](Code/S3_repo_context_strategies/STUDY.md) | Repository `frostline` viết tay, 26K token, 64 câu hỏi L1–L5 | Claude Haiku 5.5, Sonnet 5.5 | 64 × 33 × 2, ghi trước | Chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t. (Holm $p<10^{-4}$). Trên tập câu đủ bằng chứng chung của BM25 và DGC, $u$ = 92–100%; riêng câu luồng dữ liệu nhiều tầng (L4), $u$ của DGC chỉ 33% (2/6) |
 | [S4](Code/S4_scale_ladder_indirect_calls/STUDY.md) | SemTrace-Dep cùng lời gọi gián tiếp | Qwen2.5-Coder 3B / 7B / 14B | 880 truy vấn, ghi trước | 14B hơn 7B +42,5 [30,8; 54,2] đ.p.t. khi có nhiễu. Thiếu bằng chứng: 14B từ chối 24/40, 7B đoán sai 23/40 |
 | [S5](Code/S5_fixed_filler_local/STUDY.md) | SemTrace-Dep v5, độn cố định, 4K và 16K | Qwen2.5-Coder-7B, qwen3.5-9B | 50 × 6 × 2 × 2 | qwen3.5-9B có dạng chữ U ở 16K (98/78/98%, $D=+20$ đ.p.t., $p=0{,}002$); dồn mã cần thiết ra cuối khôi phục lên 98% |
 
