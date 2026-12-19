@@ -1,0 +1,32 @@
+{
+ "qwen2.5-coder:14b": {
+  "n": 40,
+  "always_low": 0,
+  "always_high": 23,
+  "routed": 15,
+  "routed_to_high": 24,
+  "wrong_without_abstaining": 16,
+  "tokens_routed_mean": 557.6,
+  "tokens_high_mean": 415.9,
+  "mcnemar_routed_vs_high": {
+   "b": 0,
+   "c": 8,
+   "p": 0.0078
+  }
+ },
+ "qwen2.5-coder:7b": {
+  "n": 40,
+  "always_low": 0,
+  "always_high": 10,
+  "routed": 1,
+  "routed_to_high": 5,
+  "wrong_without_abstaining": 35,
+  "tokens_routed_mean": 363.3,
+  "tokens_high_mean": 415.9,
+  "mcnemar_routed_vs_high": {
+   "b": 0,
+   "c": 9,
+   "p": 0.0039
+  }
+ }
+}

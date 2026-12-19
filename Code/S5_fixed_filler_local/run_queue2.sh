@@ -1,6 +1,6 @@
 #!/bin/bash
 # Night 2 queue (14->15/11) for IT5440 5-KH. Same mechanics as run_queue.sh: one step after another,
-# fastest first, independent of any Claude session, restart-safe (queue2/stepN.done).
+# fastest first, independent of any interactive session, restart-safe (queue2/stepN.done).
 #   cd "<project folder>" && mkdir -p queue2 && nohup bash run_queue2.sh > queue2/queue.log 2>&1 &
 # Progress: queue2/STATUS. Stop: kill $(cat queue2/queue.pid); pkill -f compare_pilot.py; pkill -f pilot.py
 

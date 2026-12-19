@@ -8,6 +8,14 @@ Three changes to the original decomposition (gen_tables.py -> s3_dec.json):
   3. Availability a is recomputed with the trace-derived gold (all executed units must be in the
      context, as full code) next to the hand-written gold (context_recall = 1).
 
+Fix after the second review (15/12/2026): 20 of the 64 items have no execution trace
+(executed_units is empty: all 16 L5 items, whose answers come from an in-memory mutation, plus
+3 L3 items and 1 L1 item). The first version required a non-empty trace, so these items were
+always counted as insufficient and inflated g. Now:
+  - 'trace'   (main): items without a trace fall back to the hand-written gold; n = 64.
+  - 'trace_B' (sensitivity): items without a trace are left out; n = 44.
+The previous outputs are kept as s3_dec_v2.before_L5fix.json / tab_s3d_v2.before_L5fix.tex.
+
 Input : s3_haiku.jsonl, s3_sonnet.jsonl (from s3_rescore.py), ../../S3_repo_context_strategies/data/items.v1.jsonl
 Output: s3_dec_v2.json, tab_s3d_v2.tex (decomposition by gold), tab_s3u_level.tex (u, g by level)
 """
@@ -33,10 +41,16 @@ def v_hand(r):
     return r['scores']['context_recall'] >= 1.0
 
 
+def has_trace(i):
+    return bool(ITEMS[i]['executed_units'])
+
+
 def v_trace(r):
+    """Trace-derived gold; items without a trace fall back to the hand-written gold."""
+    if not has_trace(r['item_id']):
+        return v_hand(r)
     full = set(r['context'].get('full_units') or [])
-    exe = set(ITEMS[r['item_id']]['executed_units'])
-    return bool(exe) and exe <= full
+    return set(ITEMS[r['item_id']]['executed_units']) <= full
 
 
 def pct(k, n):
@@ -49,7 +63,8 @@ def ug(d, ids_v, ids_n):
     return dict(n_v=len(ids_v), k_u=cu, u=pct(cu, len(ids_v)), n_n=len(ids_n), k_g=cg, g=pct(cg, len(ids_n)))
 
 
-out = {'by_gold': {}, 'by_level': {}, 'common': {}, 'level_mix': {}}
+out = {'by_gold': {}, 'by_level': {}, 'common': {}, 'level_mix': {},
+       'no_trace_items': sorted(i for i in ITEMS if not ITEMS[i]['executed_units'])}
 for s in STRATS:
     for b in BUDGETS:
         dh = cell('haiku', s, b)  # contexts are deterministic: identical across models
@@ -57,6 +72,11 @@ for s in STRATS:
             V = [i for i in dh if fn(dh[i])]
             N = [i for i in dh if i not in V]
             out['by_gold'][f'{s}|{b}|{gold}'] = {m: ug(cell(m, s, b), V, N) for m in M} | {'a': len(V)}
+        # sensitivity B: trace gold on the items that have a trace only
+        T = [i for i in dh if has_trace(i)]
+        V = [i for i in T if v_trace(dh[i])]
+        N = [i for i in T if i not in V]
+        out['by_gold'][f'{s}|{b}|trace_B'] = {m: ug(cell(m, s, b), V, N) for m in M} | {'a': len(V), 'n': len(T)}
         V = [i for i in dh if v_hand(dh[i])]
         mix = defaultdict(int)
         for i in V:

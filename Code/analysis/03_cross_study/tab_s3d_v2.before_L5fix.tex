@@ -1,0 +1,13 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Hand-written gold} & \multicolumn{4}{c@{}}{Trace-derived gold} \\\cmidrule(lr){3-5}\cmidrule(l){6-9}
+Strategy & $B$ & $a$ & $u_H$ & $u_S$ & $a$ & $u_H$ & $u_S$ & $g_H$ \\\midrule
+BM25 & 2K & 13/64 & 100 & 92 & 10/64 & 100 & 90 & 31 \\
+ & 4K & 20/64 & 95 & 100 & 11/64 & 100 & 100 & 47 \\
+ & 8K & 29/64 & 97 & 100 & 13/64 & 100 & 100 & 65 \\
+ & 16K & 39/64 & 95 & 100 & 16/64 & 100 & 100 & 75 \\
+\midrule
+DGC & 2K & 26/64 & 92 & 96 & 13/64 & 100 & 100 & 39 \\
+ & 4K & 28/64 & 96 & 96 & 14/64 & 93 & 93 & 48 \\
+ & 8K & 35/64 & 100 & 97 & 16/64 & 100 & 94 & 54 \\
+ & 16K & 52/64 & 88 & 90 & 18/64 & 94 & 94 & 70 \\
+\bottomrule\end{tabular*}

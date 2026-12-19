@@ -1,0 +1,230 @@
+{
+ "zhang2024survey": {
+  "title": "A Survey on Large Language Models for Software Engineering",
+  "doi": "10.48550/arXiv.2312.15223"
+ },
+ "chen2021humaneval": {
+  "title": "Evaluating Large Language Models Trained on Code",
+  "doi": "10.48550/arXiv.2107.03374"
+ },
+ "jimenez2024swebench": {
+  "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+  "doi": null
+ },
+ "ding2023crosscodeeval": {
+  "title": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+  "doi": "10.52202/075280-2023"
+ },
+ "liu2024lost": {
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "doi": "10.1162/tacl_a_00638"
+ },
+ "storek2026": {
+  "title": "Sense and Sensitivity: Examining the Influence of Semantic Recall on Long Context Code Understanding",
+  "doi": "10.18653/v1/2026.acl-long.19"
+ },
+ "hsieh2024ruler": {
+  "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+  "doi": null
+ },
+ "modarressi2025nolima": {
+  "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+  "doi": null
+ },
+ "li2025longcodeu": {
+  "title": "Benchmarking Long-Context Language Models on Long Code Understanding",
+  "doi": "10.18653/v1/2025.acl-long.1324"
+ },
+ "levy2024same": {
+  "title": "Same Task, More Tokens: The Impact of Input Length on the Reasoning Performance of Large Language Models",
+  "doi": "10.18653/v1/2024.acl-long.818"
+ },
+ "shi2023distracted": {
+  "title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+  "doi": null
+ },
+ "joren2025sufficient": {
+  "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+  "doi": null
+ },
+ "dersimonian1986": {
+  "title": "Meta-Analysis in Clinical Trials",
+  "doi": "10.1016/0197-2456(86)90046-2"
+ },
+ "shadish2002experimental": {
+  "title": "Experimental and Quasi-Experimental Designs for Generalized Causal Inference",
+  "doi": null
+ },
+ "bean2025construct": {
+  "title": "Measuring What Matters: Construct Validity in Large Language Model Benchmarks",
+  "doi": "10.52202/085713-0590"
+ },
+ "popper1959logic": {
+  "title": "The Logic of Scientific Discovery",
+  "doi": null
+ },
+ "osc2015reproducibility": {
+  "title": "Estimating the Reproducibility of Psychological Science",
+  "doi": "10.1126/science.aac4716"
+ },
+ "ioannidis2005why": {
+  "title": "Why Most Published Research Findings Are False",
+  "doi": "10.1371/journal.pmed.0020124"
+ },
+ "lin2026llmse": {
+  "title": "Large Language Models at the Intersection of Software Engineering and Software Security: An Evidence-Centered Structured Survey and Research Agenda",
+  "doi": "10.48550/arXiv.2608.21107"
+ },
+ "roychowdhury2026comprehensor": {
+  "title": "Code Comprehensor: Hierarchical Documentation and Cross-Modal Retrieval for Large Repositories",
+  "doi": "10.1109/ICSME67971.2026.00071"
+ },
+ "guo2024serial": {
+  "title": "Serial Position Effects of Large Language Models",
+  "doi": "10.18653/v1/2025.findings-acl.52"
+ },
+ "hsieh2024found": {
+  "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+  "doi": "10.18653/v1/2024.findings-acl.890"
+ },
+ "an2024film": {
+  "title": "Make Your LLM Fully Utilize the Context",
+  "doi": "10.52202/079017-1986"
+ },
+ "robertson2009bm25": {
+  "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+  "doi": "10.1561/1500000019"
+ },
+ "ouyang2025repograph": {
+  "title": "RepoGraph: Enhancing AI Software Engineering with Repository-Level Code Graph",
+  "doi": null
+ },
+ "shi2025longcodezip": {
+  "title": "LongCodeZip: Compress Long Context for Code Language Models",
+  "doi": "10.1109/ASE63991.2025.00020"
+ },
+ "jia2026compressing": {
+  "title": "Compressing Code Context for LLM-Based Issue Resolution",
+  "doi": "10.1145/3832783.3834397"
+ },
+ "machtle2025tracegadgets": {
+  "title": "Trace Gadgets: Minimizing Code Context for Machine Learning-Based Vulnerability Prediction",
+  "doi": "10.1145/3779208.3785375"
+ },
+ "nielson2010ppa": {
+  "title": "Principles of Program Analysis",
+  "doi": "10.1007/978-3-662-03811-6"
+ },
+ "xu2024retrieval": {
+  "title": "Retrieval Meets Long Context Large Language Models",
+  "doi": null
+ },
+ "li2024ragorlc": {
+  "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+  "doi": "10.18653/v1/2024.emnlp-industry.66"
+ },
+ "wang2025coderagbench": {
+  "title": "CodeRAG-Bench: Can Retrieval Augment Code Generation?",
+  "doi": "10.18653/v1/2025.findings-naacl.176"
+ },
+ "xia2024agentless": {
+  "title": "Demystifying LLM-Based Software Engineering Agents",
+  "doi": "10.1145/3715754"
+ },
+ "bogomolov2024lca": {
+  "title": "Long Code Arena: A Set of Benchmarks for Long-Context Code Models",
+  "doi": "10.48550/arXiv.2406.11612"
+ },
+ "ru2024ragchecker": {
+  "title": "RAGChecker: A Fine-Grained Framework for Diagnosing Retrieval-Augmented Generation",
+  "doi": "10.52202/079017-0692"
+ },
+ "kadavath2022know": {
+  "title": "Language Models (Mostly) Know What They Know",
+  "doi": "10.48550/arXiv.2207.05221"
+ },
+ "wen2025abstention": {
+  "title": "Know Your Limits: A Survey of Abstention in Large Language Models",
+  "doi": "10.1162/tacl_a_00754"
+ },
+ "kirichenko2025abstentionbench": {
+  "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+  "doi": "10.52202/085713-5729"
+ },
+ "sclar2024quantifying": {
+  "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to Start Worrying about Prompt Formatting",
+  "doi": null
+ },
+ "ouyang2025nondeterminism": {
+  "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+  "doi": "10.1145/3697010"
+ },
+ "dror2018hitchhiker": {
+  "title": "The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing",
+  "doi": "10.18653/v1/P18-1128"
+ },
+ "gu2024cruxeval": {
+  "title": "CRUXEval: A Benchmark for Code Reasoning, Understanding and Execution",
+  "doi": null
+ },
+ "li2026traceeval": {
+  "title": "An Execution-Verified Multi-Language Benchmark for Code Semantic Reasoning",
+  "doi": "10.48550/arXiv.2605.11006"
+ },
+ "wilson1927": {
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "doi": "10.1080/01621459.1927.10502953"
+ },
+ "efron1979": {
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "doi": "10.1214/aos/1176344552"
+ },
+ "mcnemar1947": {
+  "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+  "doi": "10.1007/BF02295996"
+ },
+ "holm1979": {
+  "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "doi": null
+ },
+ "cochran1950": {
+  "title": "The Comparison of Percentages in Matched Samples",
+  "doi": "10.2307/2332378"
+ },
+ "cohen1960": {
+  "title": "A Coefficient of Agreement for Nominal Scales",
+  "doi": "10.1177/001316446002000104"
+ },
+ "higgins2002": {
+  "title": "Quantifying Heterogeneity in a Meta-Analysis",
+  "doi": "10.1002/sim.1186"
+ },
+ "newcombe1998": {
+  "title": "Interval Estimation for the Difference Between Independent Proportions: Comparison of Eleven Methods",
+  "doi": "10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
+ },
+ "hui2024qwen25coder": {
+  "title": "Qwen2.5-Coder Technical Report",
+  "doi": "10.48550/arXiv.2409.12186"
+ },
+ "liu2024repobench": {
+  "title": "RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems",
+  "doi": null
+ },
+ "liu2024repoqa": {
+  "title": "RepoQA: Evaluating Long Context Code Understanding",
+  "doi": "10.48550/arXiv.2406.06025"
+ },
+ "rando2025longcodebench": {
+  "title": "LongCodeBench: Evaluating Coding LLMs at 1M Context Windows",
+  "doi": null
+ },
+ "zhang2023repocoder": {
+  "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+  "doi": "10.18653/v1/2023.emnlp-main.151"
+ },
+ "wei2022cot": {
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "doi": "10.52202/068431-1800"
+ }
+}

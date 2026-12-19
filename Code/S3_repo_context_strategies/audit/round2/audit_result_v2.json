@@ -1,0 +1,106 @@
+{
+ "files": {
+  "Thịnh": {
+   "file": "S3_audit_v2_Thịnh_GoogleSheets.xlsx",
+   "sha256": "a51521be7855a8e1ce42c285dc237690f29ec27ece6a31a899326169230c3c1a",
+   "xac_nhan": null,
+   "ngay": null,
+   "order_matches_issued_form": true,
+   "provenance": "Google Sheets của người duyệt, nhóm trưởng tải về .xlsx ngày 18/12/2026; tệp xuất không có thông tin tác giả hay xác nhận tự gõ"
+  },
+  "Lâm": {
+   "file": "S3_audit_v2_Lâm_GoogleSheets.xlsx",
+   "sha256": "a14a48e32dc395eb48e943d6d02cadb25e9d06b21f7f6606a70d5b19e16b2df1",
+   "xac_nhan": null,
+   "ngay": null,
+   "order_matches_issued_form": true,
+   "provenance": "Google Sheets của người duyệt, nhóm trưởng tải về .xlsx ngày 18/12/2026; tệp xuất không có thông tin tác giả hay xác nhận tự gõ"
+  }
+ },
+ "key_sha256": "2e38c9b30a2e0ffc31f06f8cdaa7f4919ff4fbec08e00796871fb6fbd6c595c0",
+ "n": 40,
+ "rater_vs_rater": {
+  "agree": 39,
+  "n": 40,
+  "kappa": 0.946,
+  "kappa_ci95": [
+   0.818,
+   1.0
+  ]
+ },
+ "thinh_vs_scorer": {
+  "agree": 38,
+  "n": 40,
+  "kappa": 0.886,
+  "kappa_ci95": [
+   0.701,
+   1.0
+  ]
+ },
+ "lam_vs_scorer": {
+  "agree": 37,
+  "n": 40,
+  "kappa": 0.833,
+  "kappa_ci95": [
+   0.634,
+   1.0
+  ]
+ },
+ "by_stratum": {
+  "C_correct": {
+   "n": 10,
+   "thinh_vs_scorer": 10,
+   "lam_vs_scorer": 10,
+   "raters_agree": 10
+  },
+  "H_distractor": {
+   "n": 8,
+   "thinh_vs_scorer": 8,
+   "lam_vs_scorer": 8,
+   "raters_agree": 8
+  },
+  "H_format": {
+   "n": 4,
+   "thinh_vs_scorer": 4,
+   "lam_vs_scorer": 4,
+   "raters_agree": 4
+  },
+  "H_use": {
+   "n": 10,
+   "thinh_vs_scorer": 8,
+   "lam_vs_scorer": 7,
+   "raters_agree": 9
+  },
+  "M_missing": {
+   "n": 8,
+   "thinh_vs_scorer": 8,
+   "lam_vs_scorer": 8,
+   "raters_agree": 8
+  }
+ },
+ "rater_disagreements": [
+  "R2-472"
+ ],
+ "scorer_errors_on_consensus": [
+  {
+   "code": "R2-301",
+   "item_id": "L1-10",
+   "model": "claude-sonnet-5-5",
+   "scorer": false,
+   "raters": true
+  },
+  {
+   "code": "R2-782",
+   "item_id": "L1-10",
+   "model": "claude-sonnet-5-5",
+   "scorer": false,
+   "raters": true
+  }
+ ],
+ "unsure": {
+  "Thịnh": [],
+  "Lâm": [
+   "R2-386"
+  ]
+ }
+}

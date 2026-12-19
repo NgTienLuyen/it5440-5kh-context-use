@@ -182,7 +182,7 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 - **RQ3:**
   - Họ Qwen2.5-Coder ưu ái mã ở đầu ngữ cảnh, ổn định qua năm lần chạy: $E$ gộp = −18,2 [−24,1; −12,2] đ.p.t., $I^2$ = 0%; hiệu ứng vẫn giữ ở bản 14B, nên không đổi chiều theo quy mô trong họ này.
   - Có phải đặc tính của họ mô hình hay không thì **chưa kết luận được**: qwen3.5-9B không có ưu thế đầu nhưng gần trần (C0 100%).
-  - Mức giữa thấp ($D$) kém vững hơn: gộp năm lần chạy $D$ = +9,3 [3,3; 15,3], $I^2$ = 45%; bỏ một lần chạy bất kỳ ngoài P thì khoảng tin cậy chạm 0.
+  - Mức giữa thấp ($D$) kém vững hơn: gộp năm lần chạy $D$ = +9,3 [3,3; 15,3], $I^2$ = 45%; bỏ từng lần chạy ngoài P thì cận dưới nằm trong khoảng −1,0 đến +1,5: bỏ S1 cho [−0,3; 16,2] và bỏ S4-7B cho [−1,0; 15,9] (chạm 0), còn bỏ S5-7B cho [0,1; 16,3] và bỏ S4-14B cho [1,5; 15,8].
   - Hai mô hình lớn trên mã thật có ưu thế nhẹ ở vị trí cuối; đường cong chữ U của *Lost in the Middle* không phải hồ sơ vị trí phổ quát.
 - **RQ4:**
   - Mã nhiễu có cấu trúc giống mã cần thiết làm mô hình 7B mất 26–53 đ.p.t., dù bằng chứng luôn có mặt.

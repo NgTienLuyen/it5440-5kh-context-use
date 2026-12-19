@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-17",
+ "source": "OpenAlex API (api.openalex.org/works), title_and_abstract.search, sort=relevance, top 100",
+ "queries": [
+  {
+   "name": "Q1 position and length on code",
+   "query": "(\"long context\" OR \"lost in the middle\" OR \"position bias\") AND (code OR \"program comprehension\")",
+   "total_hits": 1474,
+   "top100": 100,
+   "top100_ours": [
+    "bogomolov2024lca",
+    "li2025longcodeu",
+    "liu2024repoqa",
+    "modarressi2025nolima",
+    "shi2025longcodezip",
+    "storek2026"
+   ]
+  },
+  {
+   "name": "Q2 sufficient context, utilization",
+   "query": "(\"sufficient context\" OR \"context utilization\") AND (RAG OR retrieval)",
+   "total_hits": 118,
+   "top100": 100,
+   "top100_ours": [
+    "hsieh2024found",
+    "joren2025sufficient"
+   ]
+  },
+  {
+   "name": "Q3 repository-level context construction",
+   "query": "\"repository-level\" AND (context OR retrieval) AND code",
+   "total_hits": 396,
+   "top100": 100,
+   "top100_ours": [
+    "liu2024repobench",
+    "ouyang2025repograph",
+    "wang2025coderagbench",
+    "zhang2023repocoder"
+   ]
+  },
+  {
+   "name": "Q4 context compression for code",
+   "query": "(compress OR compression OR pruning) AND context AND code AND LLM",
+   "total_hits": 645,
+   "top100": 100,
+   "top100_ours": [
+    "jia2026compressing",
+    "shi2025longcodezip"
+   ]
+  },
+  {
+   "name": "Q5 abstention under missing information",
+   "query": "(abstention OR abstain OR unanswerable) AND \"language model\"",
+   "total_hits": 1753,
+   "top100": 100,
+   "top100_ours": [
+    "kirichenko2025abstentionbench",
+    "wen2025abstention"
+   ]
+  },
+  {
+   "name": "Q6 distractors, irrelevant context",
+   "query": "(distractor OR \"irrelevant context\") AND \"language model\"",
+   "total_hits": 1316,
+   "top100": 100,
+   "top100_ours": [
+    "hsieh2024ruler",
+    "shi2023distracted"
+   ]
+  },
+  {
+   "name": "Q7 execution-based code reasoning benchmarks",
+   "query": "(\"code reasoning\" OR \"execution prediction\") AND benchmark",
+   "total_hits": 154,
+   "top100": 100,
+   "top100_ours": [
+    "gu2024cruxeval"
+   ]
+  },
+  {
+   "name": "Q8 measurement validity of LLM evaluation",
+   "query": "(\"construct validity\" OR reproducibility OR \"error bars\") AND \"language model\" AND (evaluation OR benchmark)",
+   "total_hits": 11133,
+   "top100": 100,
+   "top100_ours": [
+    "bean2025construct"
+   ]
+  }
+ ],
+ "flow": {
+  "identified_top100_total": 800,
+  "unique_after_dedup": 786,
+  "already_in_reference_list": 20,
+  "to_screen": 766
+ }
+}

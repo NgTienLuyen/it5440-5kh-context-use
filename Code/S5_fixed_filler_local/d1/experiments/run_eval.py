@@ -1,6 +1,6 @@
 """Run prompts against an OpenAI-compatible endpoint and score them.
 
-Reads LLM_BASE_URL / LLM_API_KEY from the environment, else from .claude/settings.local.json.
+Reads LLM_BASE_URL / LLM_API_KEY from the environment.
 Thinking is explicitly DISABLED (it is ON by default for DeepSeek-V4-Flash on this endpoint and
 would turn every semantic call into an implicit retrieve-then-trace).
 
@@ -30,8 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def creds():
     base, key = os.environ.get("LLM_BASE_URL"), os.environ.get("LLM_API_KEY")
     if not (base and key):
-        env = json.load(open(os.path.join(ROOT, ".claude/settings.local.json")))["env"]
-        base, key = env["LLM_BASE_URL"], env["LLM_API_KEY"]
+        raise SystemExit("Set LLM_BASE_URL and LLM_API_KEY in the environment.")
     return base.rstrip("/"), key
 
 

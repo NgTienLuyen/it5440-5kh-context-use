@@ -1,0 +1,41 @@
+code,job_key,stratum,model,item_id,level,strategy,budget,auto_correct,auto_error_class,pred_answer
+R2-848,84973cf9ea91794d,M_missing,claude-haiku-5-5,L4-11,L4,bm25,16000,False,missing_evidence,
+R2-592,583ab83925a7a2ef,C_correct,claude-sonnet-5-5,L3-11,L3,dgc,4000,True,correct,0
+R2-472,bf38b30afb1d3a8b,H_use,claude-haiku-5-5,L3-12,L3,dgc,16000,False,use_failure,10
+R2-609,1020f713838aea79,H_distractor,claude-haiku-5-5,L2-02,L2,dgc_no_dispatch,8000,False,distractor_confusion,7.2
+R2-322,017166f18f2519e7,C_correct,claude-sonnet-5-5,L1-06,L1,dgc_no_expansion,8000,True,correct,"[[5, 20]]"
+R2-665,9b0018438b794eee,C_correct,claude-haiku-5-5,L4-04,L4,full,,True,correct,2.15
+R2-152,17b69f415f76fa2c,H_use,claude-haiku-5-5,L3-09,L3,oracle,,False,use_failure,"['shipments', 'audit']"
+R2-288,a8f01c4c00b53085,H_distractor,claude-haiku-5-5,L2-02,L2,bm25_namegraph,2000,False,distractor_confusion,7.2
+R2-587,4e87c1a0da2b03f6,H_distractor,claude-haiku-5-5,L3-03,L3,dgc_no_ranking,8000,False,distractor_confusion,9.0
+R2-384,6efd2bba7a169d69,C_correct,claude-haiku-5-5,L5-01,L5,oracle,,True,correct,['S4']
+R2-782,0f025a62f81dc1e9,H_use,claude-sonnet-5-5,L1-10,L1,dgc_no_reverse,8000,False,use_failure,210
+R2-745,ec1b51901124c550,H_use,claude-haiku-5-5,L4-02,L4,bm25_namegraph,16000,False,use_failure,
+R2-171,cec0508bcd03d2f4,M_missing,claude-haiku-5-5,L4-05,L4,full,4000,False,missing_evidence,[]
+R2-199,31249a316b32d0a3,C_correct,claude-sonnet-5-5,L5-09,L5,dgc_no_skeleton,8000,True,correct,['S8']
+R2-972,a0ad1df7f69bf90c,H_distractor,claude-sonnet-5-5,L3-07,L3,bm25_namegraph,2000,False,distractor_confusion,"['booking_sms_legacy', 'booking_confirmation_v1']"
+R2-890,0dd0b25e2ece0b88,C_correct,claude-haiku-5-5,L5-08,L5,dgc_no_expansion,8000,True,correct,"['S1', 'S2', 'S4', 'S6']"
+R2-973,62228fb004ca4a6f,H_format,claude-haiku-5-5,L2-07,L2,bm25_namegraph,4000,True,correct,4.99
+R2-872,c17ff5c20d9c29d2,H_use,claude-sonnet-5-5,L4-12,L4,dgc,16000,False,use_failure,47.08
+R2-554,e219981060973264,H_distractor,claude-haiku-5-5,L3-04,L3,dgc_no_reverse,8000,False,distractor_confusion,RemoteAreaRule
+R2-301,524a5db5cb7c5296,H_use,claude-sonnet-5-5,L1-10,L1,oracle,,False,use_failure,230
+R2-166,edd33d8a447cd2d3,H_use,claude-haiku-5-5,L3-12,L3,bm25,8000,False,use_failure,10
+R2-738,2df962d3c16f53dd,C_correct,claude-sonnet-5-5,L3-07,L3,dgc_no_skeleton,8000,True,correct,"['booking_short_v1', 'booking_confirmation_v3']"
+R2-131,42e2f4ddb14ca905,H_use,claude-haiku-5-5,L4-07,L4,oracle,,False,use_failure,
+R2-114,e941996da41df3d8,M_missing,claude-haiku-5-5,L4-09,L4,bm25_namegraph,2000,False,missing_evidence,Cannot be determined from the provided repository context.
+R2-703,6eb50b5ed01b8c32,H_use,claude-haiku-5-5,L5-09,L5,dgc,4000,False,use_failure,[]
+R2-283,9c97383d11c0a5de,H_format,claude-haiku-5-5,L5-06,L5,dgc_no_expansion,8000,True,correct,[]
+R2-126,21816328d5dc84f5,M_missing,claude-haiku-5-5,L4-02,L4,bm25_namegraph,8000,False,missing_evidence,
+R2-146,467598827c03abb7,M_missing,claude-sonnet-5-5,L5-09,L5,full,16000,False,missing_evidence,[]
+R2-965,be3e60a492b92ddb,H_format,claude-haiku-5-5,L3-08,L3,dgc_no_ranking,4000,False,missing_evidence,[]
+R2-704,e5f1eba2f1cebc51,M_missing,claude-sonnet-5-5,L4-09,L4,dgc_no_ranking,8000,False,missing_evidence,Cannot be determined from the provided excerpts
+R2-730,8810da8c6e2018ae,H_distractor,claude-haiku-5-5,L3-03,L3,bm25_namegraph,2000,False,distractor_confusion,9.0
+R2-827,7290aa12e6a4f06c,C_correct,claude-haiku-5-5,L3-11,L3,full,16000,True,correct,0
+R2-668,13fb651a0c2642a0,H_distractor,claude-haiku-5-5,L3-04,L3,bm25_namegraph,4000,False,distractor_confusion,RemoteAreaRule
+R2-511,d2f32474f3051515,M_missing,claude-haiku-5-5,L5-14,L5,none,,False,missing_evidence,"['S1', 'S2', 'S4', 'S5', 'S6', 'S8']"
+R2-946,c66b0efeebc96008,H_format,claude-haiku-5-5,L4-09,L4,fixed,8000,False,missing_evidence,Cannot be determined from the provided context. The 'express' profile's values (PROFILES in frostline/config/profiles.py) and the path-to-string logic in the routing engine and ShipmentRepository.save are not included.
+R2-491,80a903b0b88cf450,H_distractor,claude-haiku-5-5,L3-07,L3,bm25_namegraph,2000,False,distractor_confusion,"['booking_sms_legacy', 'booking_confirmation_v1']"
+R2-386,6e4cdad5e44b0307,C_correct,claude-sonnet-5-5,L2-02,L2,fixed,4000,True,correct,12.5
+R2-770,543da0c7a482b082,C_correct,claude-haiku-5-5,L2-06,L2,bm25_namegraph,8000,True,correct,45.60
+R2-505,f8ac274c07a9a2c3,H_use,claude-sonnet-5-5,L5-09,L5,dgc,4000,False,use_failure,[]
+R2-284,7492444ea87e8174,M_missing,claude-haiku-5-5,L4-06,L4,bm25_namegraph,16000,False,missing_evidence,undetermined

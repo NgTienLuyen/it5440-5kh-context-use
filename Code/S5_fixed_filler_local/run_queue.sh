@@ -1,6 +1,6 @@
 #!/bin/bash
 # Overnight queue for IT5440 5-KH: runs every step one after another, fastest first.
-# It is independent of any Claude / Remote Control session. Start it once with:
+# It is independent of any interactive session. Start it once with:
 #   cd "<project folder>" && nohup bash run_queue.sh > queue/queue.log 2>&1 &
 # Progress: queue/STATUS (one line per step) and queue/stepN.log.
 # Restart-safe: a step that finished leaves queue/stepN.done and is skipped next time.

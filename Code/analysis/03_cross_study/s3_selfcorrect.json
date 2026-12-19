@@ -1,0 +1,241 @@
+{
+ "haiku": {
+  "records": 2112,
+  "multi_object": 0,
+  "different_answers": 0,
+  "flips": {},
+  "net_change_if_last": 0,
+  "examples": []
+ },
+ "sonnet": {
+  "records": 2112,
+  "multi_object": 15,
+  "different_answers": 14,
+  "flips": {
+   "F->T": 14
+  },
+  "net_change_if_last": 14,
+  "examples": [
+   {
+    "item": "L1-10",
+    "strategy": "oracle",
+    "budget": null,
+    "repeat": 0,
+    "first": 230,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "full",
+    "budget": 16000,
+    "repeat": 0,
+    "first": 210,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "bm25",
+    "budget": 2000,
+    "repeat": 0,
+    "first": 190,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "bm25_namegraph",
+    "budget": 16000,
+    "repeat": 0,
+    "first": 210,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc",
+    "budget": 8000,
+    "repeat": 0,
+    "first": 190,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc",
+    "budget": 16000,
+    "repeat": 0,
+    "first": 210,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_dispatch",
+    "budget": 4000,
+    "repeat": 0,
+    "first": 230,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_dispatch",
+    "budget": 8000,
+    "repeat": 0,
+    "first": 160,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_expansion",
+    "budget": 4000,
+    "repeat": 0,
+    "first": 190,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_expansion",
+    "budget": 8000,
+    "repeat": 0,
+    "first": 210,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_ranking",
+    "budget": 8000,
+    "repeat": 0,
+    "first": 210,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_skeleton",
+    "budget": 4000,
+    "repeat": 0,
+    "first": 160,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_skeleton",
+    "budget": 8000,
+    "repeat": 0,
+    "first": 160,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   },
+   {
+    "item": "L1-10",
+    "strategy": "dgc_no_reverse",
+    "budget": 8000,
+    "repeat": 0,
+    "first": 210,
+    "last": 260,
+    "gold": 260,
+    "first_correct": false,
+    "last_correct": true,
+    "scored_correct": false
+   }
+  ]
+ },
+ "otrace_haiku": {
+  "records": 64,
+  "multi_object": 0,
+  "different_answers": 0,
+  "flips": {},
+  "net_change_if_last": 0,
+  "examples": []
+ },
+ "otrace_sonnet": {
+  "records": 64,
+  "multi_object": 0,
+  "different_answers": 0,
+  "flips": {},
+  "net_change_if_last": 0,
+  "examples": []
+ },
+ "repeat_haiku": {
+  "records": 384,
+  "multi_object": 0,
+  "different_answers": 0,
+  "flips": {},
+  "net_change_if_last": 0,
+  "examples": []
+ },
+ "H2a_sonnet": {
+  "first_object": {
+   "n_dgc": 141,
+   "n_bm25": 101,
+   "acc_dgc": 0.9432624113475178,
+   "acc_bm25": 0.9900990099009901,
+   "diff": -0.04683659855347233,
+   "ci90": [
+    -0.08510638297872342,
+    -0.012850221192331923
+   ],
+   "margin": 0.05,
+   "equivalent": false
+  },
+  "last_object": {
+   "n_dgc": 141,
+   "n_bm25": 101,
+   "acc_dgc": 0.9574468085106383,
+   "acc_bm25": 1.0,
+   "diff": -0.04255319148936165,
+   "ci90": [
+    -0.07092198581560283,
+    -0.014184397163120588
+   ],
+   "margin": 0.05,
+   "equivalent": false
+  }
+ }
+}

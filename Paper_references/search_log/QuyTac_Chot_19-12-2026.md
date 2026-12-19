@@ -1,0 +1,16 @@
+**19/12/2026, quy tắc cho các cụm gợi ý còn tranh cãi ở vòng 1 (đã duyệt 19/12/2026; người duyệt: Luyen Nguyen Tien, nhóm trưởng).**
+
+Các quy tắc dưới đây chỉ làm rõ cách hiểu I1 và I2 của tiêu chí đã ghi ngày 17/12. Không đổi bốn tiêu chí chọn. Quy tắc được ghi trước khi người kiểm điền `quyet_dinh_nguoi_kiem`. Quyết định từng dòng vẫn là của người kiểm; cột `*_AI` giữ nguyên.
+
+- **Q1. Benchmark suy luận mã.** Giữ khi bài thay đổi hoặc đo ngữ cảnh đầu vào (ngữ cảnh repository, thông tin gây nhiễu, thiếu thông tin) hoặc đo hiệu lực đo (nhiễm dữ liệu). Còn lại ghi E2. Áp dụng: stt 170, 171, 172, 173, 174, 175, 192 chuyển sang loại E2. Giữ nguyên 176, 185, 189, 196. Ngoại lệ: nếu toàn văn một dòng trong 170–175 và 192 cho thấy có thao tác ngữ cảnh, người kiểm đổi và ghi vào `ghi_chu`.
+- **Q2. Nén ngữ cảnh.** Giữ khi nén thay đổi thông tin mô hình nhận ở đầu vào (nén văn bản, prompt, vector nhớ thay cho ngữ cảnh, nén ảnh của ngữ cảnh) và bài đánh giá chất lượng trả lời sau nén. Loại E2 khi nén bộ nhớ trung gian của suy luận (KV cache) hoặc nén trọng số, vì không đo cách mô hình dùng ngữ cảnh. Áp dụng: stt 4, 94, 95, 100, 110 chuyển từ loại sang đọc toàn văn. Các dòng KV cache và nén trọng số giữ E2.
+- **Q3. Mô hình thị giác-ngôn ngữ và đa phương thức.** Không tính là LLM theo I1. Ghi E1 (không phải E2). Áp dụng: stt 54, 128, 130, 131, 133, 137, 147, 163, 168 đổi mã từ E2 sang E1. Bài liên quan có thể dùng làm tài liệu nền nhưng không đưa vào; ghi "liên quan nhưng không trích".
+- **Q4. Từ chối trả lời.** Giữ khi từ chối gắn với thiếu bằng chứng hoặc thiếu dữ kiện trong đầu vào (câu không trả lời được, bằng chứng truy xuất không đủ, tài liệu dài). Loại E2 khi từ chối theo độ bất định, hiệu chỉnh, tri thức tham số hoặc an toàn mà không đo ngữ cảnh. Áp dụng: giữ 115, 118, 125, 135, 139; chuyển sang loại E2: 119, 120, 122, 127, 132, 136, 138, 141; người kiểm đọc tóm tắt rồi quyết 114, 116, 117, 126.
+- **Q5. Bộ truy xuất và chia đoạn ngữ cảnh mã.** Giữ vào đọc toàn văn nếu bài đánh giá tác động lên kết quả sinh mã, vì I2 có "chọn lọc ngữ cảnh". Áp dụng: 18 dòng truy xuất mã giữ nguyên; stt 47 (chia đoạn cho RAG) chuyển từ loại sang đọc toàn văn cho nhất quán với stt 81.
+- **Q6. Các điểm nhỏ.** Bài quan điểm ghi E3 (stt 218 chuyển sang loại; stt 199 mở DOI xem có thực nghiệm không rồi quyết). Bài huấn luyện thuần ghi E2 (stt 28 chuyển sang loại). Gói mã hoặc dữ liệu không phải bài báo ghi E3, trừ khi là artifact của bài đã chọn (E4); áp dụng cho stt 19 và 21, mở DOI xác nhận. stt 53 chuyển từ loại sang đọc toàn văn.
+
+Tác động ước tính lên gợi ý: giữ 110 giảm còn khoảng 100 (17 dòng giữ chuyển sang loại: Q1 có 7, Q4 có 8, cộng stt 218 và 28; 7 dòng loại chuyển sang đọc toàn văn: 4, 94, 95, 100, 110, 47, 53), chưa tính stt 199 và 11 dòng "cần xem". Số cuối cùng do người kiểm quyết.
+
+Ghi chú sửa: bản đề xuất đầu ghi "16 dòng giữ chuyển sang loại"; đếm lại là 17. Kết quả vẫn khoảng 100 dòng giữ.
+
+Các dòng quy tắc chưa nêu tên, người kiểm tự áp quy tắc: 151 (theo Q3); 123 và 129 (theo Q4); 13 và 92 (giữ, phân vân, thông tin đã đủ); 221 và 223 (loại E1, I2 có mục tái lập đánh giá; xét theo ngữ cảnh ứng dụng); 140, 159, 166 và 212 (gợi ý loại dù không có tóm tắt, đọc lướt tên hoặc mở DOI).
