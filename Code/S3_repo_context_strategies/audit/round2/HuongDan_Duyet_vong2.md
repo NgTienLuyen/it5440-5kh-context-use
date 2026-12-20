@@ -25,7 +25,7 @@
 2. Lưu file, **không đổi tên**, gửi trực tiếp cho nhóm trưởng (email hoặc tin nhắn có đính kèm). Giữ lại một bản trên máy của mình.
 3. Nhóm trưởng đưa nguyên file nhận được vào thư mục này, không sửa nội dung. Script `tinh_dong_thuan_v2.py` ghi mã băm SHA-256 của từng file vào kết quả, để người ngoài kiểm được rằng file không bị sửa sau khi nộp.
 
-*Thực tế ở vòng này:* hai bạn điền trên Google Sheets của mình thay vì gửi lại tệp .xlsx; nhóm trưởng gửi phiếu và trao đổi riêng với từng người, rồi tải bản xuất về. Bản xuất không có dòng xác nhận tự gõ. Chi tiết ở mục *Kết quả vòng 2* bên dưới.
+*Thực tế ở vòng này:* hai bạn điền trên Google Sheets của mình thay vì gửi lại tệp .xlsx; nhóm trưởng gửi phiếu và trao đổi riêng với từng người, rồi tải bản xuất về. Bản xuất không có dòng xác nhận tự gõ; thay vào đó, Thịnh và Lâm đã xác nhận với nhóm trưởng rằng mỗi người tự điền phiếu của mình, còn nhóm trưởng (Nguyễn Tiến Luyện) tải bản xuất và tổng hợp kết quả, không sửa ô đánh giá nào. Chi tiết ở mục *Kết quả vòng 2* bên dưới.
 
 **Khóa đáp án của bộ chấm** được lưu ngoài kho cho đến khi cả hai người nộp: `audit_round2_private/khoa_bo_cham_v2.csv` (SHA-256 `2e38c9b30a2e0ffc31f06f8cdaa7f4919ff4fbec08e00796871fb6fbd6c595c0`, tính khi tạo bộ phiếu ngày 17/12/2026). Sau khi nhận đủ phiếu, nhóm trưởng chép khóa vào thư mục này; mã băm phải trùng với mã ở trên. Lưu ý: nhóm trưởng gửi riêng phiếu và trao đổi riêng với từng người duyệt; mã băm này không được gửi cho người duyệt hay ghi vào kho trước khi chấm, nên nó chỉ cho phép kiểm rằng khóa không bị sửa sau khi đưa vào kho, không chứng minh được thời điểm.
 
@@ -40,7 +40,7 @@
 | `S3_audit_v2_Thịnh_GoogleSheets.xlsx` | `a51521be7855a8e1ce42c285dc237690f29ec27ece6a31a899326169230c3c1a` |
 | `S3_audit_v2_Lâm_GoogleSheets.xlsx` | `a14a48e32dc395eb48e943d6d02cadb25e9d06b21f7f6606a70d5b19e16b2df1` |
 
-Bản xuất Google Sheets không chứa câu xác nhận tự gõ; `tinh_dong_thuan_v2.py` ghi rõ điểm này và kiểm tra thứ tự dòng của mỗi tệp trùng với phiếu đã phát (`order_matches_issued_form`). Khóa `khoa_bo_cham_v2.csv` được chép vào đây sau khi nhận đủ hai tệp; mã băm trùng với mã ở trên.
+Bản xuất Google Sheets không chứa câu xác nhận tự gõ (Thịnh và Lâm xác nhận trực tiếp với nhóm trưởng; nhóm trưởng tổng hợp); `tinh_dong_thuan_v2.py` ghi rõ điểm này và kiểm tra thứ tự dòng của mỗi tệp trùng với phiếu đã phát (`order_matches_issued_form`). Khóa `khoa_bo_cham_v2.csv` được chép vào đây sau khi nhận đủ hai tệp; mã băm trùng với mã ở trên.
 
 **Kết quả** (`audit_result_v2.json`):
 
