@@ -30,7 +30,7 @@ trong đó:
 **Đối tượng.** Mỗi mục đánh giá gồm:
 - một câu hỏi $q$ về hành vi của mã, ví dụ "hàm `f(42)` trả về gì?";
 - đáp án $y$, lấy bằng cách **chạy mã thật**;
-- tập đơn vị mã cần thiết $\mathcal{S}$, gồm các hàm và lớp mà lần thực thi thực sự đi qua, xác định bằng **vết thực thi**.
+- tập đơn vị mã cần thiết $\mathcal{S}$, gồm các hàm và lớp mà lần thực thi thực sự đi qua, xác định bằng **vết thực thi** (ở S3, định nghĩa chính là gold viết tay; gold theo vết dùng để đối chiếu).
 
 Một bộ dựng ngữ cảnh $c$ chọn mã từ cơ sở mã $K$ theo câu hỏi $q$ và ngân sách token $B$, rồi đưa ngữ cảnh đó cho mô hình trả lời.
 

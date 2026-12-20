@@ -1,7 +1,7 @@
 """Agreement for the round-2 audit of the S3 scorer.
 
-Reads the two workbooks exactly as submitted by the raters (S3_audit_v2_<name>.xlsx) and the answer
-key khoa_bo_cham_v2.csv (copied here from audit_round2_private/ after both raters submitted; its
+Reads the raters' Google Sheets exports (S3_audit_v2_<name>_GoogleSheets.xlsx), checks their row
+order against the blank forms as issued (S3_audit_v2_<name>.xlsx), and reads the answer key khoa_bo_cham_v2.csv (copied here from audit_round2_private/ after both raters submitted; its
 SHA-256 must match the value recorded in HuongDan_Duyet_vong2.md). Never fills or edits a verdict.
 Writes audit_result_v2.json.  Run: python tinh_dong_thuan_v2.py
 
