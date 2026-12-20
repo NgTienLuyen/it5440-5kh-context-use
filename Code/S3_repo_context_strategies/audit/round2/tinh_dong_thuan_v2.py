@@ -24,7 +24,7 @@ key_path = os.path.join(HERE, 'khoa_bo_cham_v2.csv')
 if not os.path.exists(key_path):
     sys.exit('Chưa có khoa_bo_cham_v2.csv: chỉ chép khóa vào đây sau khi cả hai người đã nộp phiếu.')
 if sha(key_path) != KEY_SHA:
-    sys.exit('Mã băm của khóa không khớp với mã đã ghi trước khi giao phiếu.')
+    sys.exit('Mã băm của khóa không khớp với mã ghi trong HuongDan_Duyet_vong2.md.')
 key = {r['code']: r for r in csv.DictReader(open(key_path, encoding='utf8'))}
 
 
