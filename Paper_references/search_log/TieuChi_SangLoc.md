@@ -1,4 +1,4 @@
-# Tiêu chí sàng lọc tài liệu (đề xuất 17/12/2026, chờ nhóm trưởng duyệt trước khi sàng lọc)
+# Tiêu chí sàng lọc tài liệu (soạn 17/12/2026, trước khi sàng lọc; nhóm trưởng dùng làm căn cứ khi ghi quyết định cuối; thay đổi sau đó ghi ở cuối tệp)
 
 Áp dụng cho `sang_loc_openalex.csv` (766 bài chưa có trong danh mục, từ 8 truy vấn trên OpenAlex) và, nếu cần, cho kết quả arXiv trong `search_log.json`. Tiêu chí được ghi **trước** khi sàng lọc; mọi thay đổi sau đó ghi ngày và lý do ở cuối tệp.
 

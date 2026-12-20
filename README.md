@@ -104,7 +104,7 @@ Tách $E$ và $D$ giúp trả lời riêng hai câu hỏi thường bị gộp: 
 
 **Giới hạn của cách đo:**
 - $V$ là biến cố nhị phân, nên chưa phân biệt thiếu một phần nhỏ với thiếu phần lớn bằng chứng.
-- $a$ ở S3 đo bằng gold viết tay nên chỉ là cận dưới.
+- $a$ ở S3 chỉ là gần đúng: gold viết tay thiếu đơn vị ở các câu nhiều tầng, còn gold theo vết tính cả mã chỉ được thực thi kèm theo, nên hai định nghĩa lệch theo hai chiều ngược nhau (V4).
 - Hai bối cảnh "nút thắt khả dụng" và "nút thắt sử dụng" khác nhau đồng thời về mô hình và cách thao tác ngữ cảnh, nên đây là mô tả hai tình huống đã đo, chưa phải quy luật theo quy mô mô hình.
 
 ### 1.6. Giao thức đo
@@ -198,7 +198,8 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 |---|---|
 | Bài báo tiếng Anh, mẫu IEEE | [`Paper_publish/main_ieee.pdf`](Paper_publish/main_ieee.pdf) |
 | Bài báo tiếng Anh, mẫu Springer Nature | [`Paper_publish/main_springer.pdf`](Paper_publish/main_springer.pdf) |
-| Bài báo tiếng Anh, bản hội nghị 11 trang và phụ lục trực tuyến | [`Paper_publish/main_conference_ieee.pdf`](Paper_publish/main_conference_ieee.pdf), [`Paper_publish/appendix_online.pdf`](Paper_publish/appendix_online.pdf) |
+| Bài báo tiếng Anh, bản hội nghị (10 trang nội dung, 2 trang tài liệu) và phụ lục trực tuyến | [`Paper_publish/main_conference_ieee.pdf`](Paper_publish/main_conference_ieee.pdf), [`Paper_publish/appendix_online.pdf`](Paper_publish/appendix_online.pdf) |
+| Bản hội nghị và phụ lục ẩn danh (cho phản biện hai chiều ẩn danh) | [`Paper_publish/main_conference_ieee_anon.pdf`](Paper_publish/main_conference_ieee_anon.pdf), [`Paper_publish/appendix_online_anon.pdf`](Paper_publish/appendix_online_anon.pdf) |
 | Nhật ký tìm kiếm tài liệu (chạy lại được) | [`Paper_references/search_log/`](Paper_references/search_log) |
 | Bài báo tiếng Việt | [`Paper_publish/paper_khung_vi.pdf`](Paper_publish/paper_khung_vi.pdf) |
 | Báo cáo tiểu luận cuối kỳ | [`Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx`](Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx) |
@@ -235,7 +236,7 @@ Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai
 |---|---|
 | [`Code/`](Code) | Mã nguồn, dữ liệu, nhật ký thô và phân tích của S1–S5 và P; `analysis/` sinh lại bảng và hình của bài báo |
 | [`Paper_references/`](Paper_references) | Tài liệu tham khảo nhóm đã dùng |
-| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 24 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 11 trang) kèm `appendix_online.pdf`, mẫu Springer Nature (`main_springer.pdf`), tiếng Việt (`paper_khung_vi.pdf`) |
+| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 25 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 12 trang) kèm `appendix_online.pdf`, bản ẩn danh (`main_conference_ieee_anon.pdf`, `appendix_online_anon.pdf`), mẫu Springer Nature (`main_springer.pdf`), tiếng Việt (`paper_khung_vi.pdf`) |
 | [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ |
 | [`Slide/`](Slide) | Slide báo cáo tiến độ |
 
