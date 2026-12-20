@@ -7,6 +7,8 @@ Kho của nhóm KHMT 2 (lớp Khoa học máy tính CH2026B) cho tiểu luận h
 Đề tài 5-KH, Chương 13: *Mô hình ngôn ngữ lớn cho hiểu mã nguồn và phân tích chương trình*.
 Giảng viên hướng dẫn: PGS. TS. Huỳnh Quyết Thắng.
 
+Bản lưu trữ v1.0 của mã, dữ liệu và nhật ký (thư mục `Code/`, README, LICENSE; commit `ae7edb5`) trên Zenodo: [doi.org/10.5281/zenodo.25443389](https://doi.org/10.5281/zenodo.25443389).
+
 ---
 
 ## 1. Vấn đề
