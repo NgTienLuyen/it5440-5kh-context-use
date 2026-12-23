@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Câu hỏi nghiên cứu | RQ2 (vị trí, độ dài), RQ3 (tỷ lệ giữ lại trên mã thật), RQ4 (V1, V3) |
+| Câu hỏi nghiên cứu | RQ3 (vị trí, độ dài), RQ4 (tỷ lệ giữ lại trên mã thật), RQ1 (V1, V3) |
 | Thành phần đo | Sử dụng $u$ theo vị trí và độ dài; $a = 1$ |
 | Dữ liệu | Ví dụ docstring của toolz 1.0.0 và chuỗi hợp thành hàm thật. Mỗi mục được kiểm tra thực thi, đột biến hằng số, lát cắt ngược tĩnh và vết gọi hàm động để xác định đoạn mã cần thiết. Hàm, lớp đổi tên thành `fn_NNN`, `Cls_NNN` (V3). 304 mục sạch; thực nghiệm dùng 80 mục (40 với k=1, 40 với k=3) |
 | Điều kiện | Oracle; đoạn cần thiết ở đầu / giữa / cuối khối độn (k=3: liền nhau hoặc rải rác); độ dài 4K, 16K, 32K. Độn lấy từ đơn vị khác của toolz rồi thư viện chuẩn, giống hệt ở mọi vị trí (`filler_hash`, 0 vi phạm) |
@@ -44,7 +44,7 @@ Lưu ý: các tập lệnh gốc gọi `.venv/bin/python`; thay bằng `python` 
 - Không có mức giữa thấp kiểu chữ U đến 32K; ưu thế nhẹ ở vị trí cuối. Gộp 80 mục: $E = +6{,}0$ [1,3; 10,8], $D = 0{,}3$ [−3,0; 3,5] đ.p.t.
 - Tỷ lệ giữ lại so với oracle 81–92% đến 32K.
 
-Vị trí trong báo cáo tiểu luận: Bảng 5.8 (dòng S2), Hình 5.2, Hình 5.3.
+Vị trí trong báo cáo tiểu luận: Bảng 5.14 (dòng S2), Hình 5.2, Hình 5.3.
 
 ## Nguồn gốc
 

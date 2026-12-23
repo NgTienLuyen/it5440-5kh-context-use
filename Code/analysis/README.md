@@ -1,9 +1,9 @@
 # analysis · Phân tích tổng hợp giữa các nghiên cứu
 
-Chuỗi phân tích đi từ nhật ký thô trong các thư mục `S1_…` đến `S5_…` tới bảng và hình của bài báo. Chỉ đọc dữ liệu bên trong `project_experiment/`.
+Chuỗi phân tích đi từ nhật ký thô trong các thư mục `S1_…` đến `S5_…` tới bảng và hình của bài báo. Chỉ đọc dữ liệu bên trong `Code/`.
 
 ```bash
-python analysis/run_all.py                    # 16 bước, khoảng 1 phút
+python analysis/run_all.py                    # 18 bước, khoảng 1 phút
 python analysis/run_all.py --skip-optional    # bỏ các bước cần numpy, scipy, matplotlib
 ```
 
@@ -17,6 +17,7 @@ python analysis/run_all.py --skip-optional    # bỏ các bước cần numpy, s
 | | `analysis2.py`, `mech.py`, `figures2.py` | `rescored/`, `S1_semtrace_dep/data/dev` | `analysis2.json` (Cochran Q, MDE, đo lại), `mech_steps.json` (bước suy luận hỏng đầu tiên), `figures/` |
 | `03_cross_study/` | `s3_rescore.py`, `s3_analysis.py`, `extra.py` | `S3_repo_context_strategies/results` | `s3.json`, `s3_dec.json` (phân rã $a$, $u$, $g$), `extra.json` |
 | | `s3_dec_v2.py` (bổ sung 07/12/2026) | `s3_*.jsonl`, `S3_repo_context_strategies/data/items.v1.jsonl` | `s3_dec_v2.json`, `tab_s3d_v2.tex`, `tab_s3u_level.tex`: $u$, $g$ theo mức L1–L5, trên tập câu chung đủ bằng chứng ở cả BM25 và DGC, và $a$ theo gold từ vết thực thi |
+| | `s3_sufficiency.py` (bổ sung 23/12/2026) | `s3_*.jsonl`, `S3_repo_context_strategies/data/items.v1.jsonl` | `s3_sufficiency.json`, `tab_s3_l4.tex`, `tab_s3_cross.tex`, `tab_s3_dacc.tex`, `tab_s3_cover.tex` (và bản `_vi`): gold viết tay có đủ không (12 câu L4 ở bốn điều kiện, bảng chéo với gold theo vết), tách hiệu số độ chính xác thành phần do $a$, $u$, $g$, độ chính xác theo tỷ lệ gold có mặt |
 | | `cross_analysis.py` | S1, S2, S3 | `cross.json`: tỷ lệ giữ lại và chỉ số vị trí $E$, $D$ |
 | | `pilot/regen.py`, `pilot_analysis.py` | `P_replication_ollama/results` | `pilot/regen.json` (kiểm tra V1), `pilot.json` |
 | | `gen_tables.py`, `figs.py` | các tệp JSON trên | `tab_*.tex`, `figures/` (bản tiếng Việt) |

@@ -7,7 +7,9 @@ Kho của nhóm KHMT 2 (lớp Khoa học máy tính CH2026B) cho tiểu luận h
 Đề tài 5-KH, Chương 13: *Mô hình ngôn ngữ lớn cho hiểu mã nguồn và phân tích chương trình*.
 Giảng viên hướng dẫn: PGS. TS. Huỳnh Quyết Thắng.
 
-Bản lưu trữ v1.0 của mã, dữ liệu và nhật ký (thư mục `Code/`, README, LICENSE; commit `ae7edb5`) trên Zenodo: [doi.org/10.5281/zenodo.25443389](https://doi.org/10.5281/zenodo.25443389).
+**Đọc nhanh:** [báo cáo tiểu luận (PDF)](Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf) · [slide bảo vệ (PDF)](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pdf) · [bài báo IEEE](Paper_publish/main_ieee.pdf) · [bản hội nghị](Paper_publish/main_conference_ieee.pdf) · [bảng bằng chứng](Evidence/README.md) · [trả lời góp ý](REVIEW_RESPONSE.md) · [thư giải trình lần 2 (PDF)](Report/GiaiTrinh_Lan2_5KH_KHMT2.pdf) · [cài đặt](INSTALL.md) · [tái lập](REPRODUCE.md)
+
+Bản lưu trữ v1.0 của mã, dữ liệu và nhật ký (thư mục `Code/`, README, LICENSE; commit `ae7edb5`, ngày 20/12/2026) trên Zenodo: [doi.org/10.5281/zenodo.25443389](https://doi.org/10.5281/zenodo.25443389). Bản đó có trước lần sửa kết luận về câu L4 ngày 23/12/2026; kho này là bản mới hơn.
 
 ---
 
@@ -32,7 +34,7 @@ trong đó:
 **Đối tượng.** Mỗi mục đánh giá gồm:
 - một câu hỏi $q$ về hành vi của mã, ví dụ "hàm `f(42)` trả về gì?";
 - đáp án $y$, lấy bằng cách **chạy mã thật**;
-- tập đơn vị mã cần thiết $\mathcal{S}$, gồm các hàm và lớp mà lần thực thi thực sự đi qua, xác định bằng **vết thực thi** (ở S3, định nghĩa chính là gold viết tay; gold theo vết dùng để đối chiếu).
+- tập đơn vị mã cần thiết $\mathcal{S}$, gồm các hàm và lớp mà lần thực thi thực sự đi qua, xác định bằng **vết thực thi** (ở S3, định nghĩa chính là gold viết tay; gold theo vết dùng để đối chiếu; không tập nào mặc nhiên là "đủ để trả lời", xem mục 1.5).
 
 Một bộ dựng ngữ cảnh $c$ chọn mã từ cơ sở mã $K$ theo câu hỏi $q$ và ngân sách token $B$, rồi đưa ngữ cảnh đó cho mô hình trả lời.
 
@@ -101,12 +103,13 @@ Tách $E$ và $D$ giúp trả lời riêng hai câu hỏi thường bị gộp: 
 2. Nếu $a = 1$ mà độ chính xác vẫn thấp, nút thắt nằm ở **sử dụng**: giảm mã gây nhiễu, thu gọn về các phụ thuộc cần thiết. Sắp xếp lại vị trí chỉ có ích khi mô hình có mức giữa thấp ($D > 0$).
 
 Áp dụng vào dữ liệu của nhóm:
-- Ở S3, trên những câu mà cả BM25 lẫn DGC đều đưa đủ bằng chứng, hai mô hình Claude trả lời đúng 92–100% với cả hai chiến lược, nên khác biệt giữa các chiến lược nằm ở $a$, và xếp hạng là thành phần quyết định. Ngoại lệ là câu luồng dữ liệu nhiều bước (L4): dù đủ bằng chứng, $u$ chỉ 33% với DGC (2/6 cặp câu–ngân sách), tức ở loại câu này nút thắt nằm cả ở sử dụng.
+- Ở S3, trên những câu mà cả BM25 lẫn DGC đều đưa đủ bằng chứng, hai mô hình Claude trả lời đúng 92–100% với cả hai chiến lược, nên khi đủ gold thì $u$ như nhau, và xếp hạng là thành phần quyết định. Hai chiến lược có độ chính xác gần nhau vì lý do khác nhau: từ BM25 sang DGC, $a$ đóng góp +9,5 điểm và $g$ đóng góp −8,3 điểm (Haiku); +7,6 và −10,9 điểm (Sonnet).
+- Câu luồng dữ liệu nhiều tầng (L4) là chỗ **gold viết tay chưa đủ**. Chỉ nhận gold viết tay, không có nhiễu, hai mô hình chỉ đúng 4/12 và 5/12 câu; thêm mã được thực thi thì đúng 12/12. Vì vậy con số $u$ = 33% của DGC ở L4 (2/6 cặp câu–ngân sách) phản ánh thiếu bằng chứng, không phải nút thắt sử dụng, và $a$ ở mức này bị ước lượng quá cao.
 - Ở S1, P, S4, S5, $a = 1$ nhưng khoảng 3,7K token nhiễu cùng cấu trúc làm mô hình 7B mất 26–53 điểm phần trăm; chỉ thu gọn ngữ cảnh mới khôi phục được.
 
 **Giới hạn của cách đo:**
-- $V$ là biến cố nhị phân, nên chưa phân biệt thiếu một phần nhỏ với thiếu phần lớn bằng chứng.
-- $a$ ở S3 chỉ là gần đúng: gold viết tay thiếu đơn vị ở các câu nhiều tầng, còn gold theo vết tính cả mã chỉ được thực thi kèm theo, nên hai định nghĩa lệch theo hai chiều ngược nhau (V4).
+- $V$ là biến cố nhị phân, nên chưa phân biệt thiếu một phần nhỏ với thiếu phần lớn bằng chứng. Ở S3, khi có dưới một nửa gold, hai mô hình đúng 19% và 35%; có từ một nửa đến dưới 100%, đúng 46% và 57%; đủ 100%, đúng 95% và 96%.
+- $a$ ở S3 chỉ là gần đúng (V4). Gold viết tay, mã được thực thi và tập đủ để trả lời là ba khái niệm khác nhau: gold viết tay thiếu đơn vị ở câu L4, còn vết thực thi tính cả mã không cần cho đáp án (L4-08 thiếu 24/69 đơn vị được thực thi mà hai mô hình vẫn đúng). Trên 352 cặp của 44 câu có vết, hai định nghĩa không khớp ở 73 cặp. Gold của L4 chưa được dựng lại.
 - Hai bối cảnh "nút thắt khả dụng" và "nút thắt sử dụng" khác nhau đồng thời về mô hình và cách thao tác ngữ cảnh, nên đây là mô tả hai tình huống đã đo, chưa phải quy luật theo quy mô mô hình.
 
 ### 1.6. Giao thức đo
@@ -160,7 +163,7 @@ Các công trình đối chiếu chính: Lost in the Middle (Liu và cộng sự
 | 6 | Trần Thanh Lâm | 20262440M | Thành viên | Người duyệt độc lập thứ hai 40 bản ghi của bộ chấm S3; kiểm tra tái lập toàn bộ số liệu bằng `analysis/run_all.py` | [`Code/S3_repo_context_strategies/audit/`](Code/S3_repo_context_strategies/audit) |
 | 7 | Nguyễn Văn Hiếu | 20262227M | Thành viên | S4: thang quy mô Qwen2.5-Coder 3B/7B/14B và lời gọi gián tiếp | [hieunv183534/llm4code-benmark](https://github.com/hieunv183534/llm4code-benmark) |
 
-- **Tỷ lệ đóng góp:** chia đều cho bảy thành viên, mỗi người khoảng 14,3% (Bảng B.1, Phụ lục B của báo cáo).
+- **Tỷ lệ đóng góp:** nhóm thỏa thuận chia đều cho bảy thành viên, mỗi người khoảng 14,3% (Bảng B.1, Phụ lục B của báo cáo); con số này không tính từ số giờ hay số commit. Việc cụ thể của từng người: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 
 ## 4. Kết quả đạt được
 
@@ -173,14 +176,14 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 | [S1](Code/S1_semtrace_dep/STUDY.md) | SemTrace-Dep tổng hợp (chuỗi 3 hàm, nhiễu cùng cấu trúc) | Qwen2.5-Coder-7B | 60 mục × 4 điều kiện, ghi trước | Không nhiễu (C0) 48,3%. Có ≈3,7K token nhiễu: đầu 27%, giữa 8%, cuối 13% |
 | [P](Code/P_replication_ollama/STUDY.md) | SemTrace-Dep, chạy lặp độc lập | Qwen2.5-Coder-7B | 50 × 6 | C0 68%, C1 30/32/12%. Thu gọn theo đồ thị gọi hàm (C3) đạt 74%, ngang C0; dồn mã cần thiết ra cuối (C2) chỉ 26% |
 | [S2](Code/S2_toolz_real_code/STUDY.md) | Mã thật toolz 1.0.0, đã đổi tên định danh | DeepSeek-V4-Flash, Qwen3.6-27B | 80 × 18 ô | Oracle 93,8% / 85,0%. Không có mức giữa thấp kiểu chữ U đến 32K; ưu thế nhẹ ở vị trí cuối, $E=+6{,}0$ [1,3; 10,8] đ.p.t. |
-| [S3](Code/S3_repo_context_strategies/STUDY.md) | Repository `frostline` viết tay, 26K token, 64 câu hỏi L1–L5 | Claude Haiku 5.5, Sonnet 5.5 | 64 × 33 × 2, ghi trước | Chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t. (Holm $p<10^{-4}$). Trên tập câu đủ bằng chứng chung của BM25 và DGC, $u$ = 92–100%; riêng câu luồng dữ liệu nhiều tầng (L4), $u$ của DGC chỉ 33% (2/6) |
+| [S3](Code/S3_repo_context_strategies/STUDY.md) | Repository `frostline` viết tay, 26K token, 64 câu hỏi L1–L5 | Claude Haiku 5.5, Sonnet 5.5 | 64 × 33 × 2, ghi trước | Chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t. (Holm $p<10^{-4}$). Trên tập câu đủ gold chung của BM25 và DGC, $u$ = 92–100%. Ở câu luồng dữ liệu nhiều tầng (L4), gold viết tay chưa đủ: 4–5/12 so với 12/12 khi thêm mã được thực thi |
 | [S4](Code/S4_scale_ladder_indirect_calls/STUDY.md) | SemTrace-Dep cùng lời gọi gián tiếp | Qwen2.5-Coder 3B / 7B / 14B | 880 truy vấn, ghi trước | 14B hơn 7B +42,5 [30,8; 54,2] đ.p.t. khi có nhiễu. Thiếu bằng chứng: 14B từ chối 24/40, 7B đoán sai 23/40 |
 | [S5](Code/S5_fixed_filler_local/STUDY.md) | SemTrace-Dep v5, độn cố định, 4K và 16K | Qwen2.5-Coder-7B, qwen3.5-9B | 50 × 6 × 2 × 2 | qwen3.5-9B có dạng chữ U ở 16K (98/78/98%, $D=+20$ đ.p.t., $p=0{,}002$); dồn mã cần thiết ra cuối khôi phục lên 98% |
 
 ### 4.2. Trả lời câu hỏi nghiên cứu
 
-- **RQ1:** Bốn nguồn sai lệch đủ lớn để tạo ra hoặc che mất một hiệu ứng nếu không được kiểm soát: độn thay đổi theo vị trí, lỗi bộ phân tích đầu ra, cắt cụt đầu ra và tính không tất định. Ví dụ, sửa bộ phân tích đầu ra ở S1 làm C0 tăng từ 16/60 lên 29/60; chỉ đổi thứ tự khối mã đã làm 22–30% mục đổi kết quả (S4).
-- **RQ2:** Ở cùng ngân sách token, chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t.; xếp hạng là thành phần quyết định. Dựng ngữ cảnh theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng nhưng không tăng độ chính xác. Trên tập câu mà cả hai chiến lược đều đủ bằng chứng, $u$ như nhau (92–100%), nên khác biệt nằm ở $a$; riêng câu luồng dữ liệu nhiều bước (L4), $u$ vẫn thấp dù đủ bằng chứng.
+- **RQ1:** Bốn nguồn sai lệch đủ lớn để tạo ra hoặc che mất một hiệu ứng nếu không được kiểm soát: độn thay đổi theo vị trí, lỗi bộ phân tích đầu ra, cắt cụt đầu ra và tính không tất định. Ví dụ, sửa bộ phân tích đầu ra ở S1 làm C0 tăng từ 16/60 lên 29/60; chỉ đổi thứ tự khối mã đã làm 22–30% mục đổi kết quả (S4). Ngoài ra, cách định nghĩa "đủ bằng chứng" làm đổi cách đọc $a$ và $u$ ở câu L4 của S3 (V4).
+- **RQ2:** Ở cùng ngân sách token, chọn lọc có xếp hạng vượt cắt ngữ cảnh 33–50 đ.p.t.; xếp hạng là thành phần quyết định. Dựng ngữ cảnh theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng nhưng không tăng độ chính xác. DGC có $a$ cao hơn, BM25 có $g$ cao hơn, hai phần bù trừ nhau; trên tập câu mà cả hai chiến lược đều đủ gold, $u$ như nhau (92–100%). Ở câu luồng dữ liệu nhiều tầng (L4), gold viết tay chưa đủ, nên $u$ thấp ở đó là thiếu bằng chứng.
 - **RQ3:**
   - Họ Qwen2.5-Coder ưu ái mã ở đầu ngữ cảnh, ổn định qua năm lần chạy: $E$ gộp = −18,2 [−24,1; −12,2] đ.p.t., $I^2$ = 0%; hiệu ứng vẫn giữ ở bản 14B, nên không đổi chiều theo quy mô trong họ này.
   - Có phải đặc tính của họ mô hình hay không thì **chưa kết luận được**: qwen3.5-9B không có ưu thế đầu nhưng gần trần (C0 100%).
@@ -204,8 +207,16 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 | Bản hội nghị và phụ lục ẩn danh (cho phản biện hai chiều ẩn danh) | [`Paper_publish/main_conference_ieee_anon.pdf`](Paper_publish/main_conference_ieee_anon.pdf), [`Paper_publish/appendix_online_anon.pdf`](Paper_publish/appendix_online_anon.pdf) |
 | Nhật ký tìm kiếm tài liệu (chạy lại được) | [`Paper_references/search_log/`](Paper_references/search_log) |
 | Bài báo tiếng Việt | [`Paper_publish/paper_khung_vi.pdf`](Paper_publish/paper_khung_vi.pdf) |
-| Báo cáo tiểu luận cuối kỳ | [`Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx`](Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx) |
+| Mã nguồn LaTeX của các bản bài báo, kèm hướng dẫn biên dịch | [`Paper_publish/latex/`](Paper_publish/latex) |
+| Báo cáo tiểu luận cuối kỳ | [PDF](Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf), [DOCX](Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx) |
+| Slide bảo vệ | [PDF](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pdf), [PPTX](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pptx) |
 | Slide báo cáo tiến độ lần 1 và lần 2 | [`Slide/`](Slide) |
+| Thư giải trình chỉnh sửa | Lần 1: [PDF](Report/GiaiTrinh_ChinhSua_theo_NhanXet_5KH_KHMT2.pdf); lần 2: [PDF](Report/GiaiTrinh_Lan2_5KH_KHMT2.pdf); tóm tắt cả ba lần: [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
+| Bảng bằng chứng: khẳng định, bảng/hình, dữ liệu, chương trình, trạng thái | [`Evidence/`](Evidence) |
+| Ma trận tính mới; định hướng nghiên cứu tiếp theo | [`Research/`](Research) |
+| Đóng góp của từng thành viên | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
+| Công cụ AI đã dùng và cách kiểm tra | [`AI_USAGE.md`](AI_USAGE.md) |
+| Cài đặt; tái lập | [`INSTALL.md`](INSTALL.md); [`REPRODUCE.md`](REPRODUCE.md) |
 | Mã nguồn, dữ liệu, nhật ký thô, phân tích | [`Code/`](Code) (xem [`Code/README.md`](Code/README.md)) |
 
 ### 4.4. Công cụ dùng lại được
@@ -224,7 +235,7 @@ python pilot.py --model <tên-mô-hình> --n 50 --tokens 4000 --cot --k 5 --dept
 python ../../analysis/position_profile.py results/<tệp-kết-quả>.jsonl
 ```
 
-Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai tệp qwen3.5-9B 16K của S5 cho $D=+20{,}0$ [10,0; 32,0], trên tệp của P cho $E=-18{,}0$, khớp bài báo. Gói pip và bản lưu trữ có DOI (Zenodo) sẽ được bổ sung khi nộp hội nghị.
+Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai tệp qwen3.5-9B 16K của S5 cho $D=+20{,}0$ [10,0; 32,0], trên tệp của P cho $E=-18{,}0$, khớp bài báo.
 
 **Giới hạn** (chi tiết ở Mục 6 của báo cáo):
 - Mỗi ô chỉ chạy một lần; mỗi lần chạy trên chuỗi hàm tổng hợp chỉ có 40–60 mục.
@@ -238,13 +249,16 @@ Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai
 |---|---|
 | [`Code/`](Code) | Mã nguồn, dữ liệu, nhật ký thô và phân tích của S1–S5 và P; `analysis/` sinh lại bảng và hình của bài báo |
 | [`Paper_references/`](Paper_references) | Tài liệu tham khảo nhóm đã dùng |
-| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 25 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 12 trang) kèm `appendix_online.pdf`, bản ẩn danh (`main_conference_ieee_anon.pdf`, `appendix_online_anon.pdf`), mẫu Springer Nature (`main_springer.pdf`), tiếng Việt (`paper_khung_vi.pdf`) |
-| [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ |
-| [`Slide/`](Slide) | Slide báo cáo tiến độ |
+| [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 26 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 12 trang) kèm `appendix_online.pdf`, bản ẩn danh (`main_conference_ieee_anon.pdf`, `appendix_online_anon.pdf`), mẫu Springer Nature (`main_springer.pdf`, 39 trang), tiếng Việt (`paper_khung_vi.pdf`, 25 trang); `latex/`: mã nguồn .tex, .bib, bảng, hình |
+| [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ (80 trang) và hai thư giải trình |
+| [`Slide/`](Slide) | Slide bảo vệ (25 trang chính, 28 trang phụ lục) và slide báo cáo tiến độ |
+| [`Evidence/`](Evidence) | Bảng truy vết từ khẳng định tới dữ liệu và chương trình, kể cả giả thuyết không được ủng hộ |
+| [`Research/`](Research) | Ma trận tính mới và định hướng nghiên cứu tiếp theo |
+| `INSTALL.md`, `REPRODUCE.md`, `REVIEW_RESPONSE.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md` | Cài đặt, tái lập, trả lời góp ý, đóng góp, sử dụng AI |
 
 ## 6. Tái lập nhanh
 
-Chỉ cần Python ≥ 3.9 và thư viện chuẩn; numpy, scipy, matplotlib chỉ cần cho một số bước phân tích và vẽ hình.
+Hướng dẫn đầy đủ ở [`INSTALL.md`](INSTALL.md) và [`REPRODUCE.md`](REPRODUCE.md). Chỉ cần Python ≥ 3.9 và thư viện chuẩn; numpy, scipy, matplotlib chỉ cần cho một số bước phân tích và vẽ hình.
 
 ```bash
 cd Code

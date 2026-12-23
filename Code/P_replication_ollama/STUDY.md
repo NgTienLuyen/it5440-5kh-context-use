@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Câu hỏi nghiên cứu | RQ2 (vị trí), RQ3 (thu gọn C3, sắp xếp lại C2), RQ4 (V1) |
+| Câu hỏi nghiên cứu | RQ3 (vị trí), RQ4 (thu gọn C3, sắp xếp lại C2), RQ1 (V1) |
 | Thành phần đo | Sử dụng $u$ (nhiễu, vị trí, sắp xếp lại, thu gọn); $a = 1$ |
 | Dữ liệu | Cùng nguyên tắc với S1: hàm đích gọi chuỗi 2 hàm và 1 hàm trực tiếp, trả về danh sách 2 giá trị; mỗi hàm có hai phép cộng/trừ hằng số và một nhánh ngưỡng |
 | Điều kiện | C0; C1 ở ba vị trí (≈3,7K token); C2: khối cần thiết dồn ra cuối; C3: bao đóng đồ thị gọi tĩnh tính từ ngữ cảnh C1 |
@@ -35,7 +35,7 @@ python pilot.py --n 50 --tokens 2000 --cot --max-out 2048 --seed 2 --k 3 --m 2 -
 - C3 (bao đóng) 74,0%, ngang C0: thu gọn ngữ cảnh khôi phục độ chính xác. C2 (dồn khối ra cuối) chỉ 26%.
 - Hiệu chỉnh cho thấy trả lời trực tiếp đạt 0/20, 0/10, 0/10 ở C0, nên dùng suy luận từng bước.
 
-Vị trí trong báo cáo tiểu luận: Bảng 5.5, Bảng 5.8, Hình 5.2.
+Vị trí trong báo cáo tiểu luận: Bảng 5.11, Bảng 5.14, Hình 5.2, Hình 5.3.
 
 ## Nguồn gốc
 

@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Câu hỏi nghiên cứu | RQ2 (vị trí), RQ3 (khối lượng nhiễu), RQ4 (hiệu lực đo: V1, V2) |
+| Câu hỏi nghiên cứu | RQ3 (vị trí), RQ4 (khối lượng nhiễu), RQ1 (hiệu lực đo: V1, V2) |
 | Thành phần đo | Sử dụng $u$; khả dụng $a = 1$ theo cấu tạo (mã cần thiết luôn có mặt) |
 | Dữ liệu | Hàm đích gọi chuỗi $k=3$ hàm phụ thuộc; mỗi hàm có $m=2$ phép cộng/trừ hằng số và một nhánh chẵn/lẻ; tên ngẫu nhiên. Bể nhiễu: 50% hàm cùng cấu trúc, 50% hàm tiện ích. Đáp án lấy bằng thực thi |
 | Điều kiện | C0: chỉ mã cần thiết (≈400 token). C1(p): ≈58 khối hàm, 4 khối cần thiết, ≈3,66K token, đặt ở đầu / giữa / cuối; tập và thứ tự khối nhiễu không đổi theo vị trí (V1) |
@@ -43,7 +43,7 @@ Số liệu trong bài báo được tính lại từ nhật ký thô bằng `..
 - Tỷ lệ giữ lại so với C0: 41% / 7% / 17%. Hồ sơ vị trí: $E = -13{,}3$ đ.p.t., $D = +11{,}7$ đ.p.t.
 - Lỗi bộ phân tích đầu ra (V2) làm thay đổi kết quả của một phần bản ghi; đã sửa và chấm lại toàn bộ.
 
-Vị trí trong báo cáo tiểu luận: Bảng 5.5, Bảng 5.8, Hình 5.2, Hình 5.3.
+Vị trí trong báo cáo tiểu luận: Bảng 5.11, Bảng 5.14, Hình 5.2, Hình 5.3.
 
 ## Nguồn gốc
 

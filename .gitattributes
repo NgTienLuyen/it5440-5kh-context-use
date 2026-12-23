@@ -1,0 +1,10 @@
+# The S3 answer key was hashed with CRLF line ends (17/12/2026); check it out that way on every system
+# so that a plain `sha256sum` gives the recorded value.
+Code/S3_repo_context_strategies/audit/round2/khoa_bo_cham_v2.csv text eol=crlf
+
+# Never convert line ends in binary documents (some PDFs contain no NUL byte near the start, so git guesses "text").
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.png binary

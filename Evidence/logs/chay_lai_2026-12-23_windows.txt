@@ -1,0 +1,47 @@
+Nhật ký chạy lại
+Ngày: 23/12/2026, khoảng 22:26 (giờ Việt Nam)
+Người chạy: Claude Code, theo yêu cầu của nhóm trưởng, trên máy của nhóm trưởng. Đây KHÔNG phải nhật ký kiểm tra tái lập của Trần Thanh Lâm.
+Máy: Windows 11; Python 3.11; numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2, openpyxl 3.1.5
+Bản mã: commit 85e47d9 cộng các sửa đổi ngày 23/12/2026 sau góp ý lần 3; clone mới vào thư mục trống.
+
+$ python Code/analysis/run_all.py
+[ok]   01_reproduce_S1_numbers/tai_lap_so_lieu.py  (2.6s)  -> ket_qua_tai_lap.json: S1 and P headline numbers
+[ok]   02_S1_statistics/rescore_all.py  (0.9s)  -> rescored/*.jsonl: S1 logs rescored with the fixed parser (V2)
+[ok]   02_S1_statistics/stats_rescored.py  (0.3s)  -> stats_rescored.json: S1 accuracy, McNemar, Holm, retention
+[ok]   02_S1_statistics/analysis2.py  (12.7s)  -> analysis2.json: Cochran Q, MDE, retest
+[ok]   02_S1_statistics/mech.py  (2.0s)  -> mech_steps.json: first failing reasoning step
+[ok]   02_S1_statistics/figures2.py  (3.1s)  -> figures/: S1 figures (Vietnamese)
+[ok]   03_cross_study/s3_rescore.py  (1.0s)  -> s3_*.jsonl: S3 records rescored with the ccbench scorer
+[ok]   03_cross_study/s3_analysis.py  (19.6s)  -> s3.json: S3 cell accuracies, coverage, decomposition
+[ok]   03_cross_study/s3_dec_v2.py  (0.4s)  -> s3_dec_v2.json, tab_s3d_v2.tex, tab_s3u_level.tex: u, g by level, common subset, trace gold
+[ok]   03_cross_study/s3_sufficiency.py  (0.4s)  -> s3_sufficiency.json, tab_s3_{l4,cross,dacc,cover}.tex: is the hand-written gold sufficient? (L4, cross table, split of accuracy differences)
+[ok]   03_cross_study/cross_analysis.py  (7.6s)  -> cross.json: S1/S2/S3 retention and position indices
+[ok]   03_cross_study/pilot\regen.py  (1.3s)  -> pilot/regen.json: P distractor-pool composition (V1 check)
+[ok]   03_cross_study/pilot_analysis.py  (7.0s)  -> pilot.json: P accuracy, retention, 7B pooled profile
+[ok]   03_cross_study/extra.py  (0.7s)  -> extra.json: S3 by level and by question
+[ok]   03_cross_study/gen_tables.py  (0.3s)  -> tab_*.tex: tables of the paper (Vietnamese)
+[ok]   03_cross_study/figs.py  (4.1s)  -> figures/: figures of the paper (Vietnamese)
+[ok]   04_meta_analysis_S4_S5/synth_v2.py  (4.6s)  -> v2.json, output/: meta-analysis, S4 and S5 tables, f_meta.pdf
+[ok]   05_figures_en/make_figs_en.py  (3.6s)  -> output/: the five English figures of the final paper
+
+all steps passed
+exit 0
+
+$ python Evidence/check_evidence.py
+33/33 checks agree
+exit 0
+
+$ python -m unittest discover ...
+S1: Ran 50 tests, OK
+S3: Ran 26 tests, OK
+S4: Ran 15 tests, OK (kèm verify: re-executed 400 prompts, 0 failures)
+
+$ python tinh_dong_thuan_v2.py   (rút gọn)
+"key_sha256": 2e38c9b30a2e0ffc31f06f8cdaa7f4919ff4fbec08e00796871fb6fbd6c595c0
+"key_sha256_lf": 358a9d6a0736d79dfc6048e4201967225cde3f27338868d43b2ae73717f2d135
+hai người duyệt: 39/40, kappa 0.946; Thịnh với bộ chấm: 38/40; Lâm với bộ chấm: 37/40
+exit 0
+
+So với tệp kết quả trong kho
+Các tệp JSON và bảng .tex: nội dung không đổi (git diff trống; git status có thể báo "M" vì khác kiểu xuống dòng).
+Các hình PDF: khác tệp, vì được vẽ lại (chưa so từng điểm ảnh).

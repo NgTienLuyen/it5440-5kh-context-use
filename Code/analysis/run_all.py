@@ -25,6 +25,7 @@ STEPS = [
     ('03_cross_study', 's3_rescore.py', [], 's3_*.jsonl: S3 records rescored with the ccbench scorer'),
     ('03_cross_study', 's3_analysis.py', [], 's3.json: S3 cell accuracies, coverage, decomposition'),
     ('03_cross_study', 's3_dec_v2.py', [], 's3_dec_v2.json, tab_s3d_v2.tex, tab_s3u_level.tex: u, g by level, common subset, trace gold'),
+    ('03_cross_study', 's3_sufficiency.py', [], 's3_sufficiency.json, tab_s3_{l4,cross,dacc,cover}.tex: is the hand-written gold sufficient? (L4, cross table, split of accuracy differences)'),
     ('03_cross_study', 'cross_analysis.py', [], 'cross.json: S1/S2/S3 retention and position indices'),
     ('03_cross_study', os.path.join('pilot', 'regen.py'), [], 'pilot/regen.json: P distractor-pool composition (V1 check)'),
     ('03_cross_study', 'pilot_analysis.py', [], 'pilot.json: P accuracy, retention, 7B pooled profile'),

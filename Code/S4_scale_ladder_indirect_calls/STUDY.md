@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Câu hỏi nghiên cứu | RQ1 (hành vi khi thiếu bằng chứng), RQ2 (vị trí theo quy mô), RQ3 (quy mô), RQ4 (V7, V8) |
+| Câu hỏi nghiên cứu | RQ5 (hành vi khi thiếu bằng chứng), RQ3 (vị trí theo quy mô), RQ4 (nhiễu theo quy mô), RQ1 (V7, V8) |
 | Thành phần đo | Thí nghiệm A: $u$ theo quy mô và vị trí. Thí nghiệm B: $a$ và $g$ khi có lời gọi gián tiếp |
 | Dữ liệu | Bộ sinh SemTrace-Dep (k=2 hoặc 3, nhánh chẵn/lẻ, tên `fn_xxxx`), ≈3,7K token nhiễu cố định theo mục (V1: 0/60 vi phạm). Thí nghiệm B: hàm đích gọi hàm phụ thuộc qua bảng điều phối hoặc callback |
 | Điều kiện | A: C0, C1 ở ba vị trí. B: C3call (bao đóng chỉ theo cạnh gọi, mất bằng chứng ở 40/40 mục, $a=0$); C3ref (bao đóng theo mọi tham chiếu, $a=1$); C1 giữa |
@@ -42,7 +42,7 @@ python run_pilot.py check && python run_pilot.py run --hours 4.5   # chạy th�
 - Khi thiếu bằng chứng (C3call): 14B từ chối 24/40, đoán sai 12/40, không đáp án 4; 7B từ chối 5/40, đoán sai 23/40, không đáp án 12.
 - Chỉ đổi thứ tự khối (C0 và C3ref) làm 22–30% mục đổi kết quả (V8).
 
-Vị trí trong báo cáo tiểu luận: Bảng 5.4, Bảng 5.6, Bảng 5.8.
+Vị trí trong báo cáo tiểu luận: Bảng 5.12, Bảng 5.14, Bảng 5.15.
 
 ## Nguồn gốc
 

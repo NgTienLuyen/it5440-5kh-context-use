@@ -2,19 +2,24 @@
 
 Reads the raters' Google Sheets exports (S3_audit_v2_<name>_GoogleSheets.xlsx), checks their row
 order against the blank forms as issued (S3_audit_v2_<name>.xlsx), and reads the answer key khoa_bo_cham_v2.csv (copied here from audit_round2_private/ after both raters submitted; its
-SHA-256 must match the value recorded in HuongDan_Duyet_vong2.md). Never fills or edits a verdict.
+SHA-256 must match the values recorded in HuongDan_Duyet_vong2.md). Never fills or edits a verdict.
 Writes audit_result_v2.json.  Run: python tinh_dong_thuan_v2.py
 
 Provenance (18/12/2026): the raters filled their verdicts in their own Google Sheets (columns STT,
 Mã bản ghi, ĐÁNH GIÁ, Mức chắc chắn, Ghi chú, rows in each rater's own shuffled order). The team lead
 downloaded them as .xlsx and they are stored unchanged as S3_audit_v2_<name>_GoogleSheets.xlsx.
 The export carries no author or self-typed confirmation; this is recorded in the output.
+
+Fix (23/12/2026): the key was hashed on 17/12/2026 on Windows (CRLF line ends), but git stores it with
+LF, so on Linux or macOS the check failed although the content is the same. The line ends are now
+normalised first and the hash is checked in both forms.
 """
 import csv, hashlib, json, os, random, sys
 from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KEY_SHA = '2e38c9b30a2e0ffc31f06f8cdaa7f4919ff4fbec08e00796871fb6fbd6c595c0'
+KEY_SHA = '2e38c9b30a2e0ffc31f06f8cdaa7f4919ff4fbec08e00796871fb6fbd6c595c0'     # CRLF, as recorded on 17/12/2026
+KEY_SHA_LF = '358a9d6a0736d79dfc6048e4201967225cde3f27338868d43b2ae73717f2d135'  # same content with LF
 RATERS = {'Thịnh': 'S3_audit_v2_Thịnh_GoogleSheets.xlsx', 'Lâm': 'S3_audit_v2_Lâm_GoogleSheets.xlsx'}
 FORMS = {'Thịnh': 'S3_audit_v2_Thịnh.xlsx', 'Lâm': 'S3_audit_v2_Lâm.xlsx'}  # blank forms as issued
 MAP = {'đúng': True, 'dung': True, 'sai': False}
@@ -23,7 +28,8 @@ sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 key_path = os.path.join(HERE, 'khoa_bo_cham_v2.csv')
 if not os.path.exists(key_path):
     sys.exit('Chưa có khoa_bo_cham_v2.csv: chỉ chép khóa vào đây sau khi cả hai người đã nộp phiếu.')
-if sha(key_path) != KEY_SHA:
+key_lf = open(key_path, 'rb').read().replace(b'\r\n', b'\n')
+if (hashlib.sha256(key_lf.replace(b'\n', b'\r\n')).hexdigest(), hashlib.sha256(key_lf).hexdigest()) != (KEY_SHA, KEY_SHA_LF):
     sys.exit('Mã băm của khóa không khớp với mã ghi trong HuongDan_Duyet_vong2.md.')
 key = {r['code']: r for r in csv.DictReader(open(key_path, encoding='utf8'))}
 
@@ -100,7 +106,7 @@ for st in sorted({key[c]['stratum'] for c in codes}):
                           lam_vs_scorer=agree([l[i] for i in ix], [auto[i] for i in ix]),
                           raters_agree=agree([t[i] for i in ix], [l[i] for i in ix]))
 res = dict(
-    files=files, key_sha256=KEY_SHA, n=len(codes),
+    files=files, key_sha256=KEY_SHA, key_sha256_lf=KEY_SHA_LF, n=len(codes),
     rater_vs_rater=pair(t, l), thinh_vs_scorer=pair(t, auto), lam_vs_scorer=pair(l, auto),
     by_stratum=by_stratum,
     rater_disagreements=[c for c, x, y in zip(codes, t, l) if x != y],

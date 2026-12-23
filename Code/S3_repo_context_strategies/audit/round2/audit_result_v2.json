@@ -18,6 +18,7 @@
   }
  },
  "key_sha256": "2e38c9b30a2e0ffc31f06f8cdaa7f4919ff4fbec08e00796871fb6fbd6c595c0",
+ "key_sha256_lf": "358a9d6a0736d79dfc6048e4201967225cde3f27338868d43b2ae73717f2d135",
  "n": 40,
  "rater_vs_rater": {
   "agree": 39,

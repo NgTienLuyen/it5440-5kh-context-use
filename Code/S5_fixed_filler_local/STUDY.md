@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Câu hỏi nghiên cứu | RQ2 (vị trí theo họ mô hình và độ dài), RQ3 (độ dài; thu gọn C3, sắp xếp lại C2) |
+| Câu hỏi nghiên cứu | RQ3 (vị trí theo họ mô hình và độ dài), RQ4 (độ dài; thu gọn C3, sắp xếp lại C2) |
 | Thành phần đo | Sử dụng $u$ theo vị trí, độ dài, họ mô hình; $a = 1$ |
 | Dữ liệu | Bộ sinh SemTrace-Dep phiên bản 5 (k=5, độ sâu 2, đáp án danh sách 4 giá trị). Bể độn dựng một lần cho mỗi mục và dùng lại ở mọi vị trí (`filler_hash` giống nhau ở 50/50 mục) |
 | Điều kiện | C0, C1 ở ba vị trí, C2, C3; độ dài 4K (lời nhắc thật 4,0–4,6K token) và 16K (15,7–17,4K); cửa sổ đặt theo độ dài nên không lời nhắc nào bị cắt |
@@ -35,9 +35,9 @@ bash run_queue3.sh                      # một hàng đợi đầy đủ, cần
 
 - qwen3.5-9B: 4K đạt 96/92/92% (đầu/giữa/cuối, không có hiệu ứng vị trí); 16K đạt 98/78/98%, dạng chữ U ($D = +20$ đ.p.t., 10:0 với mỗi đầu, $p = 0{,}002$). Dồn khối cần thiết ra cuối (C2) khôi phục từ 78% lên 98% ở 16K.
 - Qwen2.5-Coder-7B: 4K đạt 28/6/6%, $E = -22$ đ.p.t.; 16K gần mức sàn.
-- Hồ sơ vị trí khác nhau giữa hai họ mô hình trong cùng giao thức: cơ sở cho kết luận "hồ sơ vị trí gắn với họ mô hình".
+- Hồ sơ vị trí khác nhau giữa hai mô hình trong cùng giao thức; qwen3.5-9B gần trần (C0 100%), nên chưa kết luận được đây là đặc tính của họ mô hình.
 
-Vị trí trong báo cáo tiểu luận: Bảng 5.7, Bảng 5.8, Hình 5.2.
+Vị trí trong báo cáo tiểu luận: Bảng 5.13, Bảng 5.14, Hình 5.2.
 
 ## Nguồn gốc
 

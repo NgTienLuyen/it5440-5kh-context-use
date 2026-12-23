@@ -1,0 +1,437 @@
+% Anonymized version for double-blind review (generated 17/12/2026 from appendix_online.tex).
+% Before submission: replace \AnonRepoURL with the link of the anonymized repository.
+% !TEX program = pdflatex
+% Online Appendix to the conference version (main_conf.tex).
+% Build: pdflatex appendix_online -> bibtex appendix_online -> pdflatex (x2).
+% Section references in captions point to main_conf.tex via the xr package (build main_conf first, or rebuild once).
+% Every table and figure below is taken verbatim from ../main.tex (same content and caption); only labels are renamed (prefix oa:).
+\documentclass[conference,onecolumn]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}  % Unicode minus used in the tables
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{xr}
+\externaldocument[C-]{main_conf}
+
+\tolerance=2000 \emergencystretch=2em
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\pp}{\,pp}
+\AtBeginDocument{\renewcommand{\refname}{References}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Tables and figures share one sequence A.1, A.2, ...
+\makeatletter
+\let\c@figure\c@table
+\makeatother
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+
+\newcommand{\AnonRepoURL}{\textit{[anonymized repository link to be inserted]}}
+\begin{document}
+
+\title{Online Appendix\\[4pt]\large Measuring Context Use in Code LLMs with a Controlled Protocol and Replicated Evidence}
+
+\author{
+\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{\textit{Affiliation withheld for double-blind review}}
+}
+
+\maketitle
+
+\section*{About this appendix}
+This online appendix collects the tables and figures that were omitted from the conference version of the paper for space. Items are numbered A.1, A.2, \ldots{} in one sequence and keep their original captions; section numbers in captions refer to the conference paper. Reference numbers in this appendix are local to it. All tables and figures are generated from the raw logs by \texttt{analysis/run\_all.py} in the anonymized replication package (\AnonRepoURL).
+
+%% ====================================================================
+\section*{A. Research questions and protocol}
+
+\begin{table}[H]
+\caption{Mapping of research questions. PR: preregistered; EX: exploratory; PH: post hoc (Section~\ref{C-sec:stats}).}\label{oa:rqmap}
+\centering\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+ & Component & Studies & Label \\
+\midrule
+RQ1 & measurement validity (V1--V8) & S1--S5, P & descriptive \\
+RQ2 & availability $a$; $u$ and $g$ by question level & S3 & PR; PH (by level) \\
+RQ3 & utilization $u$ by position & S1, P, S4, S5, S2 & PR, EX; PH (pooled) \\
+RQ4 & $u$ under distractors, length, scale; pruning, reordering & S1, P, S4, S5, S2 & PR (S4), EX \\
+RQ5 & behavior under missing evidence ($g$; abstention, wrong guess) & S4 (Experiment B) & PR \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{The eight measurement-validity controls: source of bias, countermeasure, and where applied.}\label{oa:validity}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.846\hsize\raggedright\arraybackslash}X >{\hsize=1.269\hsize\raggedright\arraybackslash}X >{\hsize=0.885\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & Source of bias & Control & Applied in \\
+\midrule
+V1 & Filler content varies with position, so position is confounded with content & Filler block set and order depend only on item and length; filler content is hashed (\texttt{filler\_hash}) for checking & S1, S2, S4, S5 (0 violations); P violates it, replaced by measuring distractor-pool composition \\
+V2 & Output parser marks correct answers as wrong due to formatting & Full rescoring from raw responses with a versioned parser plus unit tests; results reported before and after the scorer fix & S1, S4, S5, P \\
+V3 & Model guesses from familiar function names & Random identifiers; filter out items guessable without code & S1, P, S4, S5 (by construction), S2 \\
+V4 & Hand-written gold units are insufficient as an upper bound & Trace oracle: gold plus every executed unit & S3 \\
+V5 & Scorer adjusted after seeing the data & Record scorer version, rescore from raw responses, report the impact & S1, S3, S5 \\
+V6 & Floor or ceiling effects mask real effects & Calibrate difficulty before running; report the reference and $R$; exclude floor-level runs from the meta-analysis & S1, S2, S4, S5 \\
+V7 & Condition-dependent output truncation, confounded with position effects & Record the number of responses hitting the limit per condition; sensitivity analysis excluding truncated items; set a sufficiently large output limit & P, S4, S5 \\
+V8 & Nondeterminism at temperature 0 and order sensitivity of presentation & Measure the rate of changed results on identical or reordered-only prompts; repeat the measurement across multiple runs and pool & S1, S3, S4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Observed impact of the eight measurement-validity controls.}\label{oa:validres}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=1.000\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & Observed impact \\
+\midrule
+V1 & S2: three 16K runs before the fix gave the start position $+10.5$ to $+12.5\pp$ over the middle (k=1); after the fix, 0.0\pp{} ($n=40$). P (filler regenerated per position) is the only run with $D<0$, but its pool composition does not differ by position, so the cause is undetermined (Section~\ref{C-sec:rq3}). \\
+V2 & S1: C0 rose from 16 to 29/60 after fixing the parser to accept \texttt{ANSWER} in backticks; 13 items changed at C0 but only 1 item at C1, i.e., the error is condition-dependent. S5: D1 misscored 26/60 no-filler answers of Qwen2.5-Coder-7B (backticks) and 19 answers of qwen3.5 (an \texttt{array(...)} wrapper or a repeated \texttt{ANSWER:}); toolz 1 answer. S4: strict and lenient scoring coincide. \\
+V3 & S2: the proportion of items guessed correctly without code dropped from 66\% to 5\% (25/497) after renaming; S1, P, S4, S5 use random identifiers by construction. \\
+V4 & S3: gold oracle 79.7\% and 84.4\%; trace oracle 95.3\% and 96.9\%. The error rate at L4--L5 is 39\% and 32\% with the hand-written gold, 7.1\% with the trace-derived gold ($n=28$). At L4 alone: 4/12 and 5/12 vs.\ 12/12 and 12/12. Consequence: the hand-written gold overestimates $a$ at L4 and makes missing evidence look like low $u$; BM25's $g$ under it is high (up to 68\%). \\
+V5 & S3: an additional s2 scorer recovers answers from near-valid JSON; after rescoring, 66/66 cells match the repository's summary table, and the rate of outcome changes across replications is 2.3\% (s2) vs.\ 5.5\% (previous version). S5: two scorer revisions are recorded together with before and after figures. \\
+V6 & S1: the difficulty level chosen for C0 is 46--48\%; two harder levels gave 0/12. S4: 3B reached 0\% at C0 (calibration failed, excluded from conclusions). S5: Qwen2.5-Coder-7B at 16K reached 6/0/0\% (excluded from the meta-analysis); qwen3.5 at 4K is near the ceiling (92--100\%). \\
+V7 & P: 31/300 responses hit 2\,048 tokens, concentrated in long contexts (C2: 10; C1: 7, 6, 6). S4-7B: 28/180 C1 responses hit 1\,024 tokens (7/12/9 at start/middle/end), 0 at C0. S5-7B at 16K: 14/9/9 at start/middle/end and 15 at C2; qwen3.5 at 16K: 4 responses, all at the middle position. Excluding these 4 items, qwen3.5's middle dip remains (6:0, $p=0.031$). \\
+V8 & S1: C0 and C3 have identical prompts on 48 items, 8 items changed outcome ($\kappa=0.66$). S4: C0 and C3ref differ only in block order, 9/40 (7B) and 12/40 (14B) items changed outcome. S3: 2.3\% (3/128) across the three replications. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%% ====================================================================
+\section*{B. Study design}
+
+\begin{table}[H]
+\caption{Design of S1, P, S2, S3. $n$: number of items; PR: preregistered analysis.}\label{oa:design}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.535\hsize\raggedright\arraybackslash}X >{\hsize=1.101\hsize\raggedright\arraybackslash}X >{\hsize=1.069\hsize\raggedright\arraybackslash}X >{\hsize=1.069\hsize\raggedright\arraybackslash}X >{\hsize=1.226\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{S1: synthetic dependency chain} & \textbf{P: independent run of S1} & \textbf{S2: real toolz code} & \textbf{S3: 26K-token repository} \\
+\midrule
+Component measured & $u$ (distractors, position), $a=1$ & $u$ (distractors, position, reordering, pruning) & $u$ (position, length), $a=1$ & $a$ and $u$ (selection strategy, budget) \\
+Data & SemTrace-Dep: target function calls a chain of 3 functions; distractors 50\% structurally similar, 50\% utility; random names & Chain of 2 functions plus one direct function; same distractor principle & 304 clean items from toolz, names changed to \texttt{fn\_NNN}; 80 items used & Hand-written \texttt{frostline} repository: 74 files, 278 units, $\approx$26.3K tokens; 64 questions, 5 levels \\
+Task & Return value (integer) & List of 2 values & \texttt{repr} of the result & Question about code with citations \\
+Manipulated variables & C0; C1 at start, mid, end; $\approx$3.7K tokens & C0; C1 three positions; C2 (required blocks at end); C3 (closure); $\approx$3.7K & Oracle; three positions (k=3: clustered, scattered); 4K, 16K, 32K & 13 strategies and ablations; 2K--16K \\
+Model, machine & Qwen2.5-Coder-7B Q4\_K\_M, LM Studio, RTX A2000 4\,GB; $T=0$; chain-of-thought; max 3\,072 output tokens & Same model, Ollama, M2 Pro 16\,GB; $T=0$; chain-of-thought; max 2\,048 & DeepSeek-V4-Flash, Qwen3.6-27B (API); $T=0$; reasoning off & Claude Haiku 5.5, Sonnet 5.5 (CLI, tools off) \\
+Reference & C0: 48.3\% & C0: 68.0\% & Oracle: 93.8\% and 85.0\% & Trace oracle: 95.3\% and 96.9\% \\
+$n$ & 48 (exploratory), 60 new items (confirmatory) & 50 $\times$ 6 conditions & 80 $\times$ 18 cells & 64 $\times$ 33 $\times$ 2 models \\
+Analysis & PR: two position comparisons & Exploratory & Pooled: post hoc & PR (\texttt{prereg.json}, 2026-11-13) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Design of S4 and S5 (two additional studies).}\label{oa:design2}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.466\hsize\raggedright\arraybackslash}X >{\hsize=1.267\hsize\raggedright\arraybackslash}X >{\hsize=1.267\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{S4: controlled scale ladder} & \textbf{S5: local replication, fixed filler} \\
+\midrule
+Measures & $u$ by scale, position (A); $a$ and $g$ with indirect calls (B) & $u$ by position, length, model family; C2, C3 \\
+Data & SemTrace-Dep, k=2--3, parity branches, $\approx$3.7K distractor tokens; B: dispatch table, callback & SemTrace-Dep k=5, depth 2, 4-value answer; 4K and 16K tokens \\
+Models & Qwen2.5-Coder 3B, 7B, 14B (Q4) & Qwen2.5-Coder-7B, qwen3.5-9B (Q4, thinking off) \\
+Machine, decoding & Ollama, M4 Pro 48\,GB; $T=0$; short trace; max 1\,024 output tokens & Ollama, M2 Pro 16\,GB; $T=0$; chain-of-thought; max 2\,048 \\
+$n$ & 40 shared items (7B: 60); 880 queries & 50 items $\times$ 6 conditions $\times$ 2 lengths $\times$ 2 models \\
+Analysis & PR: H1--H4 (\texttt{prereg.json}, 2026-11-16) & Exploratory \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table}
+
+%% ====================================================================
+\section*{C. RQ2: context selection strategy (S3)}
+
+\begin{table}[H]
+\caption{S3: accuracy (\%) by strategy and budget, 64 questions, one run per cell. Last two rows of each group: conditions without a budget, with Wilson 95\%.}\label{oa:s3}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\input{../tables/tab_s3.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/f_s3_mech.pdf}
+\caption{S3: (a) ablation of DGC at 4K (Wilson 95\%); (b) evidence coverage by budget; (c) accuracy vs.\ coverage at the cell level (including the oracle and no-context cells; for the correlation coefficients excluding these cells see Section~\ref{C-sec:rq2}); the dashed line is $y=x$.}\label{oa:s3mech}
+\end{figure}
+
+\begin{table}[H]
+\caption{S3: paired comparisons by question (pp; 95\% bootstrap; exact McNemar). For the first two groups, the family of 16 tests is Holm-corrected.}\label{oa:s3c}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{5pt}
+\resizebox{\columnwidth}{!}{\input{../tables/tab_s3c.tex}}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: ablation of DGC at 4K, differences (ablation $-$ full DGC; pp).}\label{oa:s3a}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{\input{../tables/tab_s3a.tex}}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: accuracy (\%) by question level.}\label{oa:s3l}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{3pt}
+\input{../tables/tab_s3l.tex}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: utilization by question level, hand-written gold, pooled over the four budgets. $n_V$: question--budget pairs with full gold coverage; $u$, $g$: accuracy (\%) with full and with incomplete coverage ($H$: Haiku, $S$: Sonnet). L4: multi-hop data flow; under the trace-derived gold no L4 pair has sufficient evidence, so its $u$ here reflects missing evidence (Section~\ref{C-sec:rq2}).}\label{oa:s3ulevel}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.6pt}
+\input{../tables/tab_s3u_level.tex}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: split of the difference in accuracy between two strategies, $\Delta\mathrm{Acc}=\Delta_a+\Delta_u+\Delta_g$, with $\Delta_a=(a_2-a_1)(\bar u-\bar g)$, $\Delta_u=\bar a(u_2-u_1)$ and $\Delta_g=(1-\bar a)(g_2-g_1)$, where bars denote the mean of the two strategies (the Shapley value over the orders in which the factors are switched). Hand-written gold, percentage points, mean of the four budgets. At 2K truncation covers no question fully, so its $u$ is undefined and set to that of the other strategy. Post hoc.}\label{oa:s3dacc}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{3pt}
+\input{../tables/tab_s3_dacc.tex}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: correct answers (\%) by the share of hand-written gold units present in full; 64 questions, BM25 and DGC, four budgets. Post hoc.}\label{oa:s3cover}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{3pt}
+\input{../tables/tab_s3_cover.tex}
+\end{minipage}
+\end{table}
+
+%% ====================================================================
+\section*{D. RQ3 and RQ4: position profiles, distractors, scale, length}
+
+\begin{table}[H]
+\caption{S1: accuracy by condition (Wilson 95\%).}\label{oa:s1}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{3.5pt}
+\input{../tables/tab_s1.tex}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S1: paired comparisons by item (number of items where only the left side / only the right side is correct; exact McNemar).}\label{oa:s1c}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{../tables/tab_s1c.tex}}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{P: accuracy by condition (50 items). $R$: retention rate among the 34 items correct in C0; Tokens: mean input tokens; Trunc.: number of responses hitting the 2\,048-token limit.}\label{oa:p}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.8pt}
+\input{../tables/tab_p.tex}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{P: paired comparisons by item (only left side / only right side correct; exact McNemar; exploratory, uncorrected).}\label{oa:pc}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{4pt}
+\input{../tables/tab_pc.tex}
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{../figures/f_p.pdf}
+\caption{7B model: S1 (confirmatory phase, $n=60$) and P ($n=50$). (a) Accuracy by condition; C2 and C3 exist only in P. (b) Retention rate $R$ relative to C0 (29 items in S1, 34 items in P). Wilson 95\%.}\label{oa:fp}
+\end{figure}
+
+\begin{table}[H]
+\caption{S4 (Experiment A): accuracy (\%) by scale and position. $E$: item-level bootstrap, 95\%.}\label{oa:s4}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.2pt}
+\input{../tables/tab_s4.tex}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{S5: accuracy (\%) on SemTrace-Dep with fixed filler, 50 items per cell. C2: required code as a contiguous block at the end; C3: call-graph closure.}\label{oa:s5}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{../tables/tab_s5.tex}}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{Position profiles of all runs and meta-analysis (pp; item-level bootstrap, 95\%). Start:end is the number of items correct only at the start / only at the end. Pooling uses DerSimonian--Laird random effects over the five Qwen2.5-Coder runs (post hoc). S5-7B-16K is not pooled (floor, V6).}\label{oa:meta}
+\centering\footnotesize
+\setlength{\tabcolsep}{6pt}
+\input{../tables/tab_meta.tex}
+\end{table}
+
+\begin{table}[H]
+\caption{S2: accuracy (\%) by position, pooling k=1 and k=3 ($n=80$). $E$: end $-$ start (pp); $p_E$, $p_{\text{s-m}}$: exact McNemar for end vs.\ start and start vs.\ middle.}\label{oa:s2}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.6pt}
+\input{../tables/tab_s2.tex}
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/f_s2.pdf}
+\caption{S2 (real toolz code, $n=80$). (a, b) Accuracy by position and length; the dashed line is the oracle; Wilson 95\%. (c) Position indices pooled over 12 cells (item-cluster bootstrap; post hoc).}\label{oa:fs2}
+\end{figure}
+
+%% ====================================================================
+\section*{E. RQ5: behavior under missing evidence}
+
+\begin{table}[H]
+\caption{S4 (Experiment B, indirect calls): accuracy (\%) by closure condition, and classification of responses under C3call ($a=0$). C3ref: all-reference closure ($a=1$); C3call: call-edge-only closure.}\label{oa:s4b}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{../tables/tab_s4b.tex}}
+\end{minipage}
+\end{table}
+
+%% ====================================================================
+\section*{F. Hypothesis status}
+
+\begin{table}[H]
+\caption{Hypothesis status. Labels: PR = preregistered; EX = exploratory; PH = post hoc. S3 figures are recomputed from the raw logs with the s2 scorer; S3 Holm values are taken from the S3 repository's report.}\label{oa:hyp}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.904\hsize\raggedright\arraybackslash}X >{\hsize=1.356\hsize\raggedright\arraybackslash}X >{\hsize=0.740\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & Hypothesis (criterion) & Result & Status \\
+\midrule
+S1-H1 (PR) & Start vs.\ middle differ & 13 vs.\ 2 items; $p=0.0074$; Holm $0.015$ & Supported \\
+S1-H2 (PR) & End vs.\ middle differ & 6 vs.\ 3 items; $p=0.51$ & Not supported at $n=60$ \\
+S4-H1 (PR) & Distractors reduce accuracy in each model & 7B $-26.7\pp$ [15.6, 38.3]; 14B $-17.5\pp$ [1.7, 33.3]; 3B at 0 & Supported (7B, 14B) \\
+S4-H2 (PR) & Retention increases with scale (14B $-$ 7B) & $+42.5\pp$ [30.8, 54.2] & Supported \\
+S4-H3 (PR) & Start vs.\ middle; end vs.\ middle (Holm) & Start $>$ middle: 7B 12/0, 14B 13/3 (Holm $0.043$); end vs.\ middle: not significant & Supported for start $>$ middle \\
+S4-H4 (PR) & C3ref $>$ C3call with indirect calls & 7B 10/0 ($p=0.002$); 14B 23/0 ($p<10^{-4}$) & Supported (true by construction; see Section~\ref{C-sec:rq5}) \\
+S4-route (PH) & Abstention alone suffices to trigger retrieval (routing on abstention $\approx$ always C3ref) & 14B 15/40 vs.\ 23/40 (McNemar $p=0.008$); 7B 1/40 vs.\ 10/40 & Not supported (simulated on existing logs) \\
+P-1, P-2 (EX) & Start $\ne$ end; C3 recovers to the C0 level & 13 vs.\ 4 ($p=0.049$); C3 74.0\% vs.\ C0 68.0\% ($p=0.51$) & Supported (C3 is an upper bound: the closure equals the required set) \\
+P-3 (EX) & Reordering (C2) recovers accuracy at 7B & P: 26.0\% ($p=0.65$ vs.\ C1 middle); S5: 0\% at 4K and 16K & Not supported (replicated) \\
+Pooled-E (PH) & $E<0$ in the Qwen2.5-Coder family & $-18.2\pp$ [$-24.1$, $-12.2$], 5 runs, $I^2=0\%$ & Supported, replicated \\
+Pooled-D (PH) & $D>0$ in the Qwen2.5-Coder family & $+9.3\pp$ [3.3, 15.3], $I^2=45\%$ (primary); without P: $+11.8\pp$; without any one other run: lower bound $-1.0$ to $+1.5\pp$ & Suggestive; not robust to leaving out a run \\
+Scale--direction of $E$ (PH) & Sign of $E$ changes with model scale & 14B of the same family: $E=-27.5\pp$; qwen3.5-9B: $E\approx 0$ but near ceiling & Rejected within Qwen2.5-Coder; family attribution untested \\
+S5 (EX) & Middle dip increases with length (qwen3.5) & 4K: $D=+2.0\pp$; 16K: $D=+20.0\pp$; middle 4K$\to$16K 10:3 ($p=0.09$) & Supported in direction; not yet significant \\
+S2 (PH) & Middle dip; end-position advantage & $D=+0.3\pp$ [$-3.0$, 3.5]; $E=+6.0\pp$ [1.3, 10.8] & No middle dip; end advantage present \\
+S3-H1a (PR) & DGC $-$ BM25 $\ge 10\pp$ at 2K, L3--L5 & Haiku $+14.6\pp$ [2.4, 26.8], $p=0.070$, Holm $0.20$; Sonnet $-2.4\pp$ & Not met after correction \\
+S3-H1b (PR) & Gap of DGC vs.\ truncated full repo at 2K is larger than vs.\ untruncated full repo at 16K & $\Delta=65.6\pp$ [53.1, 79.7] (Haiku); $57.8\pp$ [45.3, 70.3] (Sonnet) & Supported \\
+S3-H2a (PR) & DGC and BM25 equivalent ($\pm5\pp$) with sufficient evidence & 93.6\% vs.\ 96.0\% (Haiku); 94.3\% vs.\ 99.0\% (Sonnet) & Equivalence not met \\
+S3-H2b (PR) & Gold oracle wrong $\ge15\%$ at L4--L5 & 39\% and 32\% (hand-written gold); 7.1\% (trace-derived gold, PH) & Supported as stated; errors due to incomplete gold, not to unused evidence \\
+S3-H3a (PR) & Removing dispatch reduces $\ge 10\pp$ on indirect questions & $0.0\pp$ (Haiku); $-2.5\pp$ (Sonnet) & Not supported \\
+S3-H3b (PR) & BM25 confuses look-alike functions more than DGC & 2K+4K: Haiku 3 vs.\ 0, Holm 1.0 & Inconclusive \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%% ====================================================================
+\section*{G. Comparison with state-of-the-art studies and guidance}
+
+\begin{table}[H]
+\caption{Comparison with published results of state-of-the-art studies. Cons.: consistent; Diff.: different; Add.: additional (our results add a condition the original work did not consider).}\label{oa:sota}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.619\hsize\raggedright\arraybackslash}X >{\hsize=1.167\hsize\raggedright\arraybackslash}X >{\hsize=1.286\hsize\raggedright\arraybackslash}X >{\hsize=0.929\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Work & Published result & Our corresponding result & Assessment \\
+\midrule
+Lost in the Middle \cite{liu2024lost} & U-shape on multi-document QA; GPT-3.5-Turbo with information in the middle is even worse than with no documents & U-shape only for qwen3.5-9B at 16K ($D=+20\pp$); the Qwen2.5-Coder family favors the start position ($E=-18.2\pp$); S2: no middle dip up to 32K & Diff. in part: the U-shape is not universal; it depends on the model and the length \\
+Štorek et al. \cite{storek2026} & Semantic recall drops when code is in the middle; median drop of 92.7\% (SemTrace) and 53.4\% (CRUXEval); 10 models & S1/S4 7B: $R$ in the middle 0--7\%; qwen3.5-9B: 78\% (16K); two large models on toolz: $R$ 81--92\%, no middle dip & Cons. for small models and synthetic code; Diff. for large models on real code, consistent with their observation that tasks on real code are less sensitive to semantic recall \\
+Serial position effects \cite{guo2024serial} & Serial position effects in many LLMs; primacy dominates in classification & Stable primacy in Qwen2.5-Coder (5 runs, $I^2=0\%$), including 14B & Cons.; Add.: primacy in a code-tracing task, not diminishing with scale within the same family \\
+Same Task, More Tokens \cite{levy2024same} & Reasoning drops clearly from about 3\,000 tokens of irrelevant filler & 7B drops 26--53\pp{} at $\approx$3.7K tokens (4 runs); 14B drops 17.5\pp; qwen3.5-9B does not drop at 4K & Cons. for small models; Add.: the drop depends strongly on model scale and generation \\
+GSM-IC \cite{shi2023distracted} & Semantically close distractors are more harmful than generic distractors & Structurally similar distractors (S1, P, S4, S5) cause large drops; filler consisting of other code (S2) causes small drops ($R$ 81--92\%); only 3/240 S1 responses mention a distractor function name & Cons. in direction (cross-study comparison with confounders); Add.: errors lie in the aggregation step, not in confusing functions \\
+RULER \cite{hsieh2024ruler}; NoLiMa \cite{modarressi2025nolima}; LongCodeU \cite{li2025longcodeu} & Effective length is much shorter than claimed; NoLiMa: 11/13 models below 50\% of their short-context level at 32K; LongCodeU: sharp drop beyond 32K & qwen3.5-9B drops in the middle from 4K to 16K; 7B near floor at 16K; the two large models do not drop up to 32K on toolz & Cons.: effective length depends on the model; our range ($\le$32K) does not reach the sharp-drop region reported by LongCodeU and LongCodeBench \\
+Found in the Middle \cite{hsieh2024found} & Calibrating positional attention bias improves RAG by up to 15\pp{} & Reordering (C2) restores qwen3.5-9B from 78\% to 98\%, but does not help 7B (0--26\%) & Add.: positional interventions are effective only when the failure is a middle dip, not when distractors break the model at every position \\
+Sufficient context \cite{joren2025sufficient} & Large models answer well with sufficient context but often answer wrongly instead of abstaining when it is insufficient; small models hallucinate or abstain even with sufficient context & S3: $u$ 92--100\% on the common sufficient subset (two commercial models); S4-B ($a=0$): 14B abstains on 24/40, 7B guesses wrong on 23/40 & Cons. for large models with sufficient evidence; Diff. for abstention: within one family on code the larger model abstains more; Add.: sufficiency from execution traces, $a$ set by construction (S4) \\
+Retrieval meets LC \cite{xu2024retrieval}; RAG or LC, Self-Route \cite{li2024ragorlc} & Long context outperforms RAG when resources suffice; RAG at 4K matches LC at 16K; Self-Route reduces cost by 39--65\% & S3: full repository at 26K reaches 98--100\%, above every selection strategy at $\le$16K (at most 88\%), at $\approx$4 times the cost of BM25 at 4K & Cons.; Add.: 14B abstains 60\% of the time when evidence is missing, i.e., a Self-Route-style routing signal exists in the 14B open model but not in 7B; simulated routing recovers 15 of 23 items, so the signal is not sufficient alone \\
+SWE-bench \cite{jimenez2024swebench}; CodeRAG-Bench \cite{wang2025coderagbench} & Claude 2: oracle 4.8\%, BM25 1.96\%; retrievers struggle to fetch useful context & S3: BM25 at 4K reaches 56--70\% versus 95--97\% for the trace oracle; BM25 at 2K has sufficient evidence for only 13/64 questions & Cons.: large gap between lexical retrieval and the oracle; Add.: 177 of 190 (Haiku) and 141 of 150 (Sonnet) errors of BM25 and DGC occur with incomplete gold coverage \\
+RepoGraph \cite{ouyang2025repograph} & Repository-level graph increases the SWE-bench Lite resolve rate by 32.8\% relative on average & DGC (graph-based) increases coverage by $+6.7$ to $+19.5\pp$ over BM25 but does not increase accuracy; removing graph expansion causes no drop & Diff. in part: in our setting the benefit of the graph stops at availability; $n=64$, one repository, not the same task \\
+LongCodeZip \cite{shi2025longcodezip} & Compresses code context up to 5.6 times without loss of quality & C3: reduces tokens about 10 times and raises 7B accuracy from 32\% to 74\% (P) & Cons. in direction; C3 on synthetic code is an exact closure, hence an upper bound \\
+CRUXEval \cite{gu2024cruxeval} & Output prediction: GPT-4 with chain-of-thought 81\%, Code Llama 34B 46\%; chain-of-thought helps substantially & C0 of Qwen2.5-Coder-7B: 35--70\%; direct answering: 0/40 in P; 14B: 62.5--70\% & Cons.: same difficulty range; chain-of-thought reasoning is a necessary condition for the 7B model \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Context construction guidance by condition and supporting evidence.}\label{oa:guide}
+\centering\footnotesize\begin{minipage}{3.5in}\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.700\hsize\raggedright\arraybackslash}X >{\hsize=1.300\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Condition & Recommendation (evidence) \\
+\midrule
+All required code fits in the window, strong model & Supply everything; the full 26K repository gives 98--100\% (S3); cost about 4 times that of BM25 at 4K. \\
+Budget smaller than the amount of relevant code & Ranked selection instead of truncation: $+33$ to $+50\pp$ (S3). Graph expansion adds no accuracy in the ablation. \\
+Model abstains when evidence is missing & Use the abstention signal to retrieve more (14B abstains 60\% when $a=0$; S4). Not applicable to 7B (58\% wrong guesses). \\
+Small model, much accompanying code & Remove distractors, keep a minimal dependency set (C3: 62--74\% versus 0--32\% with distractors; P, S5). Do not rely on reordering (C2: 0--26\%). If distractors must be kept, place the required code at the start for the Qwen2.5-Coder family ($E=-18\pp$). \\
+Model with a middle dip (U-shape) & Reorder the required block to the start or end (qwen3.5-9B at 16K: 78\% $\to$ 98\%; S5). \\
+Any new model & Measure the $E$, $D$ profile before choosing a layout: profiles differ across the models measured (S4, S5, S2). \\
+Context over 32K, multiple repositories, multi-step agents & Not yet studied. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table}
+
+%% ====================================================================
+\section*{H. Positioning of this work}
+
+\begin{table}[H]
+\caption{Positioning along six axes. Each cell is taken from the full text of the cited paper; ``not stated'' means the paper gives no such value. $a$: whether the presence of the required evidence is set by construction, classified after the fact, or not controlled.}\label{oa:positioning}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Work & Evidence unit & Control of $a$ & Abstention vs.\ wrong answer & Repeated runs & Language & Max.\ length \\
+\midrule
+Lost in the Middle \cite{liu2024lost} & Document (Wikipedia passage); key--value pair & By construction: exactly one answer document always present & No & No (greedy, one run) & Natural language & $\approx$16K (key--value); $\approx$6K (QA) \\
+Same Task, More Tokens \cite{levy2024same} & Two key paragraphs & By construction: relevant spans kept in every length & Partly: refusals scored wrong, analysed as a failure mode & No & Natural language & $\approx$3K \\
+Sufficient Context \cite{joren2025sufficient} & Retrieved context of an instance & Classified after the fact by an LLM autorater & Yes & No & Natural language & 6K (answering) \\
+RAGChecker \cite{ru2024ragchecker} & Claim (chunk for retriever precision) & Not controlled; claim recall measured afterwards & No (wrong claims split by source) & No & English & Not stated (top-20 chunks of 300 tokens) \\
+\midrule
+Štorek et al.\ \cite{storek2026} & Function & By construction: target always present among distractors & No & No (greedy) & Python; JavaScript, PHP for 4 models & $\approx$16K \\
+LongCodeU \cite{li2025longcodeu} & Function (code unit) & By construction; no-context ablation & No & No (greedy) & Python & 128K \\
+CodeRAG-Bench \cite{wang2025coderagbench} & Document (solution, library doc, post, file) & Gold-document condition by construction; retrieval conditions not controlled & No & No (one sample) & Python & Not stated \\
+RepoGraph \cite{ouyang2025repograph} & Code line, $k$-hop ego-graph & Not controlled (end to end); localization checked on the patch & No & No & Python & $\approx$10.5K retrieved (mean) \\
+Code Comprehensor \cite{roychowdhury2026comprehensor} & Method with documentation & Retrieval recall against gold; answers end to end & No & No & C/C++ & Not stated ($>$5M lines) \\
+LongCodeZip \cite{shi2025longcodezip} & Function chunk, then lines & Not controlled; no-context and full-context references & No & Partly: 10 repeats for a significance test & Python; RepoQA in 6 languages & $\approx$11.5K (mean, RepoQA) \\
+\midrule
+This paper & Function or code unit, required set from execution traces & By construction ($a=1$: C0, C3ref; $a=0$: C3call); S3 measured against hand-written and trace gold & Yes (S4-B) & Yes: five independent runs, pooled (Qwen2.5-Coder) & Python & 32K \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\bibliographystyle{ieeetr}
+\bibliography{../refs_khung}
+
+\end{document}

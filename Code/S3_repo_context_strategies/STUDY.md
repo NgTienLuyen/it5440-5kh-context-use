@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Câu hỏi nghiên cứu | RQ1 (chiến lược chọn ngữ cảnh, khả dụng), RQ3 (độ dài: cả repository), RQ4 (V4, V5) |
+| Câu hỏi nghiên cứu | RQ2 (chiến lược chọn ngữ cảnh, khả dụng), RQ4 (độ dài: cả repository), RQ1 (V4, V5) |
 | Thành phần đo | Khả dụng $a$ và sử dụng $u$ theo chiến lược và ngân sách token |
 | Dữ liệu | Repository `fixture_repo/frostline` viết tay: 74 tệp, 278 đơn vị, ≈26,3K token (registry, plugin ghi đè, event bus, kế thừa ba tầng, hàm gây nhầm). 64 câu hỏi, 5 mức (L1 một tệp → L5 phân tích tác động). Đáp án tính bằng thực thi, vết gọi động (`sys.setprofile`) và đột biến trong bộ nhớ |
 | Điều kiện | 13 chiến lược và ablation ở 2K–16K: E1 không ngữ cảnh; E0 oracle gold; E0′ oracle theo vết; E2 cả repository (cắt / không cắt); E3 tệp cố định; E4 BM25; E4b BM25 + đồ thị tên; E5 DGC (dựng theo đồ thị phụ thuộc); A1–A5 bỏ từng thành phần của DGC |
@@ -42,9 +42,11 @@ Khóa API (nếu dùng nhà cung cấp khác) đặt trong `.env` theo mẫu `.e
 
 - Ở cùng ngân sách, chọn lọc có xếp hạng vượt cắt đầu ngữ cảnh 33–50 đ.p.t. (ghi trước, Holm $p<10^{-4}$).
 - DGC tăng độ bao phủ bằng chứng so với BM25 nhưng không tăng độ chính xác; ablation cho thấy xếp hạng là thành phần quyết định.
-- Khi đủ bằng chứng, $u$ = 88–100%: nút thắt nằm ở khả dụng. Tương quan bao phủ–độ chính xác $r = 0{,}98$ / $0{,}96$ trên 16 ô mỗi mô hình.
+- Trên tập câu mà cả BM25 và DGC đều đủ gold ở cùng ngân sách, $u$ = 94–100% (Haiku) và 92–100% (Sonnet). DGC có $a$ cao hơn, BM25 có $g$ cao hơn: từ BM25 sang DGC, $a$ đóng góp +9,5 / +7,6 điểm, $g$ đóng góp −8,3 / −10,9 điểm (Haiku / Sonnet).
+- Gold viết tay chưa đủ ở câu L4 (luồng dữ liệu nhiều tầng): chỉ nhận gold viết tay, hai mô hình đúng 4/12 và 5/12; thêm mã được thực thi thì đúng 12/12. Vì vậy $a$ ở L4 bị ước lượng quá cao và $u$ = 33% của DGC ở đó phản ánh thiếu bằng chứng (`../analysis/03_cross_study/s3_sufficiency.py`). `docs/pilot_experiment_report.md` mục 4.2 đã ghi nhận gold viết tay cần nhưng chưa đủ ở L4.
+- Tương quan bao phủ–độ chính xác $r = 0{,}98$ / $0{,}96$ trên 16 ô mỗi mô hình.
 
-Vị trí trong báo cáo tiểu luận: Bảng 5.3, Hình 5.1, Hình 5.3.
+Vị trí trong báo cáo tiểu luận: Bảng 5.4 đến Bảng 5.10, Hình 5.1, Hình 5.3.
 
 ## Nguồn gốc
 

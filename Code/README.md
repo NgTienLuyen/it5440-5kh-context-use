@@ -13,7 +13,7 @@ Khi một mô hình ngôn ngữ lớn trả lời sai câu hỏi về mã nguồ
 ## Cấu trúc
 
 ```
-project_experiment/
+Code/
 ├── README.md                          tệp này
 ├── S1_semtrace_dep/                   S1  chuỗi hàm tổng hợp, Qwen2.5-Coder-7B, LM Studio
 ├── P_replication_ollama/              P   lần chạy lặp độc lập của S1, Ollama
@@ -34,14 +34,14 @@ Mỗi thư mục nghiên cứu có cùng một cách tổ chức tài liệu:
 
 | | Câu hỏi | Thành phần | Dữ liệu | Mô hình | Quy mô | Phân tích |
 |---|---|---|---|---|---|---|
-| [S1](S1_semtrace_dep/STUDY.md) | RQ2, RQ3, RQ4 | $u$, $a=1$ | SemTrace-Dep tổng hợp | Qwen2.5-Coder-7B | 60 mục × 4 điều kiện | Ghi trước |
-| [P](P_replication_ollama/STUDY.md) | RQ2, RQ3, RQ4 | $u$ (C2, C3) | SemTrace-Dep tổng hợp | Qwen2.5-Coder-7B | 50 × 6 | Thăm dò |
-| [S2](S2_toolz_real_code/STUDY.md) | RQ2, RQ3 | $u$ theo độ dài | toolz 1.0.0 | DeepSeek-V4-Flash, Qwen3.6-27B | 80 × 18 ô | Post hoc |
-| [S3](S3_repo_context_strategies/STUDY.md) | RQ1, RQ3 | $a$ và $u$ | repository `frostline` | Claude Haiku 5.5, Sonnet 5.5 | 64 × 33 × 2 | Ghi trước |
-| [S4](S4_scale_ladder_indirect_calls/STUDY.md) | RQ1, RQ2, RQ3, RQ4 | $u$ theo quy mô; $a$, $g$ | SemTrace-Dep + gọi gián tiếp | Qwen2.5-Coder 3B/7B/14B | 880 truy vấn | Ghi trước |
-| [S5](S5_fixed_filler_local/STUDY.md) | RQ2, RQ3 | $u$ theo họ mô hình | SemTrace-Dep v5 | Qwen2.5-Coder-7B, qwen3.5-9B | 50 × 6 × 2 × 2 | Thăm dò |
+| [S1](S1_semtrace_dep/STUDY.md) | RQ3, RQ4 | $u$, $a=1$ | SemTrace-Dep tổng hợp | Qwen2.5-Coder-7B | 60 mục × 4 điều kiện | Ghi trước |
+| [P](P_replication_ollama/STUDY.md) | RQ3, RQ4 | $u$ (C2, C3) | SemTrace-Dep tổng hợp | Qwen2.5-Coder-7B | 50 × 6 | Thăm dò |
+| [S2](S2_toolz_real_code/STUDY.md) | RQ3, RQ4 | $u$ theo độ dài | toolz 1.0.0 | DeepSeek-V4-Flash, Qwen3.6-27B | 80 × 18 ô | Post hoc |
+| [S3](S3_repo_context_strategies/STUDY.md) | RQ2, RQ4 | $a$, $u$, $g$ | repository `frostline` | Claude Haiku 5.5, Sonnet 5.5 | 64 × 33 × 2 | Ghi trước |
+| [S4](S4_scale_ladder_indirect_calls/STUDY.md) | RQ3, RQ4, RQ5 | $u$ theo quy mô; $a$, $g$ | SemTrace-Dep + gọi gián tiếp | Qwen2.5-Coder 3B/7B/14B | 880 truy vấn | Ghi trước |
+| [S5](S5_fixed_filler_local/STUDY.md) | RQ3, RQ4 | $u$ theo họ mô hình | SemTrace-Dep v5 | Qwen2.5-Coder-7B, qwen3.5-9B | 50 × 6 × 2 × 2 | Thăm dò |
 
-RQ1: chiến lược chọn ngữ cảnh và khả dụng · RQ2: hồ sơ vị trí · RQ3: khối lượng nhiễu, độ dài, quy mô; thu gọn và sắp xếp lại · RQ4: hiệu lực đo.
+RQ1: hiệu lực đo (tám kiểm soát V1–V8, dùng dữ liệu của mọi nghiên cứu) · RQ2: chiến lược chọn ngữ cảnh và khả dụng · RQ3: hồ sơ vị trí · RQ4: nhiễu, độ dài, quy mô; thu gọn và sắp xếp lại · RQ5: từ chối hay đoán sai khi thiếu bằng chứng.
 
 ## Bắt đầu nhanh
 
@@ -61,7 +61,7 @@ Chạy lại thực nghiệm có gọi mô hình: xem mục "Chạy lại" trong
 
 ## Kiểm tra đã thực hiện (28/11/2026)
 
-- `analysis/run_all.py` chạy đủ 16 bước. 11 tệp kết quả JSON trùng hoàn toàn với số liệu đã dùng trong bài báo; các bảng LaTeX trùng nội dung.
+- `analysis/run_all.py` chạy đủ 16 bước (từ 23/12/2026 là 18 bước, xem `REPRODUCE.md`). 11 tệp kết quả JSON trùng hoàn toàn với số liệu đã dùng trong bài báo; các bảng LaTeX trùng nội dung.
 - Kiểm thử: S1 50/50, S3 26/26, S4 15/15 bài qua.
 - Phân tích lại ngoại tuyến của S2 (`reanalysis_offline/offline/run_all.py`), `analysis/analyze.py` của S5 và `summarize.py` của S4 chạy được tại vị trí mới; kết quả trùng bản gốc, chỉ khác chữ số thập phân cuối và dấu thời gian.
 - Quét khóa API, token, khóa riêng: không có.
@@ -79,4 +79,4 @@ Chạy lại thực nghiệm có gọi mô hình: xem mục "Chạy lại" trong
 
 Các thay đổi so với kho gốc: thêm `STUDY.md`; S2 chuyển `run_main_v2.sh`, `run_reps23.sh` vào `scripts/` và thay đường dẫn tuyệt đối trên máy cá nhân bằng đường dẫn tương đối; các tập lệnh trong `analysis/` được nối lại với cấu trúc này (trước đây trỏ tới đường dẫn của môi trường dựng).
 
-Bài báo, báo cáo tiểu luận và slide nằm ở các thư mục Paper và Presentation của kho nhóm.
+Bài báo, báo cáo tiểu luận và slide nằm ở các thư mục `Paper_publish/`, `Report/` và `Slide/` của kho.

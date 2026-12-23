@@ -1,0 +1,739 @@
+% !TEX program = xelatex
+% Biên dịch: xelatex paper_khung_vi -> bibtex paper_khung_vi -> xelatex (2 lần)
+% Bản sửa v2 (23/11/2026): thêm S4 (thang quy mô có kiểm soát), S5 (lặp cục bộ có độn cố định), phân tích gộp E/D,
+% kiểm soát V7–V8, đối chiếu với các cách tiếp cận và kết quả SOTA.
+\documentclass[conference]{IEEEtran}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}[Scale=0.85]
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,decorations.pathreplacing}
+\usepackage{url}
+\usepackage{xurl}
+
+% Tiếng Việt: không ngắt từ bằng gạch nối
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\tolerance=2000 \emergencystretch=2em
+
+\newcommand{\todo}[1]{\textcolor{red}{[CẦN: #1]}}   % chỗ cần hoàn thiện; xóa khi nộp
+\newcommand{\pp}{\,\text{đ.p.t.}}                    % điểm phần trăm
+\definecolor{cB}{HTML}{2A78D6}
+\definecolor{cO}{HTML}{EB6834}
+\definecolor{cG}{HTML}{8A8A85}
+\AtBeginDocument{\renewcommand{\refname}{Tài liệu tham khảo}\renewcommand{\appendixname}{Phụ lục}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Measuring Context Use in Code LLMs with a Controlled Protocol and Replicated Evidence}
+
+\author{
+\IEEEauthorblockN{
+Nguyễn Tiến Luyện\textsuperscript{1,2},
+Nguyễn Ngọc Tuấn\textsuperscript{1},
+Vũ Ngọc Vinh\textsuperscript{1},\\
+Lattana Aphixay\textsuperscript{1},
+Nguyễn Văn Hiếu\textsuperscript{1},
+Nguyễn Đức Thịnh\textsuperscript{1},
+Trần Thanh Lâm\textsuperscript{1},
+Huỳnh Quyết Thắng\textsuperscript{1}
+}
+\IEEEauthorblockA{
+\textsuperscript{1}\textit{Hanoi University of Science and Technology, Hanoi, Vietnam}\\
+\textsuperscript{2}\textit{CMC University, Hanoi, Vietnam}
+}
+}
+
+\maketitle
+
+\begin{abstract}
+Cửa sổ ngữ cảnh của mô hình ngôn ngữ lớn (LLM) ngày càng dài, nhưng việc đưa đúng mã cần thiết vào ngữ cảnh chưa bảo đảm mô hình sử dụng được mã đó. Khi LLM trả lời sai một câu hỏi về mã nguồn, các benchmark hiện nay thường không phân biệt lỗi do bằng chứng cần thiết vắng mặt trong ngữ cảnh với lỗi do mô hình có bằng chứng nhưng không khai thác được, và kết quả đo còn dễ bị chi phối bởi các yếu tố không được kiểm soát. Bài báo này đề xuất một giao thức đo việc sử dụng ngữ cảnh của LLM trên mã nguồn. Giao thức tách độ chính xác thành hai thành phần khả dụng và sử dụng, dùng đáp án kiểm chứng bằng thực thi, thiết kế ghép cặp theo mục và tám kiểm soát hiệu lực đo. Chúng tôi áp dụng giao thức cho năm nghiên cứu do các thành viên khác nhau thực hiện độc lập, từ chuỗi hàm tổng hợp đến repository thật, với tám mô hình mã nguồn mở và thương mại.
+Kết quả cho thấy ba điểm chính. Thứ nhất, họ Qwen2.5-Coder ưu tiên mã ở đầu ngữ cảnh hơn mã ở cuối ở cả năm lần chạy độc lập (hiệu số gộp $-18{,}2$ điểm phần trăm, $I^2=0\%$), và ưu thế này vẫn giữ ở bản 14B, nên nó không đổi chiều theo quy mô trong họ này; việc đây có phải là đặc tính của họ mô hình hay không vẫn còn để ngỏ, vì mô hình nhỏ duy nhất khác được kiểm tra gần mức trần. Thứ hai, mã gây nhiễu có cấu trúc giống mã cần thiết làm độ chính xác giảm mạnh ngay cả khi có đủ mọi bằng chứng; trên mã tổng hợp, thu gọn ngữ cảnh về bao đóng phụ thuộc, vốn ở đó trùng với tập cần thiết và vì vậy là một cận trên, khôi phục được độ chính xác, còn chỉ dời vị trí bằng chứng thì không. Thứ ba, ở cấp repository, chọn lọc ngữ cảnh có xếp hạng vượt xa cách cắt ngữ cảnh; trên các câu mà cả hai chiến lược đều đưa vào đủ phần mã được đánh dấu là cần thiết, hai mô hình thương mại trả lời đúng 92--100\% số câu với chiến lược nào cũng vậy. Riêng ở các câu luồng dữ liệu nhiều tầng, gold viết tay của chúng tôi chưa đủ để trả lời: các mô hình chỉ đúng 4--5 trên 12 câu khi chỉ có gold và đúng cả 12 câu khi thêm mã được thực thi, nên cách định nghĩa ``đủ bằng chứng'' có thể làm đổi kết luận. Chúng tôi cũng chỉ ra rằng nội dung độn thay đổi theo vị trí, lỗi phân tích đầu ra, cắt cụt đầu ra và tính không tất định có thể tạo ra hoặc che giấu hiệu ứng, định vị phân rã của chúng tôi so với phân tích ngữ cảnh đủ (sufficient context) trong sinh tăng cường truy xuất (RAG), và đối chiếu các phát hiện với những nghiên cứu tiên tiến về ngữ cảnh dài, thiên kiến vị trí và dựng ngữ cảnh cấp repository.
+\end{abstract}
+
+\begin{IEEEkeywords}
+mô hình ngôn ngữ lớn, hiểu mã nguồn, ngữ cảnh dài, hiệu ứng vị trí, dựng ngữ cảnh cấp repository, đáp án kiểm chứng bằng thực thi, phân tích gộp, thiết kế thực nghiệm
+\end{IEEEkeywords}
+
+
+%% ====================================================================
+\section{Giới thiệu}\label{sec:intro}
+Mô hình ngôn ngữ lớn (LLM) đang được dùng rộng rãi trong kỹ nghệ phần mềm \cite{zhang2024survey}, và tác vụ của chúng đã mở rộng từ sinh một hàm độc lập \cite{chen2021humaneval} sang làm việc trên cả repository, như giải quyết vấn đề GitHub thật \cite{jimenez2024swebench} hay hoàn thiện mã liên tệp \cite{ding2023crosscodeeval}. Cửa sổ ngữ cảnh dài ra nhanh chóng, tạo kỳ vọng rằng chỉ cần đưa đủ mã vào ngữ cảnh là mô hình sẽ hiểu được. Thực tế không như vậy: độ dài hiệu dụng của nhiều mô hình ngắn hơn nhiều so với độ dài công bố \cite{hsieh2024ruler,modarressi2025nolima,li2025longcodeu}, độ chính xác giảm ngay cả khi phần thêm vào không liên quan \cite{levy2024same,shi2023distracted}, và thay đổi theo vị trí của thông tin cần thiết \cite{liu2024lost,storek2026}.
+
+Xét một tình huống điển hình: mô hình được hỏi giá trị trả về của một hàm phụ thuộc vào vài hàm khác trong repository, và trả lời sai. Có hai khả năng rất khác nhau. Có thể hệ thống đã không đưa các hàm cần thiết vào ngữ cảnh, tức bằng chứng \emph{không khả dụng}; khi đó cần truy xuất tốt hơn. Cũng có thể các hàm đó đã nằm trong ngữ cảnh nhưng bị lấn át bởi mã tương tự hoặc nằm ở vị trí bất lợi, tức mô hình \emph{không sử dụng được} bằng chứng; khi đó truy xuất thêm không giúp gì, mà cần thu gọn hoặc sắp xếp lại ngữ cảnh. Các benchmark hiện nay chủ yếu báo cáo một con số độ chính xác, nên không phân biệt được hai trường hợp này.
+Các yếu tố của việc dựng ngữ cảnh đã được nghiên cứu riêng lẻ: hiệu ứng vị trí \cite{liu2024lost,storek2026,guo2024serial}, truy xuất so với ngữ cảnh dài \cite{xu2024retrieval,li2024ragorlc}, chọn lọc và nén ngữ cảnh mã \cite{ouyang2025repograph,shi2025longcodezip,jia2026compressing,wang2025coderagbench}. Tuy nhiên, mỗi nghiên cứu dùng mô hình, tác vụ, độ dài và cách chấm riêng, và phần lớn chỉ chạy một lần. Vì vậy khó biết một hiệu ứng quan sát được là đặc tính chung của LLM, đặc tính của một họ mô hình, hay chỉ là sản phẩm của cách đo. Điểm cuối cùng ít được chú ý nhưng không nhỏ: như bài báo này sẽ chỉ ra, những chi tiết tưởng như kỹ thuật, chẳng hạn nội dung độn thay đổi theo vị trí hay bộ phân tích đầu ra bỏ sót đáp án, đủ để tạo ra hoặc đảo ngược một kết luận.
+
+Bài báo này tiếp cận vấn đề từ góc độ đo lường. Ý tưởng phân tầng lỗi theo việc ngữ cảnh có đủ hay không gần đây đã được áp dụng cho sinh tăng cường truy xuất trên văn bản \cite{joren2025sufficient}; chúng tôi điều chỉnh ý tưởng này cho mã nguồn, nơi mức đủ có thể được định nghĩa từ vết thực thi và được thiết lập theo cấu tạo thay vì được phân loại sau khi có kết quả. Chúng tôi tách độ chính xác thành hai thành phần khả dụng và sử dụng, và xây dựng một giao thức đo gồm đáp án kiểm chứng bằng thực thi, thiết kế ghép cặp theo mục, kiểm định thống kê chính xác và tám kiểm soát hiệu lực đo. Giao thức được áp dụng cho năm nghiên cứu (S1--S5) và một lần chạy lặp (P), do các thành viên khác nhau thực hiện độc lập trên các máy khác nhau. Các nghiên cứu phủ những vùng khác nhau của bài toán (Hình~\ref{fig:framework}): bốn lần chạy trên chuỗi hàm tổng hợp đo việc sử dụng khi bằng chứng luôn có mặt; S4 bổ sung thang quy mô có kiểm soát trong cùng một họ mô hình; S5 bổ sung một họ mô hình khác và hai độ dài ngữ cảnh; S2 kiểm tra trên mã thật với hai mô hình lớn; và S3 đo khả dụng qua các chiến lược chọn lọc ngữ cảnh ở cấp repository.
+
+Kết quả cho thấy ba điều. Thứ nhất, ưu thế của vị trí đầu ở họ Qwen2.5-Coder lặp lại qua cả năm lần chạy và vẫn giữ nguyên khi tăng lên 14B; các mô hình khác cho hồ sơ khác, nhưng mô hình nhỏ duy nhất khác gần mức trần, nên vai trò của họ mô hình chưa được xác lập. Thứ hai, mã gây nhiễu có cấu trúc giống mã cần thiết làm độ chính xác giảm mạnh, và thu gọn ngữ cảnh về các phụ thuộc cần thiết hiệu quả hơn sắp xếp lại vị trí (trên mã tổng hợp, nơi việc thu gọn là chính xác). Thứ ba, ở cấp repository, chọn lọc có xếp hạng vượt xa việc cắt ngữ cảnh, còn tăng độ bao phủ bằng chứng không kéo theo tăng độ chính xác: chiến lược theo đồ thị bao phủ mã cần thiết nhiều hơn, BM25 lại đúng nhiều hơn khi bao phủ chưa đủ, và hai hiệu ứng bù trừ nhau. Ở các câu luồng dữ liệu nhiều tầng, chính gold viết tay chưa đủ, nên độ chính xác thấp ở đó phản ánh thiếu bằng chứng chứ không phải không dùng được bằng chứng.
+
+\textbf{Câu hỏi nghiên cứu.}
+\begin{itemize}
+\item \textbf{RQ1 (hiệu lực đo).} Những lựa chọn thiết kế nào của một phép đo việc sử dụng ngữ cảnh (nội dung độn, bộ phân tích đầu ra, giới hạn đầu ra, thứ tự trình bày, oracle) làm thay đổi kết luận của phép đo, và thay đổi bao nhiêu?
+\item \textbf{RQ2 (khả dụng).} Ở cùng ngân sách token, chiến lược chọn ngữ cảnh ảnh hưởng thế nào đến khả dụng và độ chính xác khi đã tính đến độ khó của câu hỏi, và thành phần nào của việc dựng ngữ cảnh theo đồ thị là quyết định?
+\item \textbf{RQ3 (sử dụng theo vị trí).} Khi $a=1$, hồ sơ vị trí ($E$, $D$) của một mô hình có lặp lại qua các lần chạy độc lập không, và có thay đổi theo quy mô và độ dài không?
+\item \textbf{RQ4 (sử dụng khi có nhiễu).} Mã gây nhiễu có cấu trúc giống mã cần thiết làm giảm sử dụng bao nhiêu, và thu gọn hay sắp xếp lại ngữ cảnh khôi phục được bao nhiêu?
+\item \textbf{RQ5 (thiếu bằng chứng).} Khi $a=0$, mô hình từ chối hay đoán sai, và việc từ chối có đủ thường xuyên để kích hoạt truy xuất thêm không?
+\end{itemize}
+
+Bài báo có năm đóng góp. (C1) Một giao thức đo việc sử dụng ngữ cảnh của LLM trên mã nguồn với tám kiểm soát hiệu lực đo, mỗi kiểm soát có tác động được định lượng; bốn trong số đó đủ lớn để đảo ngược kết luận, chẳng hạn một lỗi bộ phân tích đầu ra đã làm độ chính xác tham chiếu của S1 thay đổi từ 16 lên 29 trên 60 mục và tái diễn độc lập ở bốn nhóm chạy; ngoài ra, định nghĩa đủ bằng chứng (V4) quyết định việc lỗi ở các câu nhiều tầng được đọc là không dùng được hay là thiếu bằng chứng (Mục~\ref{sec:framework}, \ref{sec:rq4} và~\ref{sec:rq1}). (C2) Khả dụng được kiểm soát theo cấu tạo trên mã: ở S4, biến cố ``đủ bằng chứng'' được định nghĩa từ vết thực thi và $a$ được đặt bằng 1 hoặc 0 nhờ các bao đóng phân tích tĩnh (C3call, C3ref), khác với cách phân loại mức đủ sau khi có kết quả của \cite{joren2025sufficient}; ở S3, $a$ được đo, với gold viết tay là định nghĩa chính và gold theo vết dùng để đối chiếu trên các câu có vết, và các trường hợp hai định nghĩa không khớp được phân tích riêng. Từ chối được tách khỏi đoán sai. (C3) Bằng chứng được lặp lại với phạm vi nêu rõ: ưu thế vị trí đầu của Qwen2.5-Coder ổn định qua năm lần chạy độc lập ($I^2=0\%$) và vẫn giữ ở 14B; nhiễu cùng cấu trúc làm mô hình 7B mất 26--53 điểm phần trăm ngay cả khi $a=1$; khi $a=0$, mô hình 14B từ chối ở 24 trên 40 mục, còn mô hình 7B đoán sai ở 23 trên 40 mục. (C4) Một benchmark cấp repository và một phân tích các bộ dựng ngữ cảnh: \texttt{frostline}, 64 câu ở năm mức với đáp án lấy bằng thực thi, đơn vị gold và đơn vị theo vết, cùng 13 chiến lược; trên benchmark này, chọn lọc có xếp hạng vượt cắt 33--50 điểm và xếp hạng là thành phần quyết định của việc dựng ngữ cảnh theo đồ thị. (C5) Một gói tái lập gồm nhật ký thô của mọi lần chạy, một script duy nhất sinh lại toàn bộ bảng và hình, và một thẻ nghiên cứu (study card) chung cho từng nghiên cứu. Mỗi phát hiện cũng được đối chiếu với kết quả đã công bố của các nghiên cứu tiên tiến (Mục~\ref{sec:sota}).
+
+Phần còn lại của bài được tổ chức như sau. Mục~\ref{sec:related} điểm lại công trình liên quan. Mục~\ref{sec:framework} trình bày lăng kính phân tích và giao thức đo. Mục~\ref{sec:results} mô tả thiết lập và kết quả theo năm câu hỏi nghiên cứu. Mục~\ref{sec:discussion} thảo luận, đối chiếu với các nghiên cứu tiên tiến và nêu các mối đe dọa đến hiệu lực. Mục~\ref{sec:conclusion} kết luận. Bảng~\ref{tab:rqmap} cho biết mỗi câu hỏi nghiên cứu được trả lời bởi nghiên cứu nào.
+
+\begin{table*}[t]
+\caption{Ánh xạ câu hỏi nghiên cứu. GT: ghi trước; TD: thăm dò; PH: post hoc (Mục~\ref{sec:stats}).}\label{tab:rqmap}
+\centering\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+ & Thành phần & Nghiên cứu & Nhãn \\
+\midrule
+RQ1 & hiệu lực đo (V1--V8) & S1--S5, P & mô tả \\
+RQ2 & khả dụng $a$; $u$ và $g$ theo mức câu hỏi & S3 & GT; PH (theo mức) \\
+RQ3 & sử dụng $u$ theo vị trí & S1, P, S4, S5, S2 & GT, TD; PH (gộp) \\
+RQ4 & $u$ khi có nhiễu, theo độ dài, quy mô; thu gọn, sắp xếp lại & S1, P, S4, S5, S2 & GT (S4), TD \\
+RQ5 & hành vi khi thiếu bằng chứng ($g$; từ chối, đoán sai) & S4 (thí nghiệm B) & GT \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+%% ====================================================================
+\section{Công trình liên quan}\label{sec:related}
+Mục này điểm lại năm hướng nghiên cứu gần với bài báo: thiên kiến vị trí và độ dài hiệu dụng của ngữ cảnh, ngữ cảnh dài cho mã nguồn, truy xuất và dựng ngữ cảnh mã, hành vi của mô hình khi thiếu thông tin, và hiệu lực đo trong đánh giá LLM. Với mỗi hướng, chúng tôi nêu các kết quả chính và chỉ ra khoảng trống mà bài báo nhắm tới. Tài liệu được thu thập từ bốn bài báo được giao cho đề tài, các tài liệu mà chúng trích dẫn và các tài liệu trích dẫn chúng, cùng tìm kiếm theo từ khóa trên arXiv. Một lượt tìm sau đó trên OpenAlex với tám truy vấn cho 766 bản ghi chưa có trong danh sách; 226 bản ghi được sàng lọc theo tiêu đề và tóm tắt (công cụ AI gợi ý, mọi quyết định do một tác giả đưa ra) và 103 bản ghi qua vòng này. Toàn văn của chúng chưa được đọc, nên không được dùng trong bài. Chuỗi tìm kiếm, ngày tìm, số kết quả và quyết định sàng lọc được ghi trong gói tái lập. Phần điểm lại này không phải là một tổng quan hệ thống.
+
+\textbf{Thiên kiến vị trí và độ dài hiệu dụng.} Liu và cộng sự \cite{liu2024lost} thấy đường cong chữ U trong hỏi đáp nhiều tài liệu: thông tin ở đầu và cuối được khai thác tốt hơn ở giữa, và GPT-3.5-Turbo khi thông tin nằm ở giữa còn kém hơn khi không có tài liệu nào. Các nghiên cứu sau cho thấy hình dạng của hiệu ứng không cố định. Guo và Vosoughi \cite{guo2024serial} ghi nhận hiệu ứng vị trí tuần tự ở nhiều LLM, với ưu thế của phần đầu (primacy) chiếm ưu thế trong tác vụ phân loại, khác với đường cong chữ U ở hỏi đáp nhiều tài liệu \cite{liu2024lost}. Về cơ chế, Hsieh và cộng sự \cite{hsieh2024found} quy hiện tượng mất thông tin ở giữa cho thiên kiến chú ý theo vị trí và hiệu chỉnh thiên kiến này, tăng đến 15\pp{} trên tác vụ RAG; An và cộng sự \cite{an2024film} cho thấy có thể giảm hiệu ứng bằng dữ liệu huấn luyện buộc mô hình dùng thông tin ở mọi vị trí. Song song, nhiều benchmark cho thấy độ dài hiệu dụng ngắn hơn độ dài công bố. RULER \cite{hsieh2024ruler} cho thấy trong các mô hình công bố cửa sổ từ 32K trở lên, chỉ khoảng một nửa thực sự xử lý tốt 32K. NoLiMa \cite{modarressi2025nolima} loại bỏ khớp từ vựng giữa câu hỏi và bằng chứng; ở 32K, 11/13 mô hình giảm xuống dưới 50\% mức của ngữ cảnh ngắn. Levy và cộng sự \cite{levy2024same} giữ nguyên tác vụ và chỉ thêm phần độn, và thấy năng lực suy luận giảm rõ từ khoảng 3\,000 token. Shi và cộng sự \cite{shi2023distracted} cho thấy nhiễu gần nghĩa với thông tin cần thiết gây hại nhiều hơn nhiễu tổng quát. Điểm chung của hướng này là phần lớn thí nghiệm dùng văn bản tự nhiên, mỗi cấu hình chạy một lần, và các kết quả về hình dạng hiệu ứng (chữ U, primacy hay recency) chưa được đối chiếu trong cùng một thiết kế để biết chúng phụ thuộc vào mô hình, tác vụ hay cách đo.
+
+\textbf{Ngữ cảnh dài cho mã nguồn.} Mã nguồn khác văn bản tự nhiên ở hai điểm quan trọng với bài toán này: thông tin cần thiết nằm rải rác theo quan hệ phụ thuộc giữa các hàm, và phần không cần thiết thường có cấu trúc rất giống phần cần thiết. Štorek và cộng sự \cite{storek2026} phân biệt hồi tưởng từ vựng (chép lại mã) với hồi tưởng ngữ nghĩa (hiểu mã làm gì). Trên 10 mô hình, hồi tưởng từ vựng gần như tuyệt đối và không phụ thuộc vị trí, còn hồi tưởng ngữ nghĩa suy giảm khi mã nằm ở giữa: mức giảm trung vị là 92,7\% trên SemTrace so với 53,4\% trên CRUXEval. RepoQA \cite{liu2024repoqa} đo khả năng tìm hàm theo mô tả trong 16K token mã thật. LongCodeU \cite{li2025longcodeu} ghi nhận độ chính xác giảm mạnh khi mã dài hơn 32K. LongCodeBench \cite{rando2025longcodebench} báo cáo Claude 3.5 Sonnet giảm từ 29\% xuống 3\% trên tác vụ sửa lỗi khi ngữ cảnh tăng từ 32K lên 256K. Long Code Arena \cite{bogomolov2024lca} cung cấp sáu benchmark đòi hỏi ngữ cảnh trên toàn dự án, từ hoàn thiện mã đến định vị lỗi. Các benchmark này xác nhận rằng ngữ cảnh dài khó với mã nguồn, nhưng chủ yếu báo cáo độ chính xác tổng hợp. Chúng chưa tách được phần suy giảm do mô hình không tìm thấy bằng chứng với phần do tìm thấy mà không suy luận được trên đó, và cũng chưa kiểm tra hiệu ứng có lặp lại qua các lần chạy độc lập hay không.
+
+\textbf{Truy xuất, dựng và nén ngữ cảnh mã.} Khi repository vượt quá cửa sổ ngữ cảnh, hệ thống phải chọn đưa đoạn mã nào vào. BM25 \cite{robertson2009bm25} là đường cơ sở thông dụng; trong SWE-bench, Claude 2 giải được 4,8\% vấn đề với truy xuất oracle và 1,96\% với BM25 \cite{jimenez2024swebench}. Các hệ thống hoàn thiện mã cấp repository như RepoCoder \cite{zhang2023repocoder} lặp giữa truy xuất và sinh, và RepoBench \cite{liu2024repobench} tách riêng bước truy xuất khỏi bước hoàn thiện để đánh giá. Xu và cộng sự \cite{xu2024retrieval} cho thấy mô hình 4K có truy xuất đạt mức tương đương mô hình 16K. Li và cộng sự \cite{li2024ragorlc} thấy ngữ cảnh dài vượt RAG khi đủ tài nguyên, và đề xuất định tuyến Self-Route để giảm chi phí 39--65\%. CodeRAG-Bench \cite{wang2025coderagbench} kết luận bộ truy xuất thường khó lấy ngữ cảnh hữu ích và bộ sinh khó dùng ngữ cảnh đã lấy. RepoGraph \cite{ouyang2025repograph} dùng đồ thị mã cấp repository, tăng tỷ lệ giải quyết trên SWE-bench Lite trung bình 32,8\% tương đối, và Agentless \cite{xia2024agentless} cho thấy một quy trình đơn giản với định vị lỗi phân cấp cạnh tranh được với các agent trên SWE-bench Lite. Code Comprehensor \cite{roychowdhury2026comprehensor} kết hợp đồ thị gọi phụ thuộc với tài liệu phân cấp do LLM sinh và một bộ truy xuất hai bộ mã hóa (dual-encoder) để lấy các vùng lân cận ngữ cảnh mã cho một bộ điều phối LLM trên các repository lớn; chiến lược dựng ngữ cảnh theo đồ thị phụ thuộc (DGC) trong S3 của chúng tôi là một đại diện đơn giản, không học, của họ phương pháp dựa trên đồ thị gọi này. LongCodeZip \cite{shi2025longcodezip} nén ngữ cảnh mã đến 5,6 lần mà không giảm chất lượng. Trace Gadgets \cite{machtle2025tracegadgets} kết hợp lần vết tĩnh với cắt lát quanh câu lệnh nguy hiểm (sink), chỉ giữ luồng điều khiển và dữ liệu liên quan đến lỗ hổng injection, dựa trên nền tảng phân tích chương trình \cite{nielson2010ppa}. Jia và cộng sự \cite{jia2026compressing} thì dùng một oracle thực thi (bản vá phải qua bộ kiểm thử) để rút ra ngữ cảnh đủ tối thiểu, rồi huấn luyện một mô hình nén trên dữ liệu đã rút gọn. Hầu hết các phương pháp này được đánh giá đầu cuối bằng chất lượng đầu ra cuối cùng. Kết luận hai chiều của CodeRAG-Bench gợi ý rằng cả khâu truy xuất lẫn khâu sử dụng đều có thể là nút thắt, nhưng chưa có giao thức chung để đo riêng từng khâu và so sánh các chiến lược dựng ngữ cảnh theo từng thành phần đó.
+
+\textbf{Ngữ cảnh đủ và chẩn đoán theo từng khâu.} Joren và cộng sự \cite{joren2025sufficient} đưa ra khái niệm ngữ cảnh đủ (sufficient context) như một lăng kính cho sinh tăng cường truy xuất: một bộ chấm tự động dựa trên LLM phân loại xem ngữ cảnh có đủ để trả lời hay không, và lỗi được phân tầng theo đó. Họ thấy các mô hình lớn trả lời tốt khi ngữ cảnh đủ nhưng thường trả lời sai thay vì từ chối khi ngữ cảnh không đủ, còn các mô hình nhỏ hơn sinh ảo giác hoặc từ chối ngay cả khi ngữ cảnh đủ. RAGChecker \cite{ru2024ragchecker} chẩn đoán riêng module truy xuất và module sinh bằng các chỉ số ở mức mệnh đề như mức sử dụng ngữ cảnh và độ nhạy với nhiễu. Với mã nguồn, ContextBench \cite{li2026contextbench} cung cấp ngữ cảnh gold do người gán cho 1\,136 tác vụ giải quyết vấn đề, và kiểm tra gold có đủ hay không bằng cách cho LLM viết bản vá chỉ từ ngữ cảnh đó rồi chạy bộ kiểm thử. Oracle gold ở S3 của chúng tôi giữ vai trò tương tự, và Mục~\ref{sec:rq1} cho thấy vì sao cần bước kiểm tra này. Phân rã của chúng tôi đi theo cùng logic nhưng khác ở ba điểm: mức đủ được định nghĩa từ vết thực thi của mã thật thay vì do một mô hình phán đoán; khả dụng được thiết lập theo cấu tạo ở S4 ($a=1$ hoặc $a=0$) thay vì được phân loại sau đó; và lăng kính được áp dụng cho các bộ dựng ngữ cảnh mã cùng với các kiểm soát hiệu lực đo.
+
+\textbf{Hành vi khi thiếu thông tin.} Khi bằng chứng cần thiết vắng mặt, một mô hình đáng tin cậy nên nhận ra điều đó thay vì đoán. Kadavath và cộng sự \cite{kadavath2022know} cho thấy LLM lớn có khả năng tự đánh giá mức độ biết của mình ở một mức nhất định, và tổng quan của Wen và cộng sự \cite{wen2025abstention} hệ thống hóa các phương pháp giúp mô hình từ chối trả lời đúng lúc. AbstentionBench \cite{kirichenko2025abstentionbench} thấy trên 20 bộ dữ liệu rằng việc từ chối vẫn là bài toán chưa được giải quyết, tăng quy mô giúp ít, và tinh chỉnh cho suy luận làm khả năng từ chối kém đi. Tuy vậy, các nghiên cứu về ngữ cảnh mã nguồn hiếm khi tách câu trả lời sai thành hai loại ``không đủ thông tin'' và ``đoán sai'', dù hai hành vi này có hệ quả rất khác nhau với người dùng: từ chối có thể kích hoạt truy xuất thêm, còn đoán sai thì lặng lẽ đưa lỗi vào mã.
+
+\textbf{Hiệu lực đo và tái lập trong đánh giá LLM.} Một nhánh nghiên cứu khác chỉ ra rằng kết quả đánh giá LLM nhạy với những chi tiết tưởng như không đáng kể. Sclar và cộng sự \cite{sclar2024quantifying} cho thấy chỉ thay đổi định dạng prompt đã làm độ chính xác dao động lớn. Ouyang và cộng sự \cite{ouyang2025nondeterminism} ghi nhận ChatGPT sinh mã khác nhau giữa các lần gọi kể cả ở nhiệt độ 0. Bean và cộng sự \cite{bean2025construct} rà soát 445 benchmark LLM và thấy các mối đe dọa lặp đi lặp lại đối với hiệu lực cấu trúc, còn Dror và cộng sự \cite{dror2018hitchhiker} khuyến nghị báo cáo khoảng tin cậy, dùng thiết kế ghép cặp và kiểm định ý nghĩa phù hợp. Các khuyến nghị này đã được áp dụng cho benchmark tổng quát, nhưng ít được đưa vào các nghiên cứu về tác động của ngữ cảnh, nơi những sai lệch như phần độn thay đổi theo vị trí hay đầu ra bị cắt cụt có thể trực tiếp tạo ra một hiệu ứng vị trí giả.
+
+\textbf{Đánh giá bằng thực thi.} HumanEval \cite{chen2021humaneval}, SWE-bench \cite{jimenez2024swebench} và CrossCodeEval \cite{ding2023crosscodeeval} đánh giá sinh hoặc sửa mã. CRUXEval \cite{gu2024cruxeval} đánh giá dự đoán đầu ra: GPT-4 có suy luận từng bước đạt 81\%, Code Llama 34B đạt 46\%. TraceEval \cite{li2026traceeval} lấy nhãn từ vết thực thi thay vì từ phán đoán của LLM, dù driver chạy từng chương trình do LLM viết. Bài báo kế thừa cách tiếp cận này: mọi đáp án đều lấy từ việc chạy mã thật, nên sai lệch không đến từ nhãn. Tổng quan của Lin và cộng sự \cite{lin2026llmse} là tham chiếu cho các quy ước báo cáo ở Mục~\ref{sec:stats}.
+
+\textbf{Vị trí của công trình này.} So với các hướng trên, bài báo không đề xuất thêm một phương pháp dựng ngữ cảnh hay một benchmark mới, mà tập trung vào câu hỏi đo lường: làm sao biết một thay đổi về ngữ cảnh tác động vào khâu nào và tác động đó có thật hay không. Chúng tôi dùng phân rã khả dụng và sử dụng để tách lỗi chọn ngữ cảnh khỏi lỗi dùng ngữ cảnh, đồng thời đo riêng hành vi khi thiếu bằng chứng (từ chối hay đoán sai), điều mà các benchmark ngữ cảnh mã hiện có chưa làm. Chúng tôi đưa các khuyến nghị về hiệu lực đo vào một giao thức cụ thể cho nghiên cứu ngữ cảnh, kèm định lượng tác động của từng nguồn sai lệch. Cuối cùng, thay vì một lần chạy, cùng một phép đo được lặp lại ở năm lần chạy độc lập và gộp bằng phân tích gộp, kết hợp với một thang quy mô có kiểm soát; nhờ đó có thể tách đặc tính ổn định của một họ mô hình khỏi biến động giữa các lần chạy và khỏi tác động của số tham số. Bảng~\ref{tab:positioning} đặt bài này theo sáu trục.
+
+\begin{table*}[t]
+\caption{Định vị theo sáu trục. Mỗi ô lấy từ toàn văn bài được trích; ``không nêu'' nghĩa là bài không đưa ra giá trị đó. $a$: việc có mặt của bằng chứng cần thiết được đặt theo cấu tạo, phân loại sau, hay không kiểm soát.}\label{tab:positioning}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Công trình & Đơn vị bằng chứng & Điều khiển $a$ & Tách từ chối và trả lời sai & Chạy lặp & Ngôn ngữ & Độ dài tối đa \\
+\midrule
+Lost in the Middle \cite{liu2024lost} & Tài liệu (đoạn Wikipedia); cặp khóa--giá trị & Theo cấu tạo: luôn có đúng một tài liệu chứa đáp án & Không & Không (greedy, một lần) & Ngôn ngữ tự nhiên & $\approx$16K (khóa--giá trị); $\approx$6K (hỏi đáp) \\
+Same Task, More Tokens \cite{levy2024same} & Hai đoạn văn then chốt & Theo cấu tạo: giữ nguyên các đoạn liên quan ở mọi độ dài & Một phần: từ chối tính là sai, phân tích riêng như một kiểu lỗi & Không & Ngôn ngữ tự nhiên & $\approx$3K \\
+Sufficient Context \cite{joren2025sufficient} & Ngữ cảnh truy xuất của một mẫu & Phân loại sau bằng bộ chấm LLM & Có & Không & Ngôn ngữ tự nhiên & 6K (khi trả lời) \\
+RAGChecker \cite{ru2024ragchecker} & Mệnh đề (đoạn, với độ chính xác truy xuất) & Không kiểm soát; đo độ phủ mệnh đề sau & Không (mệnh đề sai tách theo nguồn) & Không & Tiếng Anh & Không nêu (20 đoạn đầu, mỗi đoạn 300 token) \\
+\midrule
+Štorek và cộng sự \cite{storek2026} & Hàm & Theo cấu tạo: hàm đích luôn có mặt giữa mã nhiễu & Không & Không (greedy) & Python; JavaScript, PHP với 4 mô hình & $\approx$16K \\
+LongCodeU \cite{li2025longcodeu} & Hàm (đơn vị mã) & Theo cấu tạo; có điều kiện bỏ ngữ cảnh & Không & Không (greedy) & Python & 128K \\
+CodeRAG-Bench \cite{wang2025coderagbench} & Tài liệu (lời giải, tài liệu thư viện, bài đăng, tệp) & Điều kiện tài liệu gold theo cấu tạo; các điều kiện truy xuất không kiểm soát & Không & Không (một mẫu) & Python & Không nêu \\
+RepoGraph \cite{ouyang2025repograph} & Dòng mã, đồ thị lân cận $k$ bước & Không kiểm soát (đầu cuối); kiểm vị trí sửa trên bản vá & Không & Không & Python & $\approx$10,5K truy xuất (trung bình) \\
+Code Comprehensor \cite{roychowdhury2026comprehensor} & Phương thức kèm tài liệu & Đo độ phủ truy xuất so với gold; câu trả lời đánh giá đầu cuối & Không & Không & C/C++ & Không nêu ($>$5 triệu dòng) \\
+LongCodeZip \cite{shi2025longcodezip} & Khối theo hàm, rồi theo dòng & Không kiểm soát; có mốc không ngữ cảnh và đủ ngữ cảnh & Không & Một phần: 10 lần lặp cho kiểm định ý nghĩa & Python; RepoQA 6 ngôn ngữ & $\approx$11,5K (trung bình, RepoQA) \\
+\midrule
+Bài này & Hàm hoặc đơn vị mã, tập cần thiết lấy từ vết thực thi & Theo cấu tạo ($a=1$: C0, C3ref; $a=0$: C3call); S3 đo bằng gold viết tay và gold theo vết & Có (S4-B) & Có: năm lần chạy độc lập, gộp (Qwen2.5-Coder) & Python & 32K \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+
+%% ====================================================================
+\section{Phương pháp}\label{sec:framework}
+Mục này trình bày giao thức đo theo trình tự áp dụng: tổng quan quy trình, lăng kính phân rã, các điều kiện ngữ cảnh và cách chấm, các chỉ số, thiết kế thống kê và tám kiểm soát hiệu lực đo.
+
+\textbf{Lập trường phương pháp.} Năm nguyên tắc định hình giao thức. Đo lường đi trước giải thích: một con số độ chính xác chỉ có ý nghĩa khi đã rõ nó đo cái gì \cite{shadish2002experimental,bean2025construct}, do đó có phân rã và các kiểm soát hiệu lực đo. Giả thuyết được phát biểu sao cho có thể bị bác bỏ, được ghi lại kèm mã băm trước khi chạy, và được báo cáo cả khi bị bác bỏ \cite{popper1959logic}. Sự lặp lại có trọng lượng hơn một giá trị $p$ đơn lẻ \cite{osc2015reproducibility,ioannidis2005why}: với 40--60 mục mỗi lần chạy, một kết luận chỉ đứng vững nếu nó lặp lại và gộp được. Sự lặp lại hiện mới ở cấp nghiên cứu (năm lần chạy độc lập trên Qwen2.5-Coder), chưa ở cấp ô: mỗi ô chỉ chạy một lần. Phân tích chương trình đóng vai trò trọng tài độc lập: đáp án và tập bằng chứng đến từ thực thi, vết thực thi và phân tích tĩnh, không bao giờ từ một LLM. Ngoại lệ duy nhất là việc chấm ở S3, nơi một LLM làm bộ chấm phụ và hỗ trợ kiểm tra bộ chấm; vì vậy kết luận của bộ chấm được người duyệt kiểm tra lại. Các khẳng định được giới hạn ở mức của bằng chứng, ở đây là benchmark có kiểm soát (mức E2 của \cite{lin2026llmse}).
+
+\subsection{Tổng quan giao thức}
+Giao thức gồm năm bước, áp dụng như nhau cho mọi nghiên cứu. Bước thứ nhất sinh hoặc chọn các mục, mỗi mục có đáp án lấy bằng cách chạy mã thật trong môi trường cô lập và có tập đơn vị mã cần thiết được xác định bằng vết thực thi; nhờ vậy ở S1, P, S2, S4 và S5 không có nhãn nào do người hay LLM gán; ở S3, định nghĩa chính là gold viết tay, được đối chiếu với vết. Bước thứ hai dựng các điều kiện ngữ cảnh ghép cặp: cùng một mục được trình bày dưới mọi điều kiện, chỉ khác yếu tố được thao tác. Bước thứ ba chạy mô hình với cấu hình giải mã cố định và lưu toàn bộ phản hồi gốc. Bước thứ tư chấm phản hồi bằng một bộ phân tích có phiên bản; mọi thay đổi bộ chấm đều dẫn đến chấm lại toàn bộ từ phản hồi gốc. Bước thứ năm kiểm tra tám kiểm soát hiệu lực đo trước khi phân tích thống kê, và ghi nhận mọi vi phạm thay vì loại bỏ âm thầm.
+
+\subsection{Phân rã khả dụng và sử dụng}
+Một mục gồm câu hỏi $q$, đáp án $y$ lấy bằng thực thi và tập đơn vị mã cần thiết $\mathcal{S}$ (hàm và lớp; cách chọn $\mathcal{S}$ được bàn ở dưới). Bộ dựng ngữ cảnh $c$ ánh xạ cơ sở mã, câu hỏi và ngân sách $B$ thành một ngữ cảnh. Gọi $V$ là biến cố mọi đơn vị trong $\mathcal{S}$ có mặt đầy đủ trong ngữ cảnh. Theo công thức xác suất toàn phần:
+\begin{equation}
+\mathrm{Acc}(c)=a(c)\,u(c)+\bigl(1-a(c)\bigr)\,g(c),
+\label{eq:decomp}
+\end{equation}
+với $a(c)=P(V)$ là \emph{khả dụng}, $u(c)=P(\text{đúng}\mid V)$ là \emph{sử dụng} và $g(c)=P(\text{đúng}\mid \neg V)$. Phân rã này là một đẳng thức, không là một định luật mới, và không giả định $u$, $g$ độc lập với $a$. Giá trị của nó nằm ở việc gán từng thao tác cho thành phần mà thao tác đó tác động: chọn lọc và cắt thay đổi $a$; vị trí, khối lượng mã kèm theo, độ dài và quy mô mô hình thay đổi $u$. Vì đẳng thức đúng với mọi cách chọn $\mathcal{S}$, nó không cho biết $\mathcal{S}$ có được chọn sai hay không: nếu $\mathcal{S}$ bỏ sót một đơn vị cần cho đáp án, phần thiếu bằng chứng sẽ bị tính thành $u$ thấp. Khi $\neg V$, phản hồi không đúng được tách thêm thành \emph{từ chối} (mô hình nói không đủ thông tin) và \emph{đoán sai}. Hai hành vi này cùng cho $g$ thấp nhưng có hệ quả thực tế khác nhau, vì từ chối cho phép hệ thống truy xuất thêm (như cơ chế Self-Route \cite{li2024ragorlc}), còn đoán sai thì đưa lỗi vào kết quả mà không có tín hiệu cảnh báo. Cấu trúc này cũng là nền tảng của phân tích ngữ cảnh đủ cho RAG \cite{joren2025sufficient}; điểm riêng ở đây là $V$ được định nghĩa từ vết thực thi của mã và, trong phần lớn các nghiên cứu, được cố định theo cấu tạo.
+
+\textbf{Đo $a$.} Trong S1, P, S2, S4 (thí nghiệm A) và S5, mã cần thiết luôn có mặt nên $a=1$ theo cấu tạo và $\mathrm{Acc}=u$. Ở thí nghiệm B của S4, $a\in\{0,1\}$ được điều khiển trực tiếp. Trong S3, $a$ được đo bằng hai tập gold: độ bao phủ đầy đủ của các đơn vị gold viết tay, tập này có thể thiếu đơn vị ở các câu nhiều tầng (V4), và độ bao phủ đầy đủ của mọi đơn vị được thực thi khi tính đáp án (gold theo vết), một tiêu chí chặt hơn vì tính cả mã chỉ được thực thi kèm theo. Hai mươi câu không có vết thực thi (đáp án của cả 16 câu phân tích tác động ở L5 lấy bằng đột biến trong bộ nhớ, và bốn câu khác có vết rỗng); với các câu này, gold theo vết dùng lại gold viết tay. Không tập nào trùng khớp chính xác với mức đủ, nên $a$, $u$ và $g$ ở S3 là các giá trị gần đúng, được báo cáo theo cả hai định nghĩa.
+
+\textbf{Thế nào là đủ bằng chứng.} Cần tách ba tập. \emph{Gold viết tay} gồm các đơn vị mà người soạn câu hỏi cho là cần; tập này có thể bỏ sót một mắt xích của chuỗi. \emph{Tập được thực thi} gồm mọi đơn vị chạy khi tính đáp án; tập này có thể chứa mã không ảnh hưởng đến đáp án. \emph{Tập đủ} là một tập đơn vị mà từ đó trả lời được câu hỏi. Tập đủ không nhất thiết duy nhất, và là tối thiểu khi bỏ bất kỳ đơn vị nào cũng làm nó không còn đủ, như khái niệm ngữ cảnh đủ tối thiểu của Jia và cộng sự \cite{jia2026compressing}. Công thức~\ref{eq:decomp} hướng tới tập đủ, nhưng S3 chỉ quan sát được hai tập đầu. Oracle gold kiểm tra tập thứ nhất: nếu mô hình sai khi chỉ nhận đúng gold viết tay và đúng khi thêm mã được thực thi, thì gold viết tay chưa đủ. Hai câu của S3 cho thấy cả hai tập đều có thể sai. Với DGC ở 16K, ngữ cảnh của L4-08 thiếu 24 trên 69 đơn vị được thực thi mà cả hai mô hình vẫn trả lời đúng; ngữ cảnh của L4-01 có đủ mọi đơn vị gold viết tay mà cả hai mô hình đều sai.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=cG,rounded corners=2pt,minimum height=0.95cm,align=center,font=\footnotesize,fill=white},
+  arr/.style={-{Stealth[length=2mm]},draw=cG,thick},
+  tag/.style={font=\scriptsize\bfseries,text=white,fill=cB,rounded corners=2pt,inner sep=2pt}]
+\node[box,minimum width=2.6cm] (kq) {Cơ sở mã $K$\\câu hỏi $q$};
+\node[box,minimum width=3.6cm,right=0.8cm of kq] (cb) {Bộ dựng ngữ cảnh $c$\\chọn lọc, ngân sách $B$,\\vị trí $p$, khối lượng nhiễu};
+\node[box,minimum width=2.6cm,right=0.8cm of cb] (cx) {Ngữ cảnh\\đã dựng};
+\node[box,minimum width=2.6cm,right=0.8cm of cx] (m) {Mô hình\\(3B--14B, 27B+, Claude)};
+\node[box,minimum width=3.0cm,right=0.8cm of m] (y) {So với đáp án\\kiểm chứng bằng thực thi};
+\foreach \s/\t in {kq/cb,cb/cx,cx/m,m/y} \draw[arr] (\s)--(\t);
+\draw[decorate,decoration={brace,mirror,amplitude=5pt},draw=cO,thick] ([yshift=-4pt]kq.south west) -- ([yshift=-4pt]cx.south east) coordinate[pos=0.5] (ma);
+\draw[decorate,decoration={brace,mirror,amplitude=5pt},draw=cB,thick] ([yshift=-4pt]m.south west) -- ([yshift=-4pt]y.south east) coordinate[pos=0.5] (mb);
+\node[font=\footnotesize,align=center,anchor=north] at ([yshift=-8pt]ma) {\textbf{Khả dụng} $a(c)=P(\mathcal{S}\subseteq\text{ngữ cảnh})$; khi thiếu: $g$ = từ chối hay đoán\\[1pt] chọn lọc, cắt, ngân sách $\rightarrow$ \textbf{S3, S4-B}};
+\node[font=\footnotesize,align=center,anchor=north] at ([yshift=-8pt]mb) {\textbf{Sử dụng} $u(c)=P(\text{đúng}\mid \mathcal{S}\subseteq\text{ngữ cảnh})$\\[1pt] vị trí, nhiễu, độ dài, quy mô, họ mô hình $\rightarrow$ \textbf{S1, P, S4, S5, S2}};
+\end{tikzpicture}}
+\caption{Lăng kính hai thành phần. Độ chính xác $=a\,u+(1-a)\,g$ (Công thức~\ref{eq:decomp}). Chọn lọc và cắt thay đổi khả dụng $a$; vị trí, khối lượng mã kèm theo, độ dài và mô hình thay đổi sử dụng $u$. Năm nghiên cứu phủ các vùng khác nhau.}\label{fig:framework}
+\end{figure*}
+
+\subsection{Điều kiện ngữ cảnh và cách chấm}\label{sec:conds}
+\textbf{Điều kiện ngữ cảnh.} Các nghiên cứu trên chuỗi hàm tổng hợp (S1, P, S4, S5) dùng chung một họ điều kiện. \emph{C0} chỉ chứa mã cần thiết, là điều kiện tham chiếu có đủ bằng chứng và không có nhiễu. \emph{C1($p$)} chứa mã cần thiết cùng nhiều khối mã gây nhiễu, với khối cần thiết đặt quanh vị trí tương đối $p\in\{\text{đầu},\text{giữa},\text{cuối}\}$ của ngữ cảnh; tập khối nhiễu và thứ tự của chúng không phụ thuộc $p$ (V1), nên khác biệt giữa các vị trí chỉ đến từ vị trí của bằng chứng. \emph{C2} giữ nguyên lượng nhiễu nhưng dồn mọi khối cần thiết thành một cụm ở cuối, để kiểm tra việc sắp xếp lại. \emph{C3} là bao đóng phụ thuộc tính bằng phân tích tĩnh từ hàm đích trên ngữ cảnh C1, để kiểm tra việc thu gọn. Trên mã sinh tự động, bao đóng đồ thị gọi hàm khớp đúng tập hàm cần thiết (149/150 ngữ cảnh ở P, 50/50 ở S5), nên C3 gần như trùng C0 theo cấu tạo; vì vậy C3 đo tác động của việc \emph{loại bỏ nhiễu} lên $u$, không đo chất lượng của một kỹ thuật phân tích tĩnh trên mã thật. S2 và S3 dùng điều kiện riêng phù hợp với mã thật, mô tả ở Mục~\ref{sec:setup}.
+
+\textbf{Cách chấm.} Lời nhắc yêu cầu mô hình kết thúc bằng một dòng \texttt{ANSWER: <giá trị>}, và ở các thí nghiệm có thể thiếu bằng chứng, cho phép trả \texttt{ANSWER: UNKNOWN}. Bộ chấm lấy dòng \texttt{ANSWER} cuối cùng của phản hồi, chấp nhận các ký tự định dạng quanh từ khóa (dấu huyền, dấu sao, dấu nháy), rồi so khớp giá trị với đáp án thực thi. Bộ chấm có phiên bản và kiểm thử đơn vị; ảnh hưởng của việc thay đổi bộ chấm được báo cáo như một phân tích độ nhạy (V2, Mục~\ref{sec:rq4}). Mỗi phản hồi được gán đúng một trong bốn nhãn: \emph{đúng}; \emph{từ chối} nếu đáp án là \texttt{UNKNOWN} hoặc khẳng định rõ không đủ thông tin; \emph{đoán sai} nếu đưa ra một giá trị cụ thể khác đáp án; và \emph{không có đáp án} nếu phản hồi không chứa dòng \texttt{ANSWER} hợp lệ, thường do chạm giới hạn token ra. Ba nhãn sau đều tính là không đúng khi tính độ chính xác, nhưng được báo cáo riêng để phân tích $g$ và kiểm soát cắt cụt đầu ra (V7).
+
+\subsection{Điều kiện tham chiếu và tỷ lệ giữ lại}
+Độ chính xác tuyệt đối phụ thuộc độ khó của mục nên không so sánh được giữa các nghiên cứu. Mỗi nghiên cứu vì vậy có một điều kiện tham chiếu chứa đủ bằng chứng và lượng mã tối thiểu: C0 ở S1, P, S4, S5; oracle (chỉ các mảnh cần thiết) ở S2; oracle theo vết (đơn vị gold cùng mọi đơn vị được thực thi) ở S3. \emph{Tỷ lệ giữ lại} của điều kiện $c$ là
+\begin{equation}
+R(c)=P\bigl(\text{đúng dưới }c\mid\text{đúng dưới điều kiện tham chiếu}\bigr),
+\end{equation}
+tính trên các mục mô hình giải được ở điều kiện tham chiếu. Khác với tỷ số $\mathrm{Acc}(c)/\mathrm{Acc}(\text{tham chiếu})$, $R$ không bị nâng lên bởi các mục sai ở tham chiếu nhưng đúng dưới $c$ (Mục~\ref{sec:rq3} báo cáo cả hai).
+
+\subsection{Hồ sơ vị trí}
+Với ba vị trí $p\in\{\text{đầu},\text{giữa},\text{cuối}\}$ của mã cần thiết và độ chính xác $u_p$ dưới C1($p$):
+\begin{align}
+\Pi&=\max_p u_p-\min_p u_p &&\text{(biên độ vị trí)},\\
+D&=\tfrac12(u_{\text{đầu}}+u_{\text{cuối}})-u_{\text{giữa}} &&\text{(mức giữa thấp hơn hai đầu)},\\
+E&=u_{\text{cuối}}-u_{\text{đầu}} &&\text{(ưu thế của vị trí cuối)}.
+\end{align}
+Đường cong chữ U cho $D>0$, $E\approx 0$; ưu thế vị trí đầu (primacy) cho $E<0$; ưu thế vị trí cuối (recency) cho $E>0$. Tách $D$ và $E$ cho phép phân biệt hai câu hỏi thường bị gộp chung: mô hình có bỏ sót phần giữa hay không, và mô hình thiên về đầu hay cuối ngữ cảnh.
+
+\subsection{Thiết kế thống kê}\label{sec:stats}
+\textbf{So sánh trong một nghiên cứu.} Mọi so sánh giữa hai điều kiện \emph{ghép cặp theo mục}, nên khác biệt về độ khó giữa các mục bị loại khỏi phép so sánh. Khoảng tin cậy tỷ lệ dùng Wilson \cite{wilson1927}; kiểm định hai điều kiện dùng McNemar chính xác hai phía \cite{mcnemar1947}, chỉ dựa trên các cặp bất đồng; đa so sánh trong một họ khai báo trước được hiệu chỉnh Holm \cite{holm1979}. Khoảng tin cậy của hiệu số dùng bootstrap theo mục \cite{efron1979} (10\,000 lần, hạt giống 7). Phân tích gộp nhiều ô cùng tập mục dùng bootstrap theo cụm mục và kiểm định hoán vị đổi dấu. Cochran $Q$ cho ba vị trí \cite{cochran1950} và Cohen $\kappa$ \cite{cohen1960} dùng ở các chỗ ghi rõ.
+
+\textbf{Độ mạnh thống kê và lý do gộp.} Mỗi lần chạy có 40--60 mục, nên chỉ phát hiện đáng tin cậy các hiệu ứng lớn. Mô phỏng với tỷ lệ cặp bất đồng 25\% cho thấy McNemar chính xác ở mức $\alpha=0{,}05$ có độ mạnh khoảng 0,89 để phát hiện chênh lệch 20 điểm phần trăm khi $n=60$, nhưng chỉ khoảng 0,57 với chênh lệch 15 điểm; khi $n=40$, hai con số này giảm còn khoảng 0,67 và 0,36. Hiệu ứng vị trí trong bài có độ lớn 13--28 điểm, tức nằm đúng vùng mà một lần chạy riêng lẻ dễ cho kết quả không có ý nghĩa thống kê. Đây là lý do chính để gộp các lần chạy độc lập thay vì dựa vào một lần chạy. Gộp $E$ và $D$ giữa các lần chạy dùng mô hình hiệu ứng ngẫu nhiên DerSimonian--Laird \cite{dersimonian1986}, với sai số chuẩn tính từ hiệu số theo mục của từng lần chạy, kèm $Q$ của Cochran và $I^2$ \cite{higgins2002} để đánh giá mức không đồng nhất giữa các lần chạy.
+
+\textbf{Nhãn phân tích.} Mọi kết quả mang một trong ba nhãn: \emph{ghi trước} (ghi trong tệp cấu hình hoặc tệp đăng ký trước khi chạy), \emph{thăm dò} (xác định trước khi xem kết quả của phép đo tương ứng nhưng không ghi trước, không hiệu chỉnh) và \emph{post hoc} (xác định sau khi xem dữ liệu). Phân tích gộp ở Mục~\ref{sec:rq2} là post hoc.
+
+\subsection{Tám kiểm soát hiệu lực đo}\label{sec:validity}
+Trong quá trình thực hiện các nghiên cứu, chúng tôi nhận diện tám nguồn sai lệch có thể làm sai kết luận và áp dụng kiểm soát tương ứng (Bảng~\ref{tab:validity}). Tác động quan sát được của từng kiểm soát nằm ở Mục~\ref{sec:rq4}.
+
+\begin{table*}[t]
+\caption{Tám kiểm soát hiệu lực đo: nguồn sai lệch, biện pháp và nơi áp dụng.}\label{tab:validity}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.846\hsize\raggedright\arraybackslash}X >{\hsize=1.269\hsize\raggedright\arraybackslash}X >{\hsize=0.885\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & Nguồn sai lệch & Kiểm soát & Áp dụng ở \\
+\midrule
+V1 & Nội dung độn thay đổi theo vị trí, nên vị trí lẫn với nội dung & Tập khối độn và thứ tự chỉ phụ thuộc mục và độ dài; băm nội dung độn (\texttt{filler\_hash}) để kiểm tra & S1, S2, S4, S5 (0 vi phạm); P vi phạm, thay bằng đo thành phần bể nhiễu \\
+V2 & Bộ phân tích đầu ra chấm sai đáp án đúng do định dạng & Chấm lại toàn bộ từ phản hồi gốc bằng bộ phân tích có phiên bản, kèm kiểm thử đơn vị; báo cáo kết quả trước và sau khi sửa bộ chấm & S1, S4, S5, P \\
+V3 & Mô hình đoán theo tên hàm đã biết & Định danh ngẫu nhiên; lọc mục đoán được khi không có mã & S1, P, S4, S5 (theo cấu tạo), S2 \\
+V4 & Đơn vị gold viết tay chưa đủ làm cận trên & Oracle theo vết: gold cùng mọi đơn vị được thực thi & S3 \\
+V5 & Bộ chấm điều chỉnh sau khi xem dữ liệu & Ghi phiên bản bộ chấm, chấm lại từ phản hồi gốc, báo cáo ảnh hưởng & S1, S3, S5 \\
+V6 & Hiệu ứng sàn hoặc trần che hiệu ứng thật & Hiệu chỉnh độ khó trước khi chạy; báo cáo tham chiếu và $R$; loại khỏi phân tích gộp lần chạy ở mức sàn & S1, S2, S4, S5 \\
+V7 & Cắt cụt đầu ra phụ thuộc điều kiện, nên lẫn với hiệu ứng vị trí & Ghi số phản hồi chạm giới hạn theo từng điều kiện; phân tích độ nhạy loại các mục bị cắt; đặt giới hạn đầu ra đủ lớn & P, S4, S5 \\
+V8 & Không tất định ở nhiệt độ 0 và nhạy thứ tự trình bày & Đo tỷ lệ đổi kết quả trên lời nhắc giống hệt hoặc chỉ khác thứ tự; lặp lại phép đo ở nhiều lần chạy và gộp & S1, S3, S4 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+%% ====================================================================
+\section{Thực nghiệm và kết quả}\label{sec:results}
+\subsection{Thiết lập thực nghiệm}\label{sec:setup}
+Năm nghiên cứu và lần chạy lặp lại P được trình bày như một lần lặp lại nhiều địa điểm (multi-site replication) của cùng một giao thức. Giữ cố định ở mọi lần chạy: đáp án và tập bằng chứng lấy từ thực thi, điều kiện ghép cặp theo từng mục, một điều kiện tham chiếu đủ bằng chứng, chấm lại có phiên bản từ phản hồi thô đã lưu, và các kiểm soát V1--V8 khi áp dụng. Thay đổi giữa các lần chạy: bộ sinh tác vụ, lời nhắc, mô hình, phần mềm phục vụ, máy và giới hạn đầu ra. Mọi nghiên cứu dùng tác vụ xác định hành vi của mã với đáp án lấy từ thực thi: dự đoán giá trị trả về hoặc \texttt{repr} của kết quả (S1, P, S2, S4, S5), và trả lời câu hỏi về mã với đáp án tính bằng thực thi, vết gọi động hoặc đột biến (S3). Sửa lỗi và hoàn thiện mã nằm ngoài phạm vi. Các mô hình mở chạy cục bộ với lượng tử hóa 4 bit; các mô hình lớn hơn chạy qua giao diện dịch vụ, nên cấu hình lượng tử hóa và số tham số của chúng (ngoài Qwen3.6-27B) không được biết. Vì vậy, so sánh giữa các nhóm mô hình khác nhau ở nhiều yếu tố là so sánh mô tả. Riêng S4 là thang quy mô có kiểm soát: cùng họ, dữ liệu, lời nhắc, độn, máy và cấu hình giải mã. Bảng~\ref{tab:design} và~\ref{tab:design2} tóm tắt thiết kế.
+
+\begin{table*}[t]
+\caption{Thiết kế S1, P, S2, S3. $n$: số mục; GT: phân tích ghi trước.}\label{tab:design}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.535\hsize\raggedright\arraybackslash}X >{\hsize=1.101\hsize\raggedright\arraybackslash}X >{\hsize=1.069\hsize\raggedright\arraybackslash}X >{\hsize=1.069\hsize\raggedright\arraybackslash}X >{\hsize=1.226\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{S1: chuỗi phụ thuộc tổng hợp} & \textbf{P: lần chạy độc lập của S1} & \textbf{S2: mã thật toolz} & \textbf{S3: repository 26K token} \\
+\midrule
+Thành phần đo & $u$ (nhiễu, vị trí), $a=1$ & $u$ (nhiễu, vị trí, sắp xếp lại, thu gọn) & $u$ (vị trí, độ dài), $a=1$ & $a$ và $u$ (chiến lược chọn lọc, ngân sách) \\
+Dữ liệu & SemTrace-Dep: hàm đích gọi chuỗi 3 hàm; nhiễu 50\% cùng cấu trúc, 50\% tiện ích; tên ngẫu nhiên & Chuỗi 2 hàm cùng một hàm trực tiếp; cùng nguyên lý nhiễu & 304 mục sạch từ toolz, tên đổi thành \texttt{fn\_NNN}; dùng 80 mục & Repository \texttt{frostline} viết tay: 74 tệp, 278 đơn vị, $\approx$26,3K token; 64 câu, 5 mức \\
+Tác vụ & Giá trị trả về (số nguyên) & Danh sách 2 giá trị & \texttt{repr} của kết quả & Câu hỏi về mã kèm trích dẫn \\
+Biến thao tác & C0; C1 ở đầu, giữa, cuối; $\approx$3,7K token & C0; C1 ba vị trí; C2 (khối cần thiết ở cuối); C3 (bao đóng); $\approx$3,7K & Oracle; ba vị trí (k=3: cụm, rải); 4K, 16K, 32K & 13 chiến lược và ablation; 2K--16K \\
+Mô hình, máy & Qwen2.5-Coder-7B Q4\_K\_M, LM Studio, RTX A2000 4\,GB; $T=0$; suy luận từng bước; tối đa 3\,072 token ra & Cùng mô hình, Ollama, M2 Pro 16\,GB; $T=0$; suy luận từng bước; tối đa 2\,048 & DeepSeek-V4-Flash, Qwen3.6-27B (API); $T=0$; tắt suy luận & Claude Haiku 5.5, Sonnet 5.5 (CLI, tắt công cụ) \\
+Tham chiếu & C0: 48,3\% & C0: 68,0\% & Oracle: 93,8\% và 85,0\% & Oracle theo vết: 95,3\% và 96,9\% \\
+$n$ & 48 (thăm dò), 60 mục mới (xác nhận) & 50 $\times$ 6 điều kiện & 80 $\times$ 18 ô & 64 $\times$ 33 $\times$ 2 mô hình \\
+Phân tích & GT: hai so sánh vị trí & Thăm dò & Gộp: post hoc & GT (\texttt{prereg.json}, 13/11/2026) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table}[t]
+\caption{Thiết kế S4 và S5 (hai nghiên cứu bổ sung).}\label{tab:design2}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.466\hsize\raggedright\arraybackslash}X >{\hsize=1.267\hsize\raggedright\arraybackslash}X >{\hsize=1.267\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{S4: thang quy mô có kiểm soát} & \textbf{S5: lặp cục bộ, độn cố định} \\
+\midrule
+Đo & $u$ theo quy mô, vị trí (A); $a$ và $g$ với lời gọi gián tiếp (B) & $u$ theo vị trí, độ dài, họ mô hình; C2, C3 \\
+Dữ liệu & SemTrace-Dep, k=2--3, nhánh chẵn lẻ, $\approx$3,7K token nhiễu; B: bảng điều phối, callback & SemTrace-Dep k=5, độ sâu 2, đáp án 4 giá trị; 4K và 16K token \\
+Mô hình & Qwen2.5-Coder 3B, 7B, 14B (Q4) & Qwen2.5-Coder-7B, qwen3.5-9B (Q4, tắt thinking) \\
+Máy, giải mã & Ollama, M4 Pro 48\,GB; $T=0$; truy vết ngắn; tối đa 1\,024 token ra & Ollama, M2 Pro 16\,GB; $T=0$; suy luận từng bước; tối đa 2\,048 \\
+$n$ & 40 mục chung (7B: 60); 880 truy vấn & 50 mục $\times$ 6 điều kiện $\times$ 2 độ dài $\times$ 2 mô hình \\
+Phân tích & GT: H1--H4 (\texttt{prereg.json}, 16/11/2026) & Thăm dò \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{S1: SemTrace-Dep, chuỗi hàm phụ thuộc tổng hợp}
+\textbf{Dữ liệu.} Hàm đích $f$ gọi $k=3$ hàm phụ thuộc theo chuỗi $v_0=g_1(x\oplus c_0)$, $v_j=g_{j+1}(v_{j-1})\oplus c_j$, $f(x)=v_{k-1}$, trong đó $\oplus c$ là cộng hoặc trừ một hằng số ba chữ số. Mỗi hàm phụ thuộc gồm $m=2$ phép cộng hoặc trừ hằng số và một nhánh theo tính chẵn lẻ. Mọi tên là định danh ngẫu nhiên. Bể nhiễu gồm hàm tiện ích và hàm cùng cấu trúc (cùng mẫu, khác hằng số, không được gọi) với tỷ lệ bằng nhau. Đáp án lấy bằng thực thi trong môi trường cô lập và được đối chiếu bằng một bộ thông dịch dựa trên cây cú pháp.
+
+\textbf{Điều kiện và giải mã.} C0 gồm mã cần thiết ($\approx$400 token). C1($p$) gồm khoảng 58 khối hàm, 4 khối cần thiết (độ tinh khiết $\approx$6,8\%), $\approx$3,66K token thật; khối cần thiết đặt quanh $p\in\{0;0{,}5;1\}$; tập khối nhiễu và thứ tự không phụ thuộc $p$ (V1). Qwen2.5-Coder-7B-Instruct \cite{hui2024qwen25coder}, Q4\_K\_M, LM Studio trên RTX A2000; nhiệt độ 0, hạt giống 2, tối đa 3\,072 token ra, cửa sổ 8\,192; yêu cầu suy luận từng bước rồi ghi \texttt{ANSWER: <literal>}. Không phản hồi nào bị cắt.
+
+\textbf{Thiết kế hai giai đoạn.} Giai đoạn thăm dò dùng 48 mục để chọn mức khó. Giai đoạn xác nhận dùng 60 mục mới, 240 truy vấn ở C0 và C1 ba vị trí; hai so sánh vị trí (đầu so với giữa; cuối so với giữa) và Holm được ghi trong cấu hình trước khi chạy (mã băm \texttt{ce9dca47}). Bộ phân tích đầu ra được sửa sau khi chạy (V2, Mục~\ref{sec:rq4}); mọi số liệu dùng bản chấm lại.
+
+\subsubsection{P: lần chạy lặp độc lập của S1}\label{sec:Pdesign}
+P chạy trước S1 (10--11/11/2026) trên máy và phần mềm phục vụ khác, cùng họ mô hình và cùng nguyên lý sinh dữ liệu. Hàm đích gọi chuỗi hai hàm và một hàm trực tiếp, trả về danh sách hai giá trị; mỗi hàm có hai phép cộng hoặc trừ hằng số và một nhánh theo ngưỡng. C2 dồn các hàm cần thiết thành một khối ở cuối; C3 là bao đóng đồ thị gọi hàm tĩnh tính từ ngữ cảnh C1. Khác với S1, bể nhiễu của P được sinh lại cho từng vị trí, nên P \emph{vi phạm} V1; chúng tôi thay bằng việc đo thành phần bể nhiễu theo vị trí (Mục~\ref{sec:rq3}). 50 mục, 300 truy vấn, nhiệt độ 0, tối đa 2\,048 token ra. Chọn suy luận từng bước dựa trên hiệu chỉnh: trả lời trực tiếp cho 0/20, 0/10 và 0/10 ở C0, suy luận từng bước cho 8/10 và 7/10.
+
+\subsubsection{S2: mã thật của thư viện toolz}
+Mục lấy từ ví dụ trong docstring của toolz 1.0.0 và các chuỗi ghép hàm thật. Mỗi mục được kiểm tra chạy đúng, đột biến hằng số, cắt phần khởi tạo bằng lát cắt ngược tĩnh và ghi vết gọi hàm động để xác định các mảnh cần thiết. Hàm và lớp được đổi tên thành \texttt{fn\_NNN}, \texttt{Cls\_NNN} (V3). Giữ các mục mô hình không đoán được khi không có mã và giải đúng ở oracle 3/3 lần, được 304 mục; thực nghiệm dùng 80 mục (40 k=1, 40 k=3). Mảnh mã đặt ở đầu, giữa, cuối của khối độn (k=3: cụm hoặc rải); khối độn lấy từ các đơn vị khác của toolz rồi thư viện chuẩn, giống nhau ở mọi vị trí (\texttt{filler\_hash}, 0 vi phạm). Độ dài 4K, 16K, 32K và oracle. DeepSeek-V4-Flash và Qwen3.6-27B qua API tương thích OpenAI, nhiệt độ 0, tắt suy luận (định danh mô hình do API trả về: DeepSeek-V4-Flash và Qwen3.6-27B; chạy ngày 11--12/11/2026 theo dấu thời gian trong nhật ký; qua endpoint tương thích OpenAI đặt trên máy chủ riêng của một doanh nghiệp, tên đơn vị không công bố vì lý do bảo mật).
+
+\subsubsection{S3: repository 26K token và chiến lược dựng ngữ cảnh}
+\textbf{Dữ liệu và đáp án.} Repository \texttt{frostline} (điều phối bưu kiện kho lạnh) viết tay cho benchmark, gồm registry, plugin ghi đè, bus sự kiện, kế thừa ba tầng và các hàm nhiễu giống thật. Có 64 câu ở 5 mức: L1 một tệp (13), L2 nhiều tệp trực tiếp (10), L3 liên module gián tiếp (13), L4 luồng dữ liệu nhiều tầng (12), L5 phân tích tác động (16). Đáp án tính bằng thực thi cô lập; vết gọi động qua \texttt{sys.setprofile}; tác động ở L5 tính bằng đột biến trong bộ nhớ với tám kịch bản.
+
+\textbf{Chiến lược.} E1: không ngữ cảnh; E0: oracle gold viết tay; E0$'$: oracle theo vết (thêm sau khi xem dữ liệu); E2: cả repository theo thứ tự đường dẫn, cắt đầu khi hết ngân sách, và không cắt (26K); E3: 10 tệp kiến trúc cố định; E4: BM25 (Okapi) trên đơn vị mã; E4b: BM25 cùng mở rộng theo tên; E5: dựng ngữ cảnh theo đồ thị phụ thuộc (DGC). DGC dùng phân tích tĩnh: (1) định vị hạt giống từ route, chủ đề sự kiện, khóa cấu hình, tên đăng ký registry, định danh trong câu hỏi và top BM25; (2) đồ thị chương trình với lời gọi theo import, phân cấp lớp, \texttt{super()}, khởi tạo và cạnh dispatch; (3) mở rộng tốt nhất trước theo điểm $=\text{hạt giống}\times\prod\text{trọng số cạnh}\times0{,}8^{\text{độ sâu}}$; (4) xếp hạng và đóng gói theo ngân sách. Năm ablation (A1--A5) bỏ cạnh dispatch, mở rộng đồ thị, xếp hạng, chữ ký và cạnh ngược, ở 4K và 8K. DGC được đóng băng trước khi chạy và được đánh giá như một đại diện của nhóm phương pháp dựa trên đồ thị (như RepoGraph \cite{ouyang2025repograph}), không như một kỹ thuật mới.
+
+\textbf{Mô hình và chấm điểm.} Claude Haiku 5.5 và Sonnet 5.5 (định danh mô hình trong nhật ký: \texttt{claude-haiku-5-5} và \texttt{claude-sonnet-5-5}; chạy ngày 13/11/2026) qua Claude Code CLI với công cụ tắt, theo một gói thuê bao; không đặt được nhiệt độ và hạt giống, và CLI chèn khung lời nhắc riêng khoảng 480--630 token vào trước mỗi lời nhắc, mà chúng tôi coi là một yếu tố gây nhiễu. Mỗi mô hình 2\,112 lời gọi chính. Bộ chấm dựa trên luật theo kiểu đáp án. Sáu giả thuyết (H1a--H3b) đóng băng trong \texttt{prereg.json}; họ so sánh chọn lọc so với cắt được hiệu chỉnh Holm.
+
+\subsubsection{S4: thang quy mô có kiểm soát và lời gọi gián tiếp}
+\textbf{Thí nghiệm A.} Bộ sinh SemTrace-Dep (k=2 hoặc 3, nhánh chẵn lẻ, tên \texttt{fn\_xxxx}) với C0 và C1 ở ba vị trí, $\approx$3,7K token nhiễu cố định theo mục (V1: 0/60 vi phạm; tỷ số token đo/ước lượng 0,99--1,01). Ba mô hình cùng họ Qwen2.5-Coder 3B, 7B, 14B, cùng lời nhắc, cùng máy (Ollama, M4 Pro 48\,GB), nhiệt độ 0, hạt giống 42, cửa sổ 8\,192, tối đa 1\,024 token ra; lời nhắc yêu cầu truy vết ngắn mỗi lời gọi một dòng và cho phép trả \texttt{ANSWER: UNKNOWN} nếu thiếu mã. 40 mục chung cho ba mô hình, 7B thêm 20 mục.
+
+\textbf{Thí nghiệm B.} Hàm đích gọi hàm phụ thuộc gián tiếp qua bảng điều phối hoặc callback. C3call là bao đóng chỉ theo cạnh gọi, làm mất bằng chứng ở 40/40 mục ($a=0$); C3ref là bao đóng theo mọi tham chiếu, giữ đủ bằng chứng ($a=1$) và chỉ khác C0 ở thứ tự khối; C1 giữa có đủ bằng chứng và nhiều nhiễu. Bốn giả thuyết H1--H4 và quy tắc dừng được ghi trước khi chạy. 880 truy vấn, 0 lỗi, chấm lại từ phản hồi gốc bằng bộ chấm chặt (dòng \texttt{ANSWER} cuối).
+
+\subsubsection{S5: lặp cục bộ với độn cố định và họ mô hình mới}
+Bộ sinh SemTrace-Dep phiên bản 5 (k=5, độ sâu 2, đáp án danh sách 4 giá trị) dựng bể độn một lần cho mỗi mục và dùng lại ở mọi vị trí (\texttt{filler\_hash} giống nhau ở 50/50 mục cho mọi lần chạy), với tên hàm duy nhất. Điều kiện: C0, C1 ba vị trí, C2, C3. Độ dài 4K (lời nhắc thật 4,0--4,6K token) và 16K (15,7--17,4K); cửa sổ đặt theo độ dài nên không lời nhắc nào bị cắt. Hai mô hình qua Ollama trên M2 Pro 16\,GB: Qwen2.5-Coder-7B và qwen3.5-9B (tắt thinking qua API gốc; đã kiểm tra không có dòng nào chứa thinking). Nhiệt độ 0, suy luận từng bước, tối đa 2\,048 token ra; 50 mục ở hai hạt giống (20 + 30). S5 cũng chạy D1 SemTrace và toolz ở 4K với hai mô hình này; các kết quả đó gần mức sàn và chỉ dùng mô tả (Mục~\ref{sec:rq2}).
+
+%% ------------------------------------------------------------------
+\subsection{RQ1: hiệu lực đo}\label{sec:rq4}
+\textbf{Tóm tắt.} Bảng~\ref{tab:validres} liệt kê tác động quan sát được của tám kiểm soát. Bốn nguồn sai lệch đủ lớn để đổi kết luận: độn đổi theo vị trí (V1), lỗi bộ phân tích (V2), cắt cụt đầu ra (V7) và không tất định (V8). Lỗi bộ phân tích xuất hiện ở cả bốn nhóm chạy độc lập. Ngoài ra, định nghĩa đủ bằng chứng (V4) làm đổi cách đọc S3: nếu chỉ dựa vào gold viết tay, các mô hình có vẻ không dùng được bằng chứng ở các câu nhiều tầng, trong khi các điều kiện tham chiếu cho thấy chính gold này chưa đủ (Mục~\ref{sec:rq1}).
+
+\begin{table*}[t]
+\caption{Tác động quan sát được của tám kiểm soát hiệu lực đo.}\label{tab:validres}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=1.000\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & Tác động quan sát được \\
+\midrule
+V1 & S2: ba lần chạy 16K trước khi sửa cho vị trí đầu cao hơn giữa $+10{,}5$ đến $+12{,}5\pp$ (k=1); sau khi sửa, 0,0\pp{} ($n=40$). P (độn sinh lại theo vị trí) là lần chạy duy nhất có $D<0$, nhưng thành phần bể nhiễu của nó không khác nhau theo vị trí, nên nguyên nhân chưa xác định được (Mục~\ref{sec:rq2}). \\
+V2 & S1: C0 từ 16 lên 29/60 sau khi sửa bộ phân tích để nhận \texttt{ANSWER} trong dấu huyền; 13 mục thay đổi ở C0 nhưng chỉ 1 mục ở C1, tức lỗi phụ thuộc điều kiện. S5: D1 chấm sai 26/60 câu trả lời không độn của Qwen2.5-Coder-7B (dấu huyền) và 19 câu của qwen3.5 (vỏ \texttt{array(...)} hoặc \texttt{ANSWER:} lặp); toolz 1 câu. S4: chấm chặt và chấm nới trùng nhau. \\
+V3 & S2: tỷ lệ mục đoán đúng khi không có mã từ 66\% còn 5\% (25/497) sau đổi tên; S1, P, S4, S5 dùng định danh ngẫu nhiên theo cấu tạo. \\
+V4 & S3: oracle gold 79,7\% và 84,4\%; oracle theo vết 95,3\% và 96,9\%. Tỷ lệ sai ở L4--L5 là 39\% và 32\% với gold viết tay, 7,1\% với gold theo vết ($n=28$). Riêng L4: 4/12 và 5/12 so với 12/12 và 12/12. Hệ quả: gold viết tay ước lượng $a$ quá cao ở L4 và làm phần thiếu bằng chứng trông như $u$ thấp; $g$ của BM25 theo gold này cao (đến 68\%). \\
+V5 & S3: bộ chấm s2 bổ sung khôi phục đáp án từ JSON gần đúng; sau khi chấm lại, 66/66 ô trùng bảng tổng hợp của kho, tỷ lệ đổi kết quả giữa các lần lặp 2,3\% (s2) so với 5,5\% (bản trước). S5: hai lần hiệu đính bộ chấm được ghi lại cùng số liệu trước và sau. \\
+V6 & S1: mức khó chọn cho C0 là 46--48\%; hai mức khó hơn cho 0/12. S4: 3B đạt 0\% ở C0 (hiệu chỉnh thất bại, loại khỏi kết luận). S5: Qwen2.5-Coder-7B ở 16K đạt 6/0/0\% (loại khỏi phân tích gộp); qwen3.5 ở 4K gần trần (92--100\%). \\
+V7 & P: 31/300 phản hồi chạm 2\,048 token, tập trung ở ngữ cảnh dài (C2: 10; C1: 7, 6, 6). S4-7B: 28/180 phản hồi C1 chạm 1\,024 token (7/12/9 ở đầu/giữa/cuối), 0 ở C0. S5-7B ở 16K: 14/9/9 ở đầu/giữa/cuối và 15 ở C2; qwen3.5 ở 16K: 4 phản hồi, tất cả ở vị trí giữa. Bỏ 4 mục này, mức giữa thấp của qwen3.5 vẫn còn (6:0, $p=0{,}031$). \\
+V8 & S1: C0 và C3 có lời nhắc giống hệt ở 48 mục, 8 mục đổi kết quả ($\kappa=0{,}66$). S4: C0 và C3ref chỉ khác thứ tự các khối, 9/40 (7B) và 12/40 (14B) mục đổi kết quả. S3: 2,3\% (3/128) giữa ba lần lặp. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Mức độ ảnh hưởng.} V1 tạo ra một chênh lệch giả 10,5--12,5\pp{} ở S2. V2 làm C0 của S1 thấp hơn 13 mục trên 60 và tác động khác nhau theo điều kiện, nên làm sai cả hiệu số chứ không chỉ mức tuyệt đối; lỗi này xuất hiện độc lập ở cả bốn nhóm chạy, với ba kiểu định dạng khác nhau. V7 phụ thuộc điều kiện: ở các mô hình 7B, phản hồi chạm giới hạn đầu ra tăng khi có nhiễu, nên một phần mức giảm ``do nhiễu'' là mức giảm do lặp vòng đến hết ngân sách đầu ra. V8 có độ lớn đáng kể: thay đổi thứ tự trình bày của cùng một tập hàm cần thiết làm đổi 22--30\% kết quả ở S4. Trong khi đó, nhiều so sánh McNemar dựa trên 10--20 cặp bất đồng. Đây là lý do chúng tôi coi kết luận chỉ đứng vững khi lặp lại ở nhiều lần chạy (Mục~\ref{sec:rq2}). Các nguồn này làm thay đổi số liệu một cách hệ thống, nên kiểm định thống kê trên dữ liệu đã thu không phát hiện được chúng.
+
+%% ------------------------------------------------------------------
+\subsection{RQ2: chiến lược chọn ngữ cảnh và khả dụng}\label{sec:rq1}
+\textbf{Tóm tắt.} Ở cùng ngân sách, chọn lọc có xếp hạng vượt cắt đầu ngữ cảnh 33--50\pp{} (ghi trước, Holm $p<10^{-4}$). Dựng theo đồ thị phụ thuộc tăng độ bao phủ bằng chứng so với BM25 nhưng không tăng độ chính xác; xếp hạng là thành phần quyết định. Hai chiến lược đạt độ chính xác gần nhau vì những lý do khác nhau: DGC có $a$ cao hơn, BM25 có $g$ cao hơn, và hai hiệu ứng bù trừ nhau. Trên các câu mà cả hai đều đưa vào đủ gold viết tay, sử dụng là như nhau (92--100\%). Ở các câu luồng dữ liệu nhiều tầng (L4), gold viết tay chưa đủ để trả lời, nên độ chính xác thấp ở đó phản ánh thiếu bằng chứng.
+
+\textbf{Các mốc tham chiếu (S3).} Khi cả repository 26K token nằm vừa cửa sổ, cả hai mô hình gần như giải được mọi câu: 98,4\% (Haiku) và 100\% (Sonnet), trong khi không có ngữ cảnh chỉ đạt 10,9\% và 15,6\% (Bảng~\ref{tab:s3}). Hai mốc này cho thấy khó khăn ở S3 không nằm ở năng lực suy luận của mô hình mà ở việc đưa đúng mã vào khi ngân sách bị giới hạn. Đổi lại, đưa cả repository tốn khoảng năm lần token vào so với BM25 ở ngân sách 4K (26,3K so với 5,1K token; với Sonnet là 0,108 so với 0,025 USD mỗi câu theo giá niêm yết).
+
+\textbf{Chọn lọc so với cắt.} Ở mọi ngân sách, chọn lọc có xếp hạng vượt xa việc cắt đầu ngữ cảnh: BM25 và DGC hơn cắt 33--50\pp, và cả 16 so sánh đều có Holm $p<10^{-4}$ (Bảng~\ref{tab:s3c}, Phụ lục~\ref{app:tables}). Độ chính xác tăng đều theo ngân sách (Hình~\ref{fig:s3}).
+
+\textbf{DGC so với BM25.} Dựng ngữ cảnh theo đồ thị phụ thuộc đưa được nhiều bằng chứng hơn BM25 nhưng không chuyển thành độ chính xác cao hơn. Độ bao phủ bằng chứng của DGC cao hơn ở mọi ngân sách, từ $+19{,}5\pp$ ở 2K đến $+6{,}7\pp$ ở 16K, và tỷ lệ mục đủ bằng chứng là 55\% so với 39\%. Tuy vậy, hiệu số độ chính xác chỉ dao động trong khoảng $\pm9{,}4\pp$ và không phép so sánh nào có ý nghĩa ($p\ge0{,}146$, 8 phép). Lợi thế đáng chú ý duy nhất nằm ở ngân sách nhỏ nhất với câu nhiều tầng (2K, L3--L5), nơi DGC hơn BM25 $+14{,}6\pp$ với Haiku nhưng không đạt ý nghĩa sau hiệu chỉnh. Kết quả theo mức câu hỏi ở Bảng~\ref{tab:s3l}.
+
+\textbf{Thành phần của DGC.} Ablation cho thấy xếp hạng là thành phần quyết định: bỏ xếp hạng làm độ chính xác giảm 28--39\pp{} ở 4K và 8K (Bảng~\ref{tab:s3a}), trong khi bỏ cạnh dispatch, cạnh ngược hoặc chữ ký gần như không đổi ($|\Delta|\le1{,}6\pp$). Bỏ mở rộng đồ thị thậm chí làm độ chính xác tăng nhẹ ($+7{,}8$ và $+10{,}9\pp$, không có ý nghĩa) dù độ bao phủ giảm. Cấu hình hiệu quả nhỏ nhất vì vậy chỉ gồm định vị hạt giống, xếp hạng và đóng gói theo ngân sách.
+
+\textbf{Phân rã (S3).} Bảng~\ref{tab:s3d} giải thích vì sao bao phủ cao hơn không đi kèm độ chính xác cao hơn. Theo gold viết tay, DGC có $a$ cao hơn ở cả bốn ngân sách, BM25 có $g$ cao hơn (đến 68\%), và $u$ đạt 88--100\% với cả hai chiến lược. Hai chiến lược vì vậy đạt độ chính xác gần nhau vì những lý do khác nhau, và hai hiệu ứng bù trừ nhau. Để định lượng, chúng tôi tách hiệu số độ chính xác giữa hai chiến lược thành phần do $a$, do $u$ và do $g$. Gọi $\bar a$, $\bar u$, $\bar g$ là trung bình của hai chiến lược:
+\begin{equation}
+\begin{aligned}
+\Delta\mathrm{Acc}&=\Delta_a+\Delta_u+\Delta_g,\qquad \Delta_a=(a_2-a_1)(\bar u-\bar g),\\
+\Delta_u&=\bar a\,(u_2-u_1),\qquad \Delta_g=(1-\bar a)(g_2-g_1).
+\end{aligned}
+\label{eq:split}
+\end{equation}
+Cách tách này bằng trung bình, trên sáu thứ tự chuyển ba yếu tố từ chiến lược 1 sang chiến lược 2, của phần thay đổi do mỗi yếu tố gây ra (giá trị Shapley). Bảng~\ref{tab:s3dacc} cho kết quả (post hoc). Từ BM25 sang DGC, $a$ đóng góp $+9{,}5\pp$ và $g$ đóng góp $-8{,}3\pp$ với Haiku ($+7{,}6$ và $-10{,}9\pp$ với Sonnet). Từ cắt đầu ngữ cảnh sang BM25, $a$ và $g$ đóng góp gần ngang nhau: $+20{,}6$ và $+21{,}4\pp$ với Haiku, $+16{,}8$ và $+24{,}7\pp$ với Sonnet. Một phần lợi ích của chọn lọc có xếp hạng vì vậy đến từ những câu mà gold chỉ được bao phủ một phần. Phần bao phủ thêm của DGC cũng vậy: trong 51 cặp câu--ngân sách mà chỉ DGC bao phủ đủ, BM25 đã trả lời đúng 35 (Haiku) và 41 (Sonnet).
+
+Giá trị $u$ ở Bảng~\ref{tab:s3d} được tính trên các tập câu khác nhau cho mỗi chiến lược, và những câu mà một chiến lược tình cờ bao phủ đầy đủ phần lớn là câu dễ: với BM25 ở 2K, 12 trong 13 câu là câu một tệp (L1). Ba phân tích (post hoc) xử lý vấn đề này. Thứ nhất, trên tập con chung gồm các câu có đủ gold với cả BM25 lẫn DGC ở cùng ngân sách (12, 17, 25 và 36 câu ở 2K--16K), $u$ của hai chiến lược là như nhau: 94--100\% với Haiku ở cả hai chiến lược, 92--100\% với Sonnet, và 90--100\% trên 21 cặp câu--ngân sách nhiều tầng (L3--L5) của tập con này. Thứ hai, theo mức câu hỏi (Bảng~\ref{tab:s3ulevel}), $u$ giữ ở 81--100\% với L1, L2, L3 và L5; các giá trị thấp ở L4 được xét ở dưới. Thứ ba, theo gold theo vết chặt hơn, $a$ giảm còn 11--29/64 (BM25) và 21--34/64 (DGC), $u$ vẫn ở 91--100\%, và $g$ vẫn cao (30--66\% với Haiku, 40--77\% với Sonnet): nhiều câu vẫn trả lời được mà không cần mọi đơn vị được thực thi. Bỏ 20 câu không có vết ($n=44$) cho $g$ là 26--58\% và 35--71\%, nên kết luận này không phụ thuộc vào cách xử lý các câu đó. Ở mức ô, độ bao phủ trung bình tương quan chặt với độ chính xác ($r=0{,}98$ và $0{,}96$ trên 16 ô chiến lược $\times$ ngân sách, không gồm các ô tham chiếu), và yếu hơn khi chỉ xét BM25 và DGC ($r=0{,}91$ và $0{,}77$; thăm dò).
+
+\textbf{Gold viết tay đã đủ chưa? (post hoc)} Theo gold viết tay, DGC có đủ bằng chứng ở sáu cặp câu--ngân sách L4 nhưng chỉ đúng hai cặp (33\%), trông như mô hình không dùng được bằng chứng. Bảng~\ref{tab:s3l4} cho thấy không phải vậy. Khi chỉ nhận gold viết tay, không có mã gây nhiễu, các mô hình đúng 4 (Haiku) và 5 (Sonnet) trên 12 câu L4; khi thêm các đơn vị được thực thi, hoặc khi nhận cả repository, cả hai đúng 12 trên 12, dù ngữ cảnh lúc đó dài hơn 5--11 lần. Các mô hình vì vậy làm được tác vụ này, và thứ còn thiếu là gold viết tay. Sáu cặp của DGC, đều ở 16K, mỗi cặp thiếu 15--24 đơn vị được thực thi, và bốn cặp mà cả hai mô hình đều sai thuộc các câu mà cả hai cũng sai ở oracle gold. Bốn cặp này là lỗi khả dụng mà gold viết tay ghi thành lỗi sử dụng.
+
+Bảng~\ref{tab:s3cross} đặt chéo hai định nghĩa trên 44 câu có vết (352 cặp câu--ngân sách). Hai định nghĩa không khớp ở 73 cặp, trong đó 70 cặp được gold viết tay coi là đủ còn vết coi là thiếu. Ở L1--L3, sự không khớp này vô hại: Haiku đúng 59 và Sonnet đúng 63 trên 63 cặp như vậy, tức các đơn vị được thực thi mà ngữ cảnh còn thiếu phần lớn chỉ là mã chạy kèm. Ở L4, hai mô hình đúng 2 và 3 trên 7. Không định nghĩa nào đúng ở mọi mức: gold viết tay phần lớn là đủ ở L1--L3 và quá nhỏ ở L4, còn tập được thực thi quá chặt ở L1--L3.
+
+Bằng chứng một phần cũng có giá trị, điều mà $V$ nhị phân che mất. Khi cả hai định nghĩa đều coi là thiếu, 25\% (Haiku) và 36\% (Sonnet) trong 171 cặp vẫn được trả lời đúng, và độ chính xác phụ thuộc vào tỷ lệ đơn vị gold có mặt: 19\% (Haiku) và 35\% (Sonnet) khi có dưới một nửa, 46\% và 57\% khi có ít nhất một nửa nhưng chưa đủ, 95\% và 96\% khi có đủ (Bảng~\ref{tab:s3cover}). Cuối cùng, gọi gold của một câu là đạt nếu cả hai mô hình trả lời đúng từ oracle gold; 50 trong 64 câu đạt, và 8 trong 14 câu còn lại thuộc L4. Khi BM25 hoặc DGC bao phủ đủ gold, các mô hình đúng 431 trên 432 lần ở 50 câu đạt và 31 trên 52 lần ở 14 câu còn lại. Vì bộ lọc này dùng chính kết quả của các mô hình được đánh giá, đây chỉ là một kiểm tra nhất quán post hoc, không phải một định nghĩa độc lập về mức đủ.
+
+\textbf{Mức câu hỏi và độ ổn định.} Câu luồng dữ liệu nhiều tầng (L4) là điểm yếu rõ nhất của chọn lọc: ở 4K, BM25 và DGC chỉ đạt 0--17\% ở L4, trong khi cả repository đạt 100\%. Ngược lại, ở L5 ngay cả cắt đầu ngữ cảnh vẫn đạt 44--62\%, tức nhiều câu L5 trả lời được mà không cần đủ bằng chứng, nên kết luận ở mức này cần đọc thận trọng. Kết quả ổn định giữa ba lần lặp, với 2,3\% mục đổi kết quả.
+
+\begin{table*}[t]
+\caption{S3: độ chính xác (\%) theo chiến lược và ngân sách, 64 câu, một lần chạy mỗi ô. Hai hàng cuối nhóm: điều kiện không có ngân sách, kèm Wilson 95\%.}\label{tab:s3}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\input{tab_s3.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/f_s3_budget.pdf}
+\caption{S3: độ chính xác theo ngân sách token (n = 64). Dải màu là Wilson 95\%. Nét chấm gạch: oracle theo vết; nét chấm: không ngữ cảnh; hình thoi: cả repository 26K token (không cắt).}\label{fig:s3}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/f_s3_mech.pdf}
+\caption{S3: (a) ablation của DGC ở 4K (Wilson 95\%); (b) độ bao phủ bằng chứng theo ngân sách; (c) độ chính xác theo độ bao phủ ở mức ô (gồm cả ô oracle và không ngữ cảnh; hệ số tương quan không gồm các ô này xem Mục~\ref{sec:rq1}), đường đứt là $y=x$.}\label{fig:s3mech}
+\end{figure*}
+
+\begin{table}[t]
+\caption{S3: phân rã Công thức~\ref{eq:decomp} theo hai định nghĩa đủ bằng chứng. $a$: số câu đủ bằng chứng; $u$: độ chính xác (\%) khi đủ bằng chứng ($H$: Haiku, $S$: Sonnet); $g_H$: độ chính xác (\%) của Haiku khi không đủ bằng chứng theo gold theo vết. Với 20 câu không có vết thực thi, các cột gold theo vết dùng gold viết tay.}\label{tab:s3d}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\input{tab_s3d_v2.tex}
+\end{table}
+
+\begin{table}[t]
+\caption{S3: sử dụng theo mức câu hỏi, gold viết tay, gộp bốn ngân sách. $n_V$: số cặp câu--ngân sách đủ bằng chứng; $u$, $g$: độ chính xác (\%) khi đủ và khi không đủ bằng chứng ($H$: Haiku, $S$: Sonnet). L4: luồng dữ liệu nhiều tầng; theo gold theo vết, không cặp L4 nào có đủ bằng chứng, nên $u$ ở mức này phản ánh thiếu bằng chứng (Bảng~\ref{tab:s3l4}).}\label{tab:s3ulevel}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\input{tab_s3u_level.tex}
+\end{table}
+
+\begin{table}[t]
+\caption{S3: hiệu số độ chính xác giữa hai chiến lược tách thành phần do $a$, $u$ và $g$ (Công thức~\ref{eq:split}); gold viết tay, điểm phần trăm, trung bình bốn ngân sách. Ở 2K, cách cắt đầu ngữ cảnh không bao phủ đủ câu nào nên $u$ của nó không xác định và được lấy bằng $u$ của chiến lược kia. Post hoc.}\label{tab:s3dacc}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tab_s3_dacc.tex}
+\end{table}
+
+\begin{table}[t]
+\caption{S3: 12 câu luồng dữ liệu nhiều tầng (L4) ở bốn điều kiện tham chiếu (số token ngữ cảnh trung bình ước lượng; số câu đúng). ``Gold và mã được thực thi'' là oracle theo vết, có thêm phần đầu của các tệp liên quan.}\label{tab:s3l4}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tab_s3_l4.tex}
+\end{table}
+
+\begin{table}[t]
+\caption{S3: gold viết tay đối chiếu với gold theo vết trên 44 câu có vết; BM25 và DGC, bốn ngân sách. $n$: số cặp câu--ngân sách; $H$, $S$: số cặp Haiku và Sonnet trả lời đúng (\%). Post hoc.}\label{tab:s3cross}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\input{tab_s3_cross.tex}
+\end{table}
+
+\begin{table}[t]
+\caption{S3: số câu trả lời đúng (\%) theo tỷ lệ đơn vị gold viết tay có mặt đầy đủ; 64 câu, BM25 và DGC, bốn ngân sách. Post hoc.}\label{tab:s3cover}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tab_s3_cover.tex}
+\end{table}
+
+%% ------------------------------------------------------------------
+\subsection{RQ3: hồ sơ vị trí qua năm lần chạy và ba họ mô hình}\label{sec:rq2}
+\textbf{Tóm tắt.} Ở họ Qwen2.5-Coder với chuỗi hàm tổng hợp, vị trí đầu vượt vị trí cuối ở cả năm lần chạy độc lập, gồm cả bản 14B; gộp lại $E=-18{,}2\pp$ [$-24{,}1$; $-12{,}2$], $I^2=0\%$ (post hoc). Mức giữa thấp kém vững hơn: gộp năm lần chạy, $D=+9{,}3\pp$ [3,3; 15,3] với $I^2=45\%$, và kết quả phụ thuộc vào việc gộp những lần chạy nào. qwen3.5-9B không có ưu thế vị trí đầu, nhưng nó gần mức trần ở 4K, nên điều này không chứng tỏ ưu thế đó là riêng của Qwen2.5-Coder; mô hình này có mức giữa thấp ở 16K. Hai mô hình lớn trên mã thật toolz có ưu thế nhẹ ở vị trí cuối và không có mức giữa thấp đến 32K.
+
+\begin{table}[t]
+\caption{S1: độ chính xác theo điều kiện (Wilson 95\%).}\label{tab:s1}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tab_s1.tex}
+\end{table}
+
+\textbf{S1.} Vị trí đầu vượt vị trí giữa rõ rệt (13 so với 2 mục, Holm $p=0{,}015$; ghi trước), còn vị trí cuối không khác vị trí giữa (6 so với 3 mục, $p=0{,}51$) (Bảng~\ref{tab:s1} và~\ref{tab:s1c}). Riêng trong S1, ưu thế của đầu so với cuối ($E=-13{,}3\pp$) chưa có ý nghĩa ($p=0{,}10$), đúng như phân tích độ mạnh dự báo với $n=60$. Định vị bước hỏng cho thấy phần thay đổi theo vị trí nằm ở bước tổng hợp thứ hai của chuỗi: số phản hồi sai bắt đầu từ $v_1$ tăng 16 từ C0 đến vị trí giữa, còn từ $v_0$ chỉ tăng 3, và chỉ 3/240 phản hồi nhắc tên một hàm nhiễu. Nói cách khác, mô hình hiếm khi nhầm sang hàm nhiễu, mà tính sai ở bước giữa chuỗi khi ngữ cảnh có nhiễu.
+
+\textbf{P.} Lần chạy lặp cho cùng chiều $E$: đầu vượt cuối 13 so với 4 mục ($E=-18{,}0\pp$, $p=0{,}049$). Khác với S1, P không có mức giữa thấp ($D=-11{,}0\pp$): vị trí giữa thậm chí vượt vị trí cuối (15 so với 5 mục, $p=0{,}041$). Nguyên nhân chưa được xác định (Bảng~\ref{tab:p} và~\ref{tab:pc}; xem phân tích gộp dưới đây).
+
+\textbf{S4 (thang quy mô).} Tăng từ 7B lên 14B trong cùng họ không làm mất ưu thế vị trí đầu, mà còn làm nó rõ hơn: $E=-15{,}0\pp$ ở 7B (10 so với 1 mục, $p=0{,}012$) và $-27{,}5\pp$ ở 14B (12 so với 1 mục, $p=0{,}003$) (Bảng~\ref{tab:s4}). So sánh ghi trước đầu so với giữa có ý nghĩa ở cả hai mô hình (7B: 12/0; 14B: 13/3, Holm $0{,}043$), còn cuối so với giữa thì không.
+
+\textbf{S5 (độn cố định, hai họ, hai độ dài).} Qwen2.5-Coder-7B ở 4K lặp lại hồ sơ của các lần chạy trước: đầu vượt cuối (28 so với 6\%; $E=-22{,}0\pp$, $p=0{,}007$). Ở 16K, mô hình này gần mức sàn ở mọi vị trí nên không được dùng để đo hồ sơ (V6). qwen3.5-9B cho một hình ảnh khác hẳn (Bảng~\ref{tab:s5}). Ở 4K, nó không có hiệu ứng vị trí (96/92/92\%), nhưng với C0 ở mức 100\% nó gần mức trần, nên việc không có hiệu ứng có thể phản ánh mức trần. Ở 16K, vị trí giữa giảm xuống 78\% trong khi hai đầu giữ 98\% (10:0 so với mỗi đầu, $p=0{,}002$; $D=+20{,}0\pp$). Đây đúng là dạng chữ U của \cite{liu2024lost}, và nó chỉ xuất hiện khi ngữ cảnh dài ra. Trên D1 SemTrace và toolz ở 4K, cả hai mô hình gần mức sàn, nên các kết quả đó chỉ dùng để mô tả.
+
+\textbf{Phân tích gộp (post hoc).} Bảng~\ref{tab:meta} và Hình~\ref{fig:meta} gộp năm lần chạy của họ Qwen2.5-Coder có cùng giao thức cơ bản: S1, P, S4-7B, S4-14B và S5-7B-4K. Các lần chạy khác nhau về máy (RTX A2000, M2 Pro, M4 Pro), phần mềm phục vụ (LM Studio, Ollama), bộ sinh, lời nhắc và giới hạn đầu ra, nên mức đồng nhất giữa chúng là một phép thử độ vững đáng kể. Ưu thế vị trí đầu đứng vững qua phép thử này: $E$ gộp là $-18{,}2\pp$ [$-24{,}1$; $-12{,}2$] ($p<10^{-8}$), không có dấu hiệu không đồng nhất ($Q=2{,}5$, $p=0{,}64$, $I^2=0\%$), và giữ nguyên khi chỉ xét bốn lần chạy 7B ($-16{,}6\pp$ [$-23{,}0$; $-10{,}2$]). Mức giữa thấp kém vững hơn. Ước lượng gộp chính trên cả năm lần chạy là $D=+9{,}3\pp$ [3,3; 15,3] với $I^2=45\%$. P là lần chạy duy nhất có $D<0$. Bể nhiễu của P được sinh lại theo vị trí, một vi phạm hình thức đối với V1, nhưng thành phần của bể nhiễu không khác nhau theo vị trí (Mục~\ref{sec:rq3}), nên chúng tôi không quy $D$ âm của P cho V1; nguyên nhân của nó chưa xác định được. Trong các phân tích độ nhạy, bỏ P cho $+11{,}8\pp$ [7,6; 16,1] ($Q=0{,}08$), trong khi bỏ bất kỳ một trong bốn lần chạy còn lại làm khoảng tin cậy mở rộng đến mức chứa hoặc gần chứa 0 (cận dưới từ $-1{,}0$ đến $+1{,}5\pp$). Vì vậy chúng tôi coi ưu thế vị trí đầu là phát hiện đã được lặp lại, còn mức giữa thấp chỉ mang tính gợi ý.
+
+\textbf{S2 (mã thật, mô hình lớn).} Hai mô hình lớn trên mã thật cho hồ sơ gần như phẳng: không có so sánh nào trong 24 phép đạt $p<0{,}05$ (Bảng~\ref{tab:s2}). Gộp 12 ô với bootstrap theo cụm mục cho $D=+0{,}3\pp$ [$-3{,}0$; 3,5], đủ để loại trừ một mức giữa thấp lớn hơn khoảng $3{,}5\pp$. Thay vào đó có một ưu thế nhẹ nhưng nhất quán của vị trí cuối: cuối $\ge$ đầu ở 12/12 ô, $E=+6{,}0\pp$ [1,3; 10,8] (post hoc), không đổi rõ theo độ dài.
+
+\textbf{Diễn giải.} Ba hồ sơ vị trí khác nhau xuất hiện: ưu thế vị trí đầu ổn định ở họ Qwen2.5-Coder (7B và 14B); chữ U chỉ xuất hiện ở ngữ cảnh dài với qwen3.5-9B; và ưu thế nhẹ ở vị trí cuối, không có mức giữa thấp, ở hai mô hình lớn trên mã thật. Một giả thuyết tự nhiên là chiều của $E$ thay đổi theo quy mô mô hình. Trong họ Qwen2.5-Coder, dữ liệu bác bỏ giả thuyết này: mô hình 14B vẫn giữ $E<0$, thậm chí rõ hơn 7B. Dữ liệu của chúng tôi không cho phép kết luận ưu thế vị trí đầu có phải là đặc tính của họ mô hình hay không. qwen3.5-9B, mô hình nhỏ duy nhất khác được đo bằng cùng giao thức, gần mức trần ở 4K (C0 100\%) và ở cả hai đầu tại 16K (98\%), nên $E\approx0$ của nó không phân biệt được việc không có hiệu ứng primacy với hiệu ứng trần; hai mô hình lớn ở S2 khác đồng thời về họ, quy mô, mã, loại độn và chế độ trả lời (suy luận từng bước ở S1, P, S4, S5 so với tắt suy luận ở S2). Để kiểm tra cần hiệu chỉnh độ khó sao cho qwen3.5-9B đạt khoảng 60--70\% ở C0. Nếu sau khi hiệu chỉnh qwen3.5-9B cũng cho $E<0$, ưu thế vị trí đầu sẽ không phải là riêng của Qwen2.5-Coder.
+
+\begin{table}[t]
+\caption{S4 (thí nghiệm A): độ chính xác (\%) theo quy mô và vị trí. $E$: bootstrap theo mục, 95\%.}\label{tab:s4}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\input{tab_s4.tex}
+\end{table}
+
+\begin{table}[t]
+\caption{S5: độ chính xác (\%) trên SemTrace-Dep với độn cố định, 50 mục mỗi ô. C2: khối mã cần thiết liền nhau ở cuối; C3: bao đóng đồ thị gọi.}\label{tab:s5}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{tab_s5.tex}}
+\end{table}
+
+\begin{table*}[t]
+\caption{Hồ sơ vị trí của mọi lần chạy và phân tích gộp (đ.p.t.; bootstrap theo mục, 95\%). Đầu:cuối là số mục chỉ đúng ở đầu / chỉ đúng ở cuối. Gộp dùng hiệu ứng ngẫu nhiên DerSimonian--Laird trên năm lần chạy Qwen2.5-Coder (post hoc). Không gộp S5-7B-16K (mức sàn, V6).}\label{tab:meta}
+\centering\footnotesize
+\setlength{\tabcolsep}{6pt}
+\input{tab_meta.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/f_meta.pdf}
+\caption{Hồ sơ vị trí qua các lần chạy (bootstrap theo mục, 95\%). Xanh dương: họ Qwen2.5-Coder; hình thoi đen: gộp hiệu ứng ngẫu nhiên (HUN); xanh lục: qwen3.5-9B; cam: S2 (mô hình lớn, mã thật). (a) $E<0$ ở mọi lần chạy Qwen2.5-Coder, kể cả 14B. (b) $D>0$ ở bốn lần chạy có độn cố định và $D<0$ ở P; nguyên nhân của độ lệch ở P chưa xác định được.}\label{fig:meta}
+\end{figure*}
+
+\begin{table}[t]
+\caption{S2: độ chính xác (\%) theo vị trí, gộp k=1 và k=3 ($n=80$). $E$: cuối $-$ đầu (đ.p.t.); $p_E$, $p_{\text{đ-g}}$: McNemar chính xác cho cuối so với đầu và đầu so với giữa.}\label{tab:s2}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\input{tab_s2.tex}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/f_s2.pdf}
+\caption{S2 (mã thật toolz, $n=80$). (a, b) Độ chính xác theo vị trí và độ dài; đường đứt là oracle; Wilson 95\%. (c) Chỉ số vị trí gộp 12 ô (bootstrap theo cụm mục; post hoc).}\label{fig:s2}
+\end{figure*}
+
+%% ------------------------------------------------------------------
+\subsection{RQ4: khối lượng nhiễu, độ dài, quy mô; thu gọn và sắp xếp lại}\label{sec:rq3}\label{sec:P}
+\textbf{Tóm tắt.} Ở 7B, khoảng 3,7K token nhiễu cùng cấu trúc làm giảm độ chính xác 26--53\pp{} ở bốn lần chạy. Trong cùng thiết lập, 14B giữ lại nhiều hơn 7B rõ rệt ($+42{,}5\pp$, GT). Với qwen3.5-9B, tăng độ dài từ 4K lên 16K làm xuất hiện mức giữa thấp. Thu gọn về bao đóng phụ thuộc đưa 7B về gần mức không nhiễu (trên mã tổng hợp, nơi bao đóng trùng tập cần thiết: một cận trên); chuyển khối cần thiết ra cuối thì không. Hai mô hình lớn trên mã thật giữ lại 81--92\% đến 32K.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/f_p.pdf}
+\caption{Mô hình 7B: S1 (giai đoạn xác nhận, $n=60$) và P ($n=50$). (a) Độ chính xác theo điều kiện; C2 và C3 chỉ có ở P. (b) Tỷ lệ giữ lại $R$ so với C0 (29 mục ở S1, 34 mục ở P). Wilson 95\%.}\label{fig:p}
+\end{figure*}
+
+\textbf{Khối lượng nhiễu ở 7B.} Khoảng 3,7K token mã nhiễu cùng cấu trúc làm mô hình 7B mất một phần lớn năng lực ở cả bốn lần chạy: mức giảm trung bình so với C0 là $32{,}2\pp$ ở S1, $43{,}3\pp$ ở P, $26{,}7\pp$ ở S4 (H1, ghi trước) và $52{,}7\pp$ ở S5 với 4K (Bảng~\ref{tab:s1}, Hình~\ref{fig:p}). Chiều giảm nhất quán, còn độ lớn khác nhau chủ yếu do độ chính xác ở C0 khác nhau (35--68\%). Nguyên nhân chính của khác biệt ở C0 là lời nhắc: S4 yêu cầu truy vết ngắn (trung vị khoảng 244 token ra) trong khi P cho suy luận dài hơn (khoảng 800 token).
+
+\textbf{Thang quy mô có kiểm soát (S4, GT).} Mô hình lớn hơn chịu nhiễu tốt hơn hẳn: trên 40 mục chung, độ chính xác trung bình khi có nhiễu của 14B cao hơn 7B $42{,}5\pp$ [30,8; 54,2] (H2). Tỷ lệ giữ lại cho cùng kết luận: 14B giữ lại 46--75\% số mục đã giải được ở C0, còn 7B chỉ giữ 0--38\%. Phân tích thăm dò cho thấy mô hình lớn hơn không tránh được điểm gãy mà chỉ đẩy nó về sau. Khi có nhiễu, 7B vẫn tính đúng đối số đầu ở 82\% câu nhưng chỉ 12\% tính đúng hàm phụ đầu (60\% khi không nhiễu), còn 14B giữ 80--90\% ở hàm phụ đầu và gãy ở bước cuối, phù hợp với định vị bước hỏng của S1. Mô hình 3B đạt 0\% ở mọi điều kiện, kể cả C0, nên không được dùng làm bằng chứng về quy mô (V6).
+
+\textbf{Độ dài (S5, S2).} Tác động của độ dài phụ thuộc mô hình. Với qwen3.5-9B, từ 4K lên 16K chỉ vị trí giữa bị ảnh hưởng (10 mục tệ đi, 3 mục tốt lên; $p=0{,}09$), còn hai đầu ở mức 92--98\% (đầu từ 96 lên 98\%, cuối từ 92 lên 98\%). Với Qwen2.5-Coder-7B, độ chính xác có nhiễu giảm từ 28/6/6\% xuống 6/0/0\% trong khi C0 vẫn giữ 66--70\%, tức mô hình vẫn giải được bài khi không có nhiễu nhưng không chịu được ngữ cảnh dài có nhiễu. Hai mô hình lớn ở S2 không suy giảm rõ trong khoảng 4--32K: $R$ gộp ba vị trí là 87,1/87,6/87,6\% (DeepSeek) và 90,2/89,7/86,3\% (Qwen3.6-27B) ở 4K/16K/32K.
+
+\textbf{Tỷ lệ giữ lại và tỷ số độ chính xác.} Tỷ số $\mathrm{Acc}(c)/\mathrm{Acc}(\mathrm{C0})$ thường cao hơn $R$, vì một số mục sai ở C0 lại đúng ở điều kiện có nhiễu. Chênh lệch này có thể lớn: ở P, tỷ số của C3 là 108,8\%, tức ``vượt'' cả mức tham chiếu, trong khi $R=91\%$. Đây là lý do bài dùng $R$ làm chỉ số chính. Ở S3, $R=100\%$ khi cả repository nằm trong ngữ cảnh (61/61, 62/62), và giảm còn 59--71\% ở 4K, 79--87\% ở 16K với BM25 và DGC.
+
+\textbf{Thu gọn ngữ cảnh (C3).} Loại bỏ nhiễu đưa mô hình 7B về gần mức không nhiễu. Ở P, C3 đạt 74,0\%, ngang C0 (68,0\%; $p=0{,}51$) và cao hơn hẳn C1 giữa (24 so với 3 mục, $p<10^{-4}$), trong khi token vào giảm từ 3\,714 xuống 351. Ở S5, C3 đạt 62\% với 7B so với 66--70\% ở C0, và 98\% với qwen3.5. Vì trên mã tổng hợp bao đóng khớp đúng tập hàm cần thiết (Mục~\ref{sec:conds}), kết quả này cho thấy giá trị của việc loại bỏ nhiễu, chứ không chứng minh một kỹ thuật phân tích tĩnh cụ thể hoạt động tốt trên mã thật; trên mã có lời gọi gián tiếp, bao đóng theo cạnh gọi làm mất bằng chứng ở 40/40 mục (S4-B).
+
+\textbf{Sắp xếp lại (C2).} Dồn các hàm cần thiết thành một khối ở cuối không giúp mô hình 7B: 26,0\% ở P (không khác C1 giữa, 8 so với 11 mục, $p=0{,}65$) và 0\% ở S5 ở cả hai độ dài, với 15/50 phản hồi chạm giới hạn đầu ra. Ngược lại, với qwen3.5-9B ở 16K, C2 đạt 98\%, khôi phục hoàn toàn mức giảm ở vị trí giữa (78\%). Hiệu quả của sắp xếp lại vì vậy phụ thuộc hồ sơ vị trí của mô hình: nó có ích khi mô hình có mức giữa thấp kiểu chữ U, và vô ích khi mô hình bị nhiễu làm hỏng ở mọi vị trí.
+
+\textbf{Độ vững của P.} Bể nhiễu của P được sinh lại theo vị trí, nhưng số hàm nhiễu trung bình (67,9; 67,0; 67,8), số hàm cùng cấu trúc (33,4; 34,0; 33,3) và độ dài ước lượng (2\,056; 2\,054; 2\,053 token) không khác theo vị trí; tương quan giữa số hàm cùng cấu trúc và đúng/sai là $0{,}03$. Loại một ngữ cảnh có hai hàm trùng tên cho cùng kết quả ($E=-18{,}4\pp$). Vi phạm V1 ở P vì vậy chỉ mang tính hình thức: thành phần bể nhiễu không thay đổi theo vị trí, và độ lệch của $D$ ở P so với bốn lần chạy có độn cố định vẫn chưa được giải thích; khác biệt về bộ sinh, dạng đáp án, hoặc yếu tố ngẫu nhiên đều có thể là nguyên nhân.
+
+%% ------------------------------------------------------------------
+\subsection{RQ5: hành vi khi thiếu bằng chứng}\label{sec:rq5}
+\textbf{Tóm tắt.} Khi các hàm phụ thuộc bị thiếu theo cấu tạo ($a=0$), mô hình 14B phần lớn từ chối, còn mô hình 7B phần lớn đoán sai.
+
+Khi bao đóng chỉ theo cạnh gọi làm mất hàm phụ thuộc gọi qua bảng điều phối hoặc callback (C3call, $a=0$), cả hai mô hình đều không trả lời đúng mục nào, điều được kỳ vọng theo cấu tạo (H4; Bảng~\ref{tab:s4b}). Thông tin mới nằm ở cách mô hình phản ứng. Mô hình 14B từ chối ở 24/40 mục và chỉ đoán sai ở 12/40 (4/40 không có câu trả lời đọc được); mô hình 7B từ chối ở 5/40 nhưng đoán sai ở 23/40, và 12 mục còn lại không có câu trả lời đọc được (6 mục chạm giới hạn đầu ra 1.024 token). Như vậy mô hình 14B từ chối đủ thường để một hệ thống có thể dựa vào tín hiệu từ chối mà truy xuất thêm, còn mô hình 7B thì không. Đối chiếu với phân tích ngữ cảnh đủ cho RAG cho thấy điều đáng chú ý: Joren và cộng sự \cite{joren2025sufficient} thấy các mô hình lớn hơn thường trả lời sai thay vì từ chối khi ngữ cảnh không đủ, trong khi ở đây, trong cùng một họ trên mã, mô hình lớn hơn lại từ chối thường hơn. Việc độ chính xác bằng 0\% ở C3call là đúng theo cấu tạo (H4); tỷ lệ từ chối mới là kết quả mang thông tin.
+
+\textbf{Từ chối có đủ để kích hoạt truy xuất thêm không? (post hoc).} Chúng tôi mô phỏng định tuyến kiểu Self-Route \cite{li2024ragorlc} trên nhật ký sẵn có của thí nghiệm~B, không gọi mô hình mới: mô hình trả lời với C3call, và chỉ khi mô hình từ chối thì lấy câu trả lời của nó với C3ref, như một bộ định tuyến sẽ làm sau khi truy xuất thêm. Với 14B, định tuyến trả lời đúng 15/40 mục, so với 23/40 khi luôn cấp C3ref và 0/40 khi chỉ có C3call: 24 mục được chuyển, nhưng 16 mục mô hình không từ chối (12 mục đoán sai, 4 mục không có câu trả lời đọc được) thì không, nên định tuyến mất 8 mục (kiểm định McNemar chính xác, $p=0{,}008$). Với 7B, định tuyến chỉ đạt 1/40 so với 10/40, vì chỉ 5 mục được chuyển. Như vậy tín hiệu từ chối của 14B có ích nhưng không đủ để dùng một mình, còn của 7B gần như vô dụng. Đây là mô phỏng, không phải bộ định tuyến chạy thật: câu trả lời của cả hai bước lấy từ cùng một lần chạy ở nhiệt độ 0, trên 40 mục tổng hợp có lời gọi gián tiếp, mỗi ô chạy một lần; kết quả không nói gì về chi phí, vì ở đây ngữ cảnh thiếu chỉ ngắn hơn ngữ cảnh đủ rất ít (308 so với 416 token).
+
+\begin{table}[t]
+\caption{S4 (thí nghiệm B, lời gọi gián tiếp): độ chính xác (\%) theo điều kiện bao đóng, và phân loại phản hồi ở C3call ($a=0$). C3ref: bao đóng theo mọi tham chiếu ($a=1$); C3call: bao đóng chỉ theo cạnh gọi.}\label{tab:s4b}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{tab_s4b.tex}}
+\end{table}
+
+%% ------------------------------------------------------------------
+\subsection{Tổng hợp trạng thái các giả thuyết}
+Bảng~\ref{tab:hyp} liệt kê trạng thái của từng giả thuyết, gồm cả những giả thuyết không đạt hoặc bị bác bỏ.
+
+
+\begin{table*}[t]
+\caption{Trạng thái các giả thuyết. Nhãn: GT = ghi trước; TD = thăm dò; PH = post hoc. Số liệu S3 tính lại từ nhật ký thô bằng bộ chấm s2; giá trị Holm của S3 lấy theo báo cáo của kho S3.}\label{tab:hyp}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.904\hsize\raggedright\arraybackslash}X >{\hsize=1.356\hsize\raggedright\arraybackslash}X >{\hsize=0.740\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+ & Giả thuyết (tiêu chí) & Kết quả & Trạng thái \\
+\midrule
+S1-H1 (GT) & Đầu so với giữa khác nhau & 13 so với 2 mục; $p=0{,}0074$; Holm $0{,}015$ & Ủng hộ \\
+S1-H2 (GT) & Cuối so với giữa khác nhau & 6 so với 3 mục; $p=0{,}51$ & Không ủng hộ ở $n=60$ \\
+S4-H1 (GT) & Nhiễu giảm độ chính xác ở mỗi mô hình & 7B $-26{,}7\pp$ [15,6; 38,3]; 14B $-17{,}5\pp$ [1,7; 33,3]; 3B ở mức 0 & Ủng hộ (7B, 14B) \\
+S4-H2 (GT) & Giữ lại tăng theo quy mô (14B $-$ 7B) & $+42{,}5\pp$ [30,8; 54,2] & Ủng hộ \\
+S4-H3 (GT) & Đầu so với giữa; cuối so với giữa (Holm) & Đầu $>$ giữa: 7B 12/0, 14B 13/3 (Holm $0{,}043$); cuối so với giữa: không có ý nghĩa & Ủng hộ phần đầu $>$ giữa \\
+S4-H4 (GT) & C3ref $>$ C3call với lời gọi gián tiếp & 7B 10/0 ($p=0{,}002$); 14B 23/0 ($p<10^{-4}$) & Ủng hộ (đúng theo cấu tạo; xem Mục~\ref{sec:rq5}) \\
+S4-định tuyến (PH) & Chỉ riêng tín hiệu từ chối đủ để kích hoạt truy xuất (định tuyến theo từ chối $\approx$ luôn C3ref) & 14B 15/40 so với 23/40 (McNemar $p=0{,}008$); 7B 1/40 so với 10/40 & Không ủng hộ (mô phỏng trên nhật ký sẵn có) \\
+P-1, P-2 (TD) & Đầu $\ne$ cuối; C3 khôi phục về mức C0 & 13 so với 4 ($p=0{,}049$); C3 74,0\% so với C0 68,0\% ($p=0{,}51$) & Ủng hộ (C3 là cận trên: bao đóng trùng tập cần thiết) \\
+P-3 (TD) & Sắp xếp lại (C2) khôi phục độ chính xác ở 7B & P: 26,0\% ($p=0{,}65$ so với C1 giữa); S5: 0\% ở 4K và 16K & Không ủng hộ (lặp lại) \\
+Gộp-E (PH) & $E<0$ ở họ Qwen2.5-Coder & $-18{,}2\pp$ [$-24{,}1$; $-12{,}2$], 5 lần chạy, $I^2=0\%$ & Ủng hộ, lặp lại \\
+Gộp-D (PH) & $D>0$ ở họ Qwen2.5-Coder & $+9{,}3\pp$ [3,3; 15,3], $I^2=45\%$ (chính); bỏ P: $+11{,}8\pp$; bỏ bất kỳ một lần chạy khác: cận dưới $-1{,}0$ đến $+1{,}5\pp$ & Gợi ý; không vững khi bỏ một lần chạy \\
+Quy mô--chiều $E$ (PH) & Dấu $E$ đổi theo quy mô mô hình & 14B cùng họ: $E=-27{,}5\pp$; qwen3.5-9B: $E\approx 0$ nhưng gần mức trần & Bác bỏ trong Qwen2.5-Coder; việc quy cho họ mô hình chưa được kiểm tra \\
+S5 (TD) & Mức giữa thấp tăng theo độ dài (qwen3.5) & 4K: $D=+2{,}0\pp$; 16K: $D=+20{,}0\pp$; giữa 4K$\to$16K 10:3 ($p=0{,}09$) & Ủng hộ về chiều; chưa đủ ý nghĩa \\
+S2 (PH) & Mức giữa thấp; ưu thế vị trí cuối & $D=+0{,}3\pp$ [$-3{,}0$; 3,5]; $E=+6{,}0\pp$ [1,3; 10,8] & Không có mức giữa thấp; có ưu thế cuối \\
+S3-H1a (GT) & DGC $-$ BM25 $\ge 10\pp$ ở 2K, L3--L5 & Haiku $+14{,}6\pp$ [2,4; 26,8], $p=0{,}070$, Holm $0{,}20$; Sonnet $-2{,}4\pp$ & Không đạt sau hiệu chỉnh \\
+S3-H1b (GT) & Khoảng cách DGC so với cả repo cắt ở 2K lớn hơn so với cả repo không cắt ở 16K & $\Delta=65{,}6\pp$ [53,1; 79,7] (Haiku); $57{,}8\pp$ [45,3; 70,3] (Sonnet) & Ủng hộ \\
+S3-H2a (GT) & DGC và BM25 tương đương ($\pm5\pp$) khi đủ bằng chứng & 93,6\% so với 96,0\% (Haiku); 94,3\% so với 99,0\% (Sonnet) & Không đạt tương đương \\
+S3-H2b (GT) & Oracle gold sai $\ge15\%$ ở L4--L5 & 39\% và 32\% (gold viết tay); 7,1\% (gold theo vết, PH) & Ủng hộ đúng như phát biểu; lỗi do gold thiếu, không phải do không dùng được bằng chứng \\
+S3-H3a (GT) & Bỏ dispatch giảm $\ge 10\pp$ ở câu gián tiếp & $0{,}0\pp$ (Haiku); $-2{,}5\pp$ (Sonnet) & Không ủng hộ \\
+S3-H3b (GT) & BM25 nhầm hàm giống thật nhiều hơn DGC & 2K+4K: Haiku 3 so với 0, Holm 1,0 & Không kết luận \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+%% ====================================================================
+\section{Thảo luận}\label{sec:discussion}
+\subsection{Ý nghĩa của các kết quả}
+\textbf{Hai nút thắt khác nhau theo bối cảnh.} Lăng kính khả dụng và sử dụng cho thấy các nghiên cứu trong bài không mâu thuẫn nhau mà đo hai nút thắt khác nhau. Với các mô hình lớn ở cấp repository (S3), nút thắt chủ yếu nằm ở khả dụng: trên các câu mà cả hai chiến lược đều đưa vào đủ gold, hai mô hình Claude trả lời đúng 92--100\% với chiến lược nào cũng vậy, và 177 trong 190 lần trả lời sai của Haiku cùng 141 trong 150 lần của Sonnet với BM25 và DGC xảy ra khi gold viết tay chưa được bao phủ đủ. Điều quyết định vì vậy là đưa đúng mã vào, và trong đó xếp hạng quan trọng hơn mọi thành phần khác của bộ dựng ngữ cảnh. Các câu luồng dữ liệu nhiều tầng không phải là ngoại lệ khi đã kiểm tra gold: các mô hình trả lời đúng tất cả khi có mã được thực thi. Với các mô hình nhỏ (S1, P, S4, S5), nút thắt nằm ở sử dụng: mã cần thiết luôn có mặt, nhưng khoảng 3,7K token nhiễu cùng cấu trúc đủ làm mô hình 7B mất phần lớn năng lực, và trong các can thiệp đã thử, chỉ việc loại bỏ nhiễu mới khôi phục được. Cần lưu ý rằng hai bối cảnh này khác nhau đồng thời ở nhiều yếu tố: quy mô và họ mô hình, cách thao tác ngữ cảnh (chọn lọc theo ngân sách ở S3, chèn nhiễu có kiểm soát ở các nghiên cứu còn lại) và loại mã (repository thật so với chuỗi hàm tổng hợp). Chưa có mô hình nào được đo qua cả hai loại thao tác, nên bài báo chưa tách được phần do quy mô mô hình khỏi phần do thiết kế thí nghiệm; ``hai nút thắt'' vì vậy nên được hiểu là mô tả hai bối cảnh đã đo, không phải một quy luật theo quy mô. Khi bằng chứng vắng mặt, hành vi của mô hình lại tách thành từ chối hoặc đoán sai, và hai mô hình cùng họ khác nhau rõ ở điểm này. Hệ quả thực hành là một chẩn đoán trước khi can thiệp: nếu $a<1$ thì cần cải thiện chọn lọc, hoặc dùng tín hiệu từ chối để truy xuất thêm khi mô hình biết từ chối; nếu $a=1$ mà $u$ thấp thì cần giảm nhiễu, vì thêm hay sắp xếp lại ngữ cảnh không giải quyết được vấn đề.
+
+\textbf{Khối lượng ngữ cảnh và chất lượng ngữ cảnh.} Dữ liệu không ủng hộ phát biểu chung rằng ngữ cảnh lớn hơn làm giảm độ chính xác. Tác động của cùng một lượng mã kèm theo trải từ rất lớn ở mô hình 7B, vừa phải ở 14B, chỉ cục bộ ở vị trí giữa với qwen3.5-9B tại 16K, đến không đáng kể ở hai mô hình lớn trên mã thật; với hai mô hình Claude, đưa cả repository 26K token còn cho kết quả tốt nhất. Kết luận phù hợp với dữ liệu gồm hai vế: khi ngân sách nhỏ hơn lượng mã liên quan, chất lượng chọn lọc quyết định; khi toàn bộ mã vừa cửa sổ và mô hình đủ mạnh, đưa đủ mã không làm giảm độ chính xác trong phạm vi đã đo mà chỉ làm tăng chi phí. Điều gây hại không phải là độ dài tự thân, mà là nhiễu có cấu trúc giống mã cần thiết kết hợp với một mô hình chưa đủ mạnh để bỏ qua nó.
+
+\textbf{Ưu thế vị trí đầu của Qwen2.5-Coder là kết quả được lặp lại nhiều nhất.} Ưu thế này lặp lại ở năm lần chạy Qwen2.5-Coder trên ba máy, hai phần mềm phục vụ và ba bộ sinh, không có dấu hiệu không đồng nhất, và không đổi chiều khi tăng lên 14B. qwen3.5-9B không có ưu thế này, nhưng nó gần mức trần, nên chúng tôi chưa thể nói ưu thế đó có phải là riêng của họ mô hình hay không. Định vị bước hỏng gợi ý một cơ chế: nhiễu hiếm khi khiến mô hình nhầm sang hàm khác, mà làm nó tính sai ở bước tổng hợp giữa chuỗi, và mô hình lớn hơn chỉ đẩy điểm gãy về sau chứ không loại bỏ nó. Nói cách khác, vị trí của bằng chứng ảnh hưởng đến khả năng mô hình duy trì các giá trị trung gian qua nhiều bước, chứ không chỉ khả năng tìm thấy bằng chứng; điều này phù hợp với phân biệt giữa hồi tưởng từ vựng và hồi tưởng ngữ nghĩa của Štorek và cộng sự \cite{storek2026}. Một hệ thống dựng ngữ cảnh vì vậy không nên giả định một hồ sơ vị trí chung cho mọi mô hình, mà nên đo $E$ và $D$ cho mô hình mình dùng; giao thức ở Mục~\ref{sec:framework} làm được việc này với khoảng 50 mục và 200--300 lời gọi.
+
+\subsection{Hàm ý cho việc đánh giá LLM trên mã nguồn}
+Ngoài các phát hiện về mô hình, kinh nghiệm thực hiện năm nghiên cứu cho ba bài học về cách đo. Bài học thứ nhất là một con số độ chính xác không đủ để so sánh các chiến lược dựng ngữ cảnh: ở S3, DGC và BM25 có độ chính xác gần như bằng nhau nhưng vì những lý do khác nhau, và chỉ khi tách $a$, $u$, $g$ mới thấy được điều đó. Benchmark về ngữ cảnh mã vì vậy nên công bố kèm tập mã cần thiết của từng mục để người dùng tính được độ bao phủ, và nên cho biết một mô hình mạnh có trả lời được chỉ từ tập đó hay không; thiếu bước kiểm tra này, gold không đủ sẽ biến phần thiếu bằng chứng thành vẻ ngoài không dùng được bằng chứng, như đã xảy ra với các câu L4 của chúng tôi. Bài học thứ hai là các chi tiết kỹ thuật tưởng nhỏ có thể quyết định kết luận: bể nhiễu thay đổi theo vị trí đủ để tạo ra một chênh lệch vị trí giả 10--12 điểm (S2), và lỗi bộ phân tích đầu ra xuất hiện độc lập ở cả bốn nhóm chạy với ba kiểu định dạng khác nhau. Những sai lệch này mang tính hệ thống, nên kiểm định thống kê trên dữ liệu đã thu không phát hiện được; chúng chỉ lộ ra khi có kiểm soát được thiết kế trước. Bài học thứ ba là một lần chạy với 40--60 mục không đủ để kết luận về các hiệu ứng cỡ 15--20 điểm phần trăm, trong khi lặp lại độc lập và gộp có thể cho kết luận vững chắc với chi phí thấp. Ba bài học này áp dụng được cho các nghiên cứu về ngữ cảnh nói chung, không riêng cho mã nguồn.
+
+\subsection{Đối chiếu với các cách tiếp cận và kết quả tiên tiến}\label{sec:sota}
+Bảng~\ref{tab:sota} đặt từng kết quả chính cạnh kết quả đã công bố của các nghiên cứu tiên tiến. Đây là đối chiếu gián tiếp: các nghiên cứu khác nhau về mô hình, tác vụ, độ dài và cách chấm, nên chúng tôi so chiều và dạng của hiệu ứng chứ không so trực tiếp con số.
+
+\begin{table*}[t]
+\caption{Đối chiếu với kết quả đã công bố của các nghiên cứu tiên tiến. NQ: nhất quán; KB: khác biệt; BS: bổ sung (kết quả của chúng tôi thêm điều kiện mà công trình gốc chưa xét).}\label{tab:sota}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.619\hsize\raggedright\arraybackslash}X >{\hsize=1.167\hsize\raggedright\arraybackslash}X >{\hsize=1.286\hsize\raggedright\arraybackslash}X >{\hsize=0.929\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Công trình & Kết quả công bố & Kết quả tương ứng của chúng tôi & Đánh giá \\
+\midrule
+Lost in the Middle \cite{liu2024lost} & Chữ U trên hỏi đáp nhiều tài liệu; GPT-3.5-Turbo khi thông tin ở giữa còn kém hơn không có tài liệu & Chữ U chỉ ở qwen3.5-9B tại 16K ($D=+20\pp$); họ Qwen2.5-Coder ưu tiên vị trí đầu ($E=-18{,}2\pp$); S2: không có mức giữa thấp đến 32K & KB một phần: chữ U không phổ quát, phụ thuộc mô hình và độ dài \\
+Štorek và cs. \cite{storek2026} & Hồi tưởng ngữ nghĩa giảm khi mã ở giữa; mức giảm trung vị 92,7\% (SemTrace) và 53,4\% (CRUXEval); 10 mô hình & S1/S4 7B: $R$ ở giữa 0--7\%; qwen3.5-9B: 78\% (16K); hai mô hình lớn trên toolz: $R$ 81--92\%, không có mức giữa thấp & NQ ở mô hình nhỏ và mã tổng hợp; KB ở mô hình lớn trên mã thật, phù hợp nhận định của họ rằng tác vụ trên mã thật kém nhạy với hồi tưởng ngữ nghĩa \\
+Serial position effects \cite{guo2024serial} & Hiệu ứng vị trí tuần tự ở nhiều LLM; primacy chiếm ưu thế ở phân loại & Primacy ổn định ở Qwen2.5-Coder (5 lần chạy, $I^2=0\%$), kể cả 14B & NQ; BS: primacy ở tác vụ truy vết mã và không giảm theo quy mô trong cùng họ \\
+Same Task, More Tokens \cite{levy2024same} & Suy luận giảm rõ từ khoảng 3\,000 token độn không liên quan & 7B giảm 26--53\pp{} ở $\approx$3,7K token (4 lần chạy); 14B giảm 17,5\pp; qwen3.5-9B không giảm ở 4K & NQ ở mô hình nhỏ; BS: mức giảm phụ thuộc mạnh vào quy mô và thế hệ mô hình \\
+GSM-IC \cite{shi2023distracted} & Nhiễu gần nghĩa gây hại nhiều hơn nhiễu tổng quát & Nhiễu cùng cấu trúc (S1, P, S4, S5) gây giảm lớn; độn là mã khác (S2) gây giảm nhỏ ($R$ 81--92\%); chỉ 3/240 phản hồi của S1 nhắc tên hàm nhiễu & NQ về chiều (so sánh chéo có yếu tố gây nhiễu); BS: lỗi nằm ở bước tổng hợp, không ở việc nhầm hàm \\
+RULER \cite{hsieh2024ruler}; NoLiMa \cite{modarressi2025nolima}; LongCodeU \cite{li2025longcodeu} & Độ dài hiệu dụng ngắn hơn nhiều so với công bố; NoLiMa: 11/13 mô hình dưới 50\% mức ngắn ở 32K; LongCodeU: giảm mạnh trên 32K & qwen3.5-9B giảm ở giữa từ 4K lên 16K; 7B gần sàn ở 16K; hai mô hình lớn không giảm đến 32K trên toolz & NQ: độ dài hiệu dụng phụ thuộc mô hình; phạm vi của chúng tôi ($\le$32K) chưa tới vùng giảm mạnh mà LongCodeU, LongCodeBench báo cáo \\
+Found in the Middle \cite{hsieh2024found} & Hiệu chỉnh thiên kiến chú ý theo vị trí tăng đến 15\pp{} trên RAG & Sắp xếp lại (C2) khôi phục qwen3.5-9B từ 78\% lên 98\%, nhưng không giúp 7B (0--26\%) & BS: can thiệp theo vị trí chỉ hiệu quả khi lỗi là mức giữa thấp, không khi mô hình bị nhiễu làm hỏng ở mọi vị trí \\
+Sufficient context \cite{joren2025sufficient} & Mô hình lớn trả lời tốt khi ngữ cảnh đủ nhưng thường trả lời sai thay vì từ chối khi ngữ cảnh không đủ; mô hình nhỏ sinh ảo giác hoặc từ chối ngay cả khi ngữ cảnh đủ & S3: $u$ 92--100\% trên tập con chung đủ bằng chứng (hai mô hình thương mại); S4-B ($a=0$): 14B từ chối ở 24/40, 7B đoán sai ở 23/40 & NQ ở mô hình lớn khi đủ bằng chứng; KB về từ chối: trong cùng một họ trên mã, mô hình lớn hơn từ chối nhiều hơn; BS: mức đủ lấy từ vết thực thi, $a$ thiết lập theo cấu tạo (S4) \\
+Retrieval meets LC \cite{xu2024retrieval}; RAG hay LC, Self-Route \cite{li2024ragorlc} & Ngữ cảnh dài vượt RAG khi đủ tài nguyên; RAG 4K ngang LC 16K; Self-Route giảm chi phí 39--65\% & S3: cả repo 26K đạt 98--100\%, cao hơn mọi chiến lược chọn lọc $\le$16K (tối đa 88\%), chi phí gấp $\approx$4 lần BM25 ở 4K & NQ; BS: 14B từ chối 60\% khi thiếu bằng chứng, tức tín hiệu định tuyến kiểu Self-Route có ở mô hình mở 14B nhưng không ở 7B; mô phỏng định tuyến lấy lại 15 trên 23 mục, nên tín hiệu này chưa đủ khi dùng một mình \\
+SWE-bench \cite{jimenez2024swebench}; CodeRAG-Bench \cite{wang2025coderagbench} & Claude 2: oracle 4,8\%, BM25 1,96\%; bộ truy xuất khó lấy ngữ cảnh hữu ích & S3: BM25 ở 4K đạt 56--70\% so với oracle theo vết 95--97\%; BM25 ở 2K đủ bằng chứng chỉ ở 13/64 câu & NQ: khoảng cách lớn giữa truy xuất từ vựng và oracle; BS: 177/190 (Haiku) và 141/150 (Sonnet) lần trả lời sai với BM25 và DGC xảy ra khi chưa đủ gold \\
+RepoGraph \cite{ouyang2025repograph} & Đồ thị cấp repository tăng tỷ lệ giải quyết SWE-bench Lite trung bình 32,8\% tương đối & DGC (dựa trên đồ thị) tăng bao phủ $+6{,}7$ đến $+19{,}5\pp$ so với BM25 nhưng không tăng độ chính xác; bỏ mở rộng đồ thị không làm giảm & KB một phần: lợi ích của đồ thị trong thiết lập của chúng tôi dừng ở khả dụng; $n=64$, một repository, không cùng tác vụ \\
+LongCodeZip \cite{shi2025longcodezip} & Nén ngữ cảnh mã đến 5,6 lần mà không giảm chất lượng & C3: giảm token khoảng 10 lần và tăng độ chính xác 7B từ 32\% lên 74\% (P) & NQ về chiều; C3 trên mã tổng hợp là bao đóng chính xác nên là cận trên \\
+CRUXEval \cite{gu2024cruxeval} & Dự đoán đầu ra: GPT-4 có suy luận từng bước 81\%, Code Llama 34B 46\%; suy luận từng bước giúp nhiều & C0 của Qwen2.5-Coder-7B: 35--70\%; trả lời trực tiếp: 0/40 ở P; 14B: 62,5--70\% & NQ: cùng dải độ khó; suy luận từng bước là điều kiện cần cho mô hình 7B \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Những điểm nhất quán.} Ba kết quả của chúng tôi khớp với các nghiên cứu tiên tiến. Trước hết, mô hình nhỏ suy giảm năng lực suy luận ở độ dài rất ngắn so với cửa sổ ngữ cảnh \cite{levy2024same,hsieh2024ruler}: khoảng 3,7K token nhiễu đã đủ làm mô hình 7B mất 26--53\pp{} Tiếp theo, khoảng cách giữa truy xuất từ vựng và oracle là lớn \cite{jimenez2024swebench,wang2025coderagbench}, và khi đủ ngân sách thì đưa toàn bộ ngữ cảnh vượt truy xuất \cite{li2024ragorlc,xu2024retrieval}. Cuối cùng, hồi tưởng ngữ nghĩa trên mã tổng hợp suy giảm mạnh ở mô hình nhỏ, như Štorek và cộng sự đã báo cáo \cite{storek2026}.
+
+\textbf{Những điểm khác biệt và giải thích.} Kết quả của chúng tôi khác các nghiên cứu trước ở ba điểm. Điểm thứ nhất là chữ U \cite{liu2024lost} không phải hồ sơ mặc định: họ Qwen2.5-Coder ưu tiên vị trí đầu một cách ổn định, phù hợp hơn với các báo cáo về primacy \cite{guo2024serial}, còn chữ U chỉ xuất hiện ở qwen3.5-9B khi ngữ cảnh dài 16K. Điểm thứ hai là hai mô hình lớn trên mã thật không có mức giữa thấp đến 32K, khác với báo cáo của Štorek và cộng sự trên SemTrace. Lý do khả dĩ là tác vụ trên mã thật ít phụ thuộc vào hồi tưởng ngữ nghĩa, như chính các tác giả ghi nhận với CRUXEval, và phần độn ở S2 là mã khác chứ không cùng cấu trúc. Điểm thứ ba là dựng ngữ cảnh theo đồ thị tăng độ bao phủ nhưng không tăng độ chính xác, trong khi RepoGraph báo cáo lợi ích rõ trên SWE-bench Lite. Hai kết quả không mâu thuẫn trực tiếp: RepoGraph cung cấp đồ thị cho agent trong quy trình sửa lỗi nhiều bước, còn chúng tôi đo hỏi đáp một lượt dưới ngân sách cố định, với 64 câu trên một repository; trong thiết lập này, phần $g$ cao của BM25 bù cho phần $a$ thấp.
+
+\textbf{Đối chiếu với các cách tiếp cận.} Chúng tôi đã đánh giá trực tiếp ba họ cách tiếp cận dựng ngữ cảnh: cắt theo thứ tự (đường cơ sở ngây thơ), truy xuất từ vựng (BM25, đường cơ sở chuẩn của SWE-bench) và dựng theo đồ thị phụ thuộc (DGC, đại diện cho nhóm phương pháp như RepoGraph), cùng hai cận tham chiếu là oracle theo vết và cả repository. Trong ba họ khác, định tuyến giữa RAG và ngữ cảnh dài (Self-Route \cite{li2024ragorlc}) mới được mô phỏng trên nhật ký sẵn có (Mục~\ref{sec:rq5}), còn nén theo độ hỗn loạn có điều kiện (LongCodeZip \cite{shi2025longcodezip}) và hiệu chỉnh chú ý theo vị trí \cite{hsieh2024found} chưa được chạy trên benchmark của chúng tôi. Dữ liệu hiện có cho phép đưa ra dự đoán kiểm chứng được cho từng họ. Hiệu chỉnh vị trí được dự đoán sẽ giúp mô hình có chữ U như qwen3.5-9B ở 16K, nhưng ít giúp mô hình bị nhiễu làm hỏng ở mọi vị trí như Qwen2.5-Coder-7B. Self-Route được dự đoán sẽ hiệu quả với mô hình biết từ chối như bản 14B, và kém với mô hình hay đoán như bản 7B. Mô phỏng đồng hướng với dự đoán (định tuyến đạt 15 trên 23 mục mà 14B giải được khi đủ ngữ cảnh, nhưng chỉ 1 trên 10 với 7B), và cho thấy ngay cả ở 14B, các mục mô hình không từ chối làm mất 8 trên 23 mục. Nén ngữ cảnh được dự đoán sẽ có lợi nhất cho mô hình nhỏ, nơi loại bỏ nhiễu khôi phục được $u$. Kiểm tra các dự đoán này là hướng phát triển trực tiếp của bài (Mục~\ref{sec:conclusion}).
+
+\subsection{Hướng dẫn dựng ngữ cảnh cho kỹ sư}
+Bảng~\ref{tab:guide} tóm tắt các khuyến nghị mà dữ liệu hỗ trợ, kèm phạm vi bằng chứng.
+
+\begin{table}[t]
+\caption{Hướng dẫn dựng ngữ cảnh theo điều kiện và bằng chứng hỗ trợ.}\label{tab:guide}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.700\hsize\raggedright\arraybackslash}X >{\hsize=1.300\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Điều kiện & Khuyến nghị (bằng chứng) \\
+\midrule
+Toàn bộ mã cần thiết vừa cửa sổ, mô hình mạnh & Đưa toàn bộ; cả repository 26K cho 98--100\% (S3); chi phí khoảng 4 lần BM25 ở 4K. \\
+Ngân sách nhỏ hơn lượng mã liên quan & Chọn lọc có xếp hạng thay vì cắt: $+33$ đến $+50\pp$ (S3). Mở rộng đồ thị không thêm độ chính xác trong ablation. \\
+Mô hình biết từ chối khi thiếu bằng chứng & Dùng tín hiệu từ chối để truy xuất thêm (14B từ chối 60\% khi $a=0$; S4). Không áp dụng cho 7B (đoán sai 58\%). \\
+Mô hình nhỏ, nhiều mã kèm & Loại nhiễu, giữ tập phụ thuộc tối thiểu (C3: 62--74\% so với 0--32\% khi có nhiễu; P, S5). Không dựa vào sắp xếp lại (C2: 0--26\%). Nếu phải giữ nhiễu, đặt mã cần thiết ở đầu với họ Qwen2.5-Coder ($E=-18\pp$). \\
+Mô hình có mức giữa thấp (chữ U) & Sắp xếp lại khối cần thiết ra đầu hoặc cuối (qwen3.5-9B ở 16K: 78\% $\to$ 98\%; S5). \\
+Mọi mô hình mới & Đo hồ sơ $E$, $D$ trước khi chọn bố cục: hồ sơ khác nhau giữa các mô hình đã đo (S4, S5, S2). \\
+Ngữ cảnh trên 32K, nhiều repository, agent nhiều bước & Chưa khảo sát. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Chi phí.} Ở S3, cả repository dùng 26,3K token mỗi câu so với 5,1K của BM25 ở 4K (Sonnet: 0,108 so với 0,025 USD). Ở P, C3 giảm token vào từ 3\,714 xuống 351 và tăng độ chính xác. Chi phí của bước truy xuất và phân tích tĩnh không được đo.
+
+\textbf{Điều gì sẽ làm thay đổi kết luận.} Nếu sau khi hiệu chỉnh độ khó để qwen3.5-9B đạt khoảng 60--70\% ở C0 mà qwen3.5-9B cũng có $E<0$, thì ưu thế vị trí đầu không phải đặc tính riêng của Qwen2.5-Coder. Cách đọc ``hai nút thắt'' chưa được kiểm tra trên cùng một mô hình: muốn kiểm tra, phải đo cùng một mô hình qua cả hai loại thao tác; hai phép kiểm tra trực tiếp là chạy Qwen2.5-Coder-7B và 14B với các chiến lược chọn lọc của S3, và chạy các mô hình của S3 với nhiễu kiểu S1.
+
+\subsection{Các mối đe dọa đến hiệu lực}
+\textbf{Hiệu lực bên trong.} Mỗi ô ở S1, P, S2, S4 và S5 chỉ chạy một lần ở nhiệt độ 0, trong khi V8 cho thấy 17--30\% mục có thể đổi kết quả khi lời nhắc giống hệt hoặc chỉ khác thứ tự. Với 40--60 mục mỗi lần chạy, độ mạnh thống kê cho các hiệu ứng cỡ 15 điểm phần trăm chỉ khoảng 0,4--0,6 (Mục~\ref{sec:stats}). Chúng tôi giảm rủi ro này bằng cách chỉ đưa ra kết luận mạnh khi kết quả lặp lại ở nhiều lần chạy; các so sánh trong một lần chạy với ít cặp bất đồng nên được đọc thận trọng. Cắt cụt đầu ra (V7) ở mô hình 7B phụ thuộc điều kiện và làm thấp điểm ở các điều kiện có nhiễu. Về nhãn phân tích, chỉ S1 (hai so sánh), S3 (sáu giả thuyết) và S4 (H1--H4) là ghi trước; phân tích gộp, phân tích gộp ô của S2 và mọi phân tích của P và S5 là thăm dò hoặc post hoc. Bộ phân tích đầu ra của S1 được sửa sau khi xem dữ liệu (V2, V5), dù việc chấm lại áp dụng đồng đều cho mọi điều kiện. Việc loại P khỏi phép gộp $D$ ban đầu được quyết định sau khi xem dữ liệu; nay chúng tôi báo cáo phân tích có P là phân tích chính và phân tích không có P là phân tích độ nhạy. Bộ chấm của S3 đã được kiểm tra tự động, bằng LLM và hai lần bởi hai người duyệt độc lập. Vòng thứ nhất (40 bản ghi, đồng ý 40/40, $\kappa=1{,}0$) là bằng chứng yếu: các bản ghi bộ chấm cho Sai và Đúng xếp xen kẽ, nên kết luận đã ẩn của bộ chấm có thể đoán từ thứ tự dòng, và 19 trong 20 bản ghi ``Sai'' là câu mô hình từ chối chứ không phải giá trị sai. Vòng thứ hai lấy 40 bản ghi mới, 28 bản ghi bộ chấm cho Sai (8 câu chọn nhầm nhiễu, 10 giá trị cụ thể sai, 2 định dạng lạ, 8 thiếu bằng chứng) và 12 bản ghi cho Đúng, xáo trộn thứ tự riêng cho từng người duyệt; phiếu không có cột kết luận của bộ chấm, và nhóm trưởng gửi riêng phiếu cho từng người. Tuy vậy, phiếu có cột đáp án do bộ phân tích trích ra đặt cạnh đáp án đúng, nên người duyệt có thể suy ra kết luận của bộ chấm; dù vậy cả hai người vẫn chấm khác bộ chấm ở hai bản ghi. Hai người duyệt đồng ý với nhau ở 39/40 bản ghi ($\kappa=0{,}95$, khoảng tin cậy bootstrap 95\% từ 0,82 đến 1,00) và với bộ chấm ở 38/40 và 37/40 ($\kappa=0{,}89$ và $0{,}83$). Cả hai cùng chấm Đúng hai bản ghi mà bộ chấm cho Sai: ở mỗi bản ghi, mô hình ghi một giá trị sai rồi tự sửa thành giá trị đúng trong khối JSON thứ hai, còn bộ chấm đọc khối đầu tiên. Vì vậy bộ chấm có thể làm $u$ thấp đi ở các câu mô hình tự sửa; rà toàn bộ nhật ký S3 cho thấy 14 trong 2{.}112 bản ghi của Sonnet (0,66\%) rơi vào trường hợp này, đều ở câu L1-10, và Haiku không có ca nào. Nếu chấm theo khối cuối, mỗi ô bị ảnh hưởng tăng nhiều nhất 1/64 câu và không giả thuyết ghi trước nào đổi kết luận: với S3-H2a (Sonnet), độ chính xác khi đủ bằng chứng thành 95,7\% so với 100\%, khoảng tin cậy 90\% của hiệu ($-7{,}1$ đến $-1{,}4$ đ.p.t.) vẫn không nằm trọn trong ngưỡng $\pm5$ đ.p.t. Hai người duyệt điền phiếu trên bảng tính của mình; bản xuất được lưu nguyên trong kho kèm mã băm SHA-256. Câu trả lời null được chấm Sai kể cả khi phần giải thích chứa đúng giá trị; lựa chọn này giữ $u$ ở mức thận trọng. Các mô hình Claude được chạy qua một CLI có khung lời nhắc riêng và không cho phép đặt nhiệt độ, nên kết quả của chúng bao gồm cả ảnh hưởng của khung này. Về rò rỉ dữ liệu, toolz là thư viện công khai; đổi tên (V3) làm tỷ lệ đoán đúng khi không có mã giảm từ 66\% xuống 5\% nhưng không loại trừ việc mô hình đã gặp mã gốc. S3 dùng repository viết tay, ít khả năng nằm trong dữ liệu huấn luyện, nhưng điều này không kiểm chứng được.
+
+\textbf{Hiệu lực cấu trúc.} Khả dụng $a$ ở S3 được đo bằng gold viết tay, tập này thiếu đơn vị ở các câu nhiều tầng (V4), và bằng gold theo vết, tập này tính cả mã chỉ được thực thi kèm theo (ở L4, trung bình 75 đơn vị được thực thi so với 12 đơn vị gold viết tay) và không có vết cho 20 câu; hai định nghĩa vì vậy lệch theo hai chiều ngược nhau. Chúng không khớp ở 73 trên 352 cặp câu--ngân sách, trong đó 70 cặp gold viết tay coi là đủ còn vết coi là thiếu; ở L4, gold viết tay quá nhỏ (Bảng~\ref{tab:s3l4}), nên $a$ bị ước lượng quá cao và $u$ quá thấp ở mức này. Theo cả hai định nghĩa, $g$ vẫn cao, nên phân rã ở Bảng~\ref{tab:s3d} là gần đúng. Việc một tập có đủ hay không mới chỉ được kiểm tra bằng hai mô hình được đánh giá, và gold do chính người soạn câu hỏi viết; còn thiếu kiểm tra bằng một mô hình khác và một người khác. Các câu đủ bằng chứng khác nhau giữa các chiến lược và nghiêng về câu dễ, nên $u$ được so sánh trên tập con chung và theo mức câu hỏi. Bản thân vết thực thi cũng chỉ phủ các đường mà đầu vào cụ thể đi qua; TraceEval \cite{li2026traceeval} cũng nêu giới hạn này cho đồ thị gọi theo vết của họ. qwen3.5-9B gần mức trần ở 4K, điều này giới hạn những gì hồ sơ vị trí của nó có thể cho thấy. Biến cố $V$ trong phân rã là nhị phân, nên không phân biệt được trường hợp thiếu một phần nhỏ với thiếu phần lớn bằng chứng, dù độ chính xác phụ thuộc vào tỷ lệ này (Bảng~\ref{tab:s3cover}). Hàm tổng hợp chỉ gồm cộng, trừ hằng số và nhánh, chưa đại diện cho độ phức tạp của mã thật; trên loại mã này bao đóng tĩnh trùng tập cần thiết, nên kết quả của C3 là cận trên. Bộ mục S2 được chọn theo khả năng giải của DeepSeek, nên độ chính xác oracle của DeepSeek (93,8\%) và so sánh giữa DeepSeek với Qwen3.6-27B thiên về phía DeepSeek; S2 chỉ được dùng để so sánh vị trí trong cùng một mô hình. Năm lần chạy được gộp có bộ sinh, lời nhắc và giới hạn đầu ra khác nhau; $I^2=0\%$ của $E$ cho thấy hiệu ứng vững trước các khác biệt này, nhưng phép gộp vẫn là post hoc.
+
+\textbf{Hiệu lực bên ngoài.} Mọi nghiên cứu dùng Python. Hạn chế đáng kể nhất về khái quát hóa là các mô hình mở đều thuộc dòng Qwen (Qwen2.5-Coder, qwen3.5, Qwen3.6), có kích thước tối đa 14B khi chạy cục bộ và được lượng tử hóa 4 bit; vì vậy, việc ưu thế vị trí đầu có phải là đặc tính của họ Qwen2.5-Coder hay không chưa thể quyết định được từ một họ có $E<0$ và một mô hình đối chứng gần mức trần, và cần được kiểm tra trên các họ khác như Llama hay DeepSeek-Coder. Các mô hình chạy qua API (DeepSeek-V4-Flash, Qwen3.6-27B, Claude) không cho biết cấu hình suy luận. Độ dài tối đa 32K là nhỏ so với cửa sổ hiện nay và chưa tới vùng mà LongCodeU, LongCodeBench báo cáo suy giảm mạnh. S3 có một repository với 64 câu (khoảng tin cậy khoảng $\pm10$--$12\pp$) và hai mô hình cùng họ, chạy qua một CLI có lời nhắc hệ thống riêng. Kết luận ``hai nút thắt'' so sánh các nghiên cứu khác nhau cùng lúc về mô hình, cách thao tác ngữ cảnh và loại mã: nút thắt khả dụng chỉ được quan sát với mô hình thương mại lớn ở S3, nút thắt sử dụng chỉ với mô hình mở 7B--14B khi chèn nhiễu cùng cấu trúc. Hai cách kiểm chứng trực tiếp là chạy Qwen2.5-Coder-7B và 14B với các chiến lược chọn lọc của S3, và chạy mô hình của S3 với nhiễu kiểu S1. Truy xuất bằng nhúng, nén ngữ cảnh và hiệu chỉnh chú ý chưa được chạy.
+
+
+%% ====================================================================
+\section{Kết luận}\label{sec:conclusion}
+Bài báo xuất phát từ một câu hỏi thực tế: khi một LLM trả lời sai câu hỏi về mã nguồn, lỗi nằm ở việc bằng chứng không được đưa vào ngữ cảnh hay ở việc mô hình không sử dụng được bằng chứng đã có. Để trả lời, chúng tôi xây dựng một giao thức đo dựa trên thực thi, tách độ chính xác thành khả dụng và sử dụng, kèm tám kiểm soát hiệu lực đo, và áp dụng giao thức cho năm nghiên cứu cùng một lần chạy lặp do các thành viên khác nhau thực hiện độc lập.
+
+Kết quả cho thấy hai nút thắt xuất hiện trong hai bối cảnh khác nhau. Với các mô hình lớn ở cấp repository, nút thắt chủ yếu là khả dụng: khi mã cần thiết đã có mặt, cả hai mô hình dùng được nó ở gần như mọi câu; chọn lọc có xếp hạng vượt xa việc cắt ngữ cảnh, và xếp hạng là thành phần quyết định của bộ dựng ngữ cảnh. Tăng độ bao phủ bằng đồ thị phụ thuộc không làm tăng độ chính xác, vì BM25 đúng nhiều hơn khi bao phủ chưa đủ. Ở các câu luồng dữ liệu nhiều tầng, chính gold viết tay của chúng tôi chưa đủ, nên điều ban đầu trông như không dùng được bằng chứng thực ra là thiếu bằng chứng; cần kiểm tra tập gold trước khi đọc giá trị sử dụng từ nó. Với các mô hình nhỏ, nút thắt là sử dụng: mã gây nhiễu có cấu trúc giống mã cần thiết làm mô hình 7B mất phần lớn năng lực dù bằng chứng luôn có mặt, và chỉ việc thu gọn ngữ cảnh mới khôi phục được (trên mã tổng hợp, nơi việc thu gọn là chính xác), còn sắp xếp lại vị trí thì không. Vì hai bối cảnh khác nhau cả về mô hình lẫn cách thao tác ngữ cảnh, đây là mô tả hai tình huống đã đo chứ chưa phải quy luật theo quy mô. Ưu thế của vị trí đầu ở họ Qwen2.5-Coder lặp lại ổn định qua năm lần chạy và vẫn giữ ở bản 14B, nên nó không đổi chiều theo quy mô trong họ này; qwen3.5-9B chỉ có dạng chữ U khi ngữ cảnh dài ra, nhưng mô hình này gần mức trần, nên việc ưu thế đó có phải là đặc tính của họ mô hình hay không vẫn còn để ngỏ. Khi thiếu bằng chứng, mô hình 14B phần lớn từ chối trả lời còn mô hình 7B phần lớn đoán sai, một khác biệt quyết định việc có thể dựa vào tín hiệu từ chối để truy xuất thêm hay không. Cuối cùng, bốn nguồn sai lệch đo, gồm nội dung độn thay đổi theo vị trí, lỗi bộ phân tích đầu ra, cắt cụt đầu ra và tính không tất định, đều đủ lớn để làm sai kết luận nếu không được kiểm soát.
+Đối chiếu với các nghiên cứu tiên tiến, kết quả của chúng tôi nhất quán về sự suy giảm của mô hình nhỏ ở độ dài ngắn, về khoảng cách lớn giữa truy xuất từ vựng và oracle, và về lợi thế của ngữ cảnh đầy đủ khi đủ tài nguyên. Điểm khác biệt là đường cong chữ U không phải hồ sơ vị trí phổ quát, và lợi ích của dựng ngữ cảnh theo đồ thị trong thiết lập hỏi đáp một lượt dừng ở mức tăng khả dụng. Thông điệp chung cho cộng đồng là một con số độ chính xác không đủ để đánh giá cách dựng ngữ cảnh: cần biết bằng chứng có mặt hay không, mô hình có dùng được hay không, và kết quả có lặp lại khi đo lại hay không.
+
+\textbf{Hướng phát triển.} Hướng trực tiếp nhất là chạy các cách tiếp cận tiên tiến chưa được đánh giá, gồm LongCodeZip và hiệu chỉnh chú ý theo vị trí, cùng một bộ định tuyến Self-Route chạy thật dùng tín hiệu tin cậy ngoài việc từ chối, trên SemTrace-Dep và \texttt{frostline} để kiểm tra các dự đoán ở Mục~\ref{sec:sota}. Hạn chế lớn nhất về khái quát hóa cần được giải quyết bằng cách thêm ít nhất hai họ mô hình ngoài dòng Qwen và mở rộng thang quy mô S4 lên Qwen2.5-Coder-32B, chạy cùng bộ mục ở cả chế độ suy luận từng bước và trả lời trực tiếp để tách họ mô hình khỏi chế độ trả lời. Để kiểm tra ``hai nút thắt'', cần đo cùng một mô hình qua cả hai loại thao tác, gồm chọn lọc theo ngân sách và chèn nhiễu cùng cấu trúc. Về đo lường, việc đầu tiên là dựng lại gold của các câu L4: bắt đầu từ các đơn vị được thực thi, bỏ từng đơn vị một và giữ lại những đơn vị mà khi thiếu thì mô hình trả lời sai, dùng ít nhất một mô hình khác các mô hình được đánh giá và một người kiểm tra không tham gia viết \texttt{frostline}; sau đó tính lại $a$, $u$ và $g$. Cũng cần hiệu chỉnh độ khó cho qwen3.5-9B để mô hình này không ở gần mức trần, và lặp mỗi ô ít nhất hai lần để ước lượng trực tiếp tính không tất định. Xa hơn, giao thức cần được mở rộng đến ngữ cảnh 128K token, nhiều repository và các agent nhiều bước, nơi việc dựng ngữ cảnh diễn ra lặp đi lặp lại.
+
+\section*{Tính sẵn có của dữ liệu}
+Mã, dữ liệu và nhật ký thô của mọi lần chạy có tại \url{https://github.com/NgTienLuyen/it5440-5kh-context-use}, kèm ba thành phần dùng lại được: benchmark \texttt{ccbench} với repository \texttt{frostline}, bộ sinh SemTrace-Dep với kiểm soát V1 và điều khiển khả dụng, và một script tính hồ sơ vị trí ($E$, $D$, $R$) của một mô hình từ khoảng 50 mục; bản v1.0 của mã, dữ liệu và nhật ký được lưu trữ trên Zenodo (DOI 10.5281/zenodo.25443389, \url{https://doi.org/10.5281/zenodo.25443389}).
+
+\section*{Đóng góp của tác giả}
+Nguyễn Tiến Luyện: lên ý tưởng, phương pháp, phần mềm, phân tích, thực nghiệm (S1, phân tích P), quản lý dữ liệu, viết bản thảo, trực quan hóa, điều phối. Nguyễn Ngọc Tuấn: thực nghiệm và phần mềm (S3). Vũ Ngọc Vinh: thực nghiệm và phần mềm (S2). Lattana Aphixay: thực nghiệm (P, S5), tài liệu tham khảo. Nguyễn Văn Hiếu: thực nghiệm và phần mềm (S4). Nguyễn Đức Thịnh: kiểm chứng (người duyệt độc lập bộ chấm S3), rà soát bản thảo. Trần Thanh Lâm: kiểm chứng (người duyệt độc lập bộ chấm S3; tái lập toàn bộ số liệu từ nhật ký thô). Huỳnh Quyết Thắng: hướng dẫn.
+
+\section*{Sử dụng công cụ AI}
+Claude Code (Anthropic) được dùng để hỗ trợ đọc tài liệu, viết mã phân tích, soạn thảo và dịch; công cụ này cũng đề xuất một phần khung phân tích, câu hỏi nghiên cứu và đóng góp, được nhóm tác giả xem xét và chỉnh sửa. Mọi số liệu trong bài được sinh lại từ nhật ký thô bằng \texttt{analysis/run\_all.py}. Người kiểm tra nội dung có hỗ trợ của AI: Nguyễn Tiến Luyện; Vũ Ngọc Vinh kiểm tra thêm bản hội nghị.
+
+\clearpage
+\bibliographystyle{ieeetr}
+\bibliography{refs_khung}
+\clearpage
+\appendices
+\section{Bảng bổ sung}\label{app:tables}
+Phụ lục này gồm các bảng chi tiết được dẫn trong Mục~\ref{sec:results}: so sánh ghép cặp, ablation và kết quả theo mức câu hỏi của S3; so sánh ghép cặp của S1; và kết quả đầy đủ của P.
+
+\begin{table}[H]
+\caption{S3: so sánh ghép cặp theo câu (đ.p.t.; bootstrap 95\%; McNemar chính xác). Với hai nhóm đầu, họ 16 phép được hiệu chỉnh Holm.}\label{tab:s3c}
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\columnwidth}{!}{\input{tab_s3c.tex}}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: ablation của DGC ở 4K, hiệu số (ablation $-$ DGC đầy đủ; đ.p.t.).}\label{tab:s3a}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{\input{tab_s3a.tex}}
+\end{table}
+
+\begin{table}[H]
+\caption{S3: độ chính xác (\%) theo mức câu hỏi.}\label{tab:s3l}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tab_s3l.tex}
+\end{table}
+
+\begin{table}[H]
+\caption{S1: so sánh ghép cặp theo mục (số mục chỉ vế trái / chỉ vế phải đúng; McNemar chính xác).}\label{tab:s1c}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tab_s1c.tex}}
+\end{table}
+
+\begin{table}[H]
+\caption{P: độ chính xác theo điều kiện (50 mục). $R$: tỷ lệ giữ lại trong 34 mục đúng ở C0; Token: token vào trung bình; Cắt: số phản hồi chạm giới hạn 2\,048 token.}\label{tab:p}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\input{tab_p.tex}
+\end{table}
+
+\begin{table}[H]
+\caption{P: so sánh ghép cặp theo mục (chỉ vế trái / chỉ vế phải đúng; McNemar chính xác; thăm dò, chưa hiệu chỉnh).}\label{tab:pc}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tab_pc.tex}
+\end{table}
+\end{document}

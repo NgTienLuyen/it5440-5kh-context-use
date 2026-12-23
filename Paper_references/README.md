@@ -1,10 +1,10 @@
 # Paper_references
 
-Bản PDF của các tài liệu tham khảo nhóm đã đọc và sử dụng. Số trong tên file trùng với số thứ tự của danh mục Tài liệu tham khảo trong báo cáo (`Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf`), theo chuẩn IEEE. Thông tin xuất bản được đối chiếu với Crossref, OpenReview, PMLR và arXiv ngày 14/12/2026.
+Bản PDF của các tài liệu tham khảo nhóm đã đọc và sử dụng. Số trong tên file trùng với số thứ tự của danh mục Tài liệu tham khảo trong báo cáo (`Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf`), theo chuẩn IEEE. Thông tin xuất bản được đối chiếu với Crossref, OpenReview, PMLR và arXiv ngày 14/12/2026; mục [53] được thêm ngày 23/12/2026 theo gợi ý của giảng viên, không đến từ các lượt tìm trong `search_log/`.
 
 Chỉ những bản được phép đọc tự do (arXiv, OpenReview, ACL Anthology, PLoS, bản tác giả) được lưu ở đây. Sách và bài báo thuộc bản quyền nhà xuất bản không được đưa lên repo công khai; xem chúng qua DOI.
 
-## Tài liệu trích trong báo cáo (52 mục)
+## Tài liệu trích trong báo cáo (53 mục)
 
 | Số | Tác giả | Tên bài | Nơi đăng | DOI / liên kết | Trong thư mục |
 |---|---|---|---|---|---|
@@ -60,6 +60,7 @@ Chỉ những bản được phép đọc tự do (arXiv, OpenReview, ACL Anthol
 | [50] | Cohen | A Coefficient of Agreement for Nominal Scales | Educ. Psychol. Meas., 1960 | [10.1177/001316446002000104](https://doi.org/10.1177/001316446002000104) | chỉ giữ ở máy (bản nhà xuất bản) |
 | [51] | Higgins et al. | Quantifying Heterogeneity in a Meta-Analysis | Statist. Med., 2002 | [10.1002/sim.1186](https://doi.org/10.1002/sim.1186) | chỉ giữ ở máy (bản nhà xuất bản) |
 | [52] | Hui et al. | Qwen2.5-Coder Technical Report | arXiv, 2024 | [10.48550/arXiv.2409.12186](https://doi.org/10.48550/arXiv.2409.12186) | có PDF |
+| [53] | Li et al. | ContextBench: A Benchmark for Context Retrieval in Coding Agents | arXiv, 2026 | [10.48550/arXiv.2602.05892](https://doi.org/10.48550/arXiv.2602.05892) | chỉ có liên kết; chưa thành viên nào đọc toàn văn |
 
 ## Tài liệu chỉ trích trong bài báo
 
