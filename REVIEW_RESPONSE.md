@@ -51,4 +51,6 @@ Trạng thái: **xong**, **một phần** (nêu rõ phần còn lại), **chưa 
 | Slide bảo vệ khoảng 20 trang chính, ghi người trình bày | 25 trang chính (kể cả bìa, mục lục, cảm ơn), 28 trang phụ lục; người trình bày ghi "dự kiến" ở slide 3 | [`Slide/`](Slide) | một phần: nhóm chốt người trình bày |
 | Dựng lại gold L4; các lần chạy mới | Để sau học phần | [`Research/`](Research) | chưa làm |
 
+**Phiên bản cuối:** tag `IT5440-FINAL-20261223`, gắn ngày 24/12/2026; tên tag lấy theo thông báo của học phần. Khi gắn tag, `CONTRIBUTIONS.md` chưa được các thành viên xác nhận, và chưa có nhật ký chạy lại do Trần Thanh Lâm tự chạy.
+
 Không có lần chạy mô hình mới nào ở lần 3. Mọi số liệu mới được tính từ nhật ký thô đã có. Bài báo chưa nộp ở nơi nào.

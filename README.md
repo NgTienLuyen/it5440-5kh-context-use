@@ -9,6 +9,8 @@ Giảng viên hướng dẫn: PGS. TS. Huỳnh Quyết Thắng.
 
 **Đọc nhanh:** [báo cáo tiểu luận (PDF)](Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf) · [slide bảo vệ (PDF)](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pdf) · [bài báo IEEE](Paper_publish/main_ieee.pdf) · [bản hội nghị](Paper_publish/main_conference_ieee.pdf) · [bảng bằng chứng](Evidence/README.md) · [trả lời góp ý](REVIEW_RESPONSE.md) · [thư giải trình lần 2 (PDF)](Report/GiaiTrinh_Lan2_5KH_KHMT2.pdf) · [cài đặt](INSTALL.md) · [tái lập](REPRODUCE.md)
 
+**Bản nộp cuối:** tag `IT5440-FINAL-20261223` (gắn ngày 24/12/2026). Bản nộp lần 2: tag `IT5440-R3-20261220`.
+
 Bản lưu trữ v1.0 của mã, dữ liệu và nhật ký (thư mục `Code/`, README, LICENSE; commit `ae7edb5`, ngày 20/12/2026) trên Zenodo: [doi.org/10.5281/zenodo.25443389](https://doi.org/10.5281/zenodo.25443389). Bản đó có trước lần sửa kết luận về câu L4 ngày 23/12/2026; kho này là bản mới hơn.
 
 ---
