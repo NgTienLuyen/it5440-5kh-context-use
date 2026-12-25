@@ -7,7 +7,7 @@ Kho của nhóm KHMT 2 (lớp Khoa học máy tính CH2026B) cho tiểu luận h
 Đề tài 5-KH, Chương 13: *Mô hình ngôn ngữ lớn cho hiểu mã nguồn và phân tích chương trình*.
 Giảng viên hướng dẫn: PGS. TS. Huỳnh Quyết Thắng.
 
-**Đọc nhanh:** [báo cáo tiểu luận (PDF)](Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf) · [slide bảo vệ (PDF)](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pdf) · [bài báo IEEE](Paper_publish/main_ieee.pdf) · [bản hội nghị](Paper_publish/main_conference_ieee.pdf) · [bảng bằng chứng](Evidence/README.md) · [trả lời góp ý](REVIEW_RESPONSE.md) · [thư giải trình lần 2 (PDF)](Report/GiaiTrinh_Lan2_5KH_KHMT2.pdf) · [cài đặt](INSTALL.md) · [tái lập](REPRODUCE.md)
+**Đọc nhanh:** [báo cáo tiểu luận (PDF)](Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf) · [slide bảo vệ (PDF)](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_BanMoi.pdf) · [bài báo IEEE](Paper_publish/main_ieee.pdf) · [bản hội nghị](Paper_publish/main_conference_ieee.pdf) · [bảng bằng chứng](Evidence/README.md) · [trả lời góp ý](REVIEW_RESPONSE.md) · [thư giải trình lần 2 (PDF)](Report/GiaiTrinh_Lan2_5KH_KHMT2.pdf) · [cài đặt](INSTALL.md) · [tái lập](REPRODUCE.md)
 
 **Bản nộp cuối:** tag `IT5440-FINAL-20261223` (gắn ngày 24/12/2026). Bản nộp lần 2: tag `IT5440-R3-20261220`.
 
@@ -211,7 +211,8 @@ Các nghiên cứu do các thành viên khác nhau thực hiện độc lập, t
 | Bài báo tiếng Việt | [`Paper_publish/paper_khung_vi.pdf`](Paper_publish/paper_khung_vi.pdf) |
 | Mã nguồn LaTeX của các bản bài báo, kèm hướng dẫn biên dịch | [`Paper_publish/latex/`](Paper_publish/latex) |
 | Báo cáo tiểu luận cuối kỳ | [PDF](Report/BaoCaoTieuLuan_5KH_KHMT2_final.pdf), [DOCX](Report/BaoCaoTieuLuan_5KH_KHMT2_final.docx) |
-| Slide bảo vệ | [PDF](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pdf), [PPTX](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pptx) |
+| Slide bảo vệ, bản trình bày ngày 26/12/2026 (thiết kế lại sau tag, thêm biểu đồ) | [PDF](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_BanMoi.pdf), [PPTX](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_BanMoi.pptx) |
+| Slide bảo vệ, bản nộp trong tag `IT5440-FINAL-20261223` | [PDF](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pdf), [PPTX](Slide/Slide_BaoVe_IT5440_5KH_KHMT2_final.pptx) |
 | Slide báo cáo tiến độ lần 1 và lần 2 | [`Slide/`](Slide) |
 | Thư giải trình chỉnh sửa | Lần 1: [PDF](Report/GiaiTrinh_ChinhSua_theo_NhanXet_5KH_KHMT2.pdf); lần 2: [PDF](Report/GiaiTrinh_Lan2_5KH_KHMT2.pdf); tóm tắt cả ba lần: [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
 | Bảng bằng chứng: khẳng định, bảng/hình, dữ liệu, chương trình, trạng thái | [`Evidence/`](Evidence) |
@@ -253,7 +254,7 @@ Kiểm tra trên dữ liệu của nhóm: chạy `position_profile.py` trên hai
 | [`Paper_references/`](Paper_references) | Tài liệu tham khảo nhóm đã dùng |
 | [`Paper_publish/`](Paper_publish) | Bài báo: tiếng Anh mẫu IEEE (`main_ieee.pdf`, 26 trang), bản hội nghị rút gọn (`main_conference_ieee.pdf`, 12 trang) kèm `appendix_online.pdf`, bản ẩn danh (`main_conference_ieee_anon.pdf`, `appendix_online_anon.pdf`), mẫu Springer Nature (`main_springer.pdf`, 39 trang), tiếng Việt (`paper_khung_vi.pdf`, 25 trang); `latex/`: mã nguồn .tex, .bib, bảng, hình |
 | [`Report/`](Report) | Báo cáo tiểu luận cuối kỳ (80 trang) và hai thư giải trình |
-| [`Slide/`](Slide) | Slide bảo vệ (25 trang chính, 28 trang phụ lục) và slide báo cáo tiến độ |
+| [`Slide/`](Slide) | Slide bảo vệ bản trình bày (`_BanMoi`: 25 trang chính, 30 trang phụ lục) và bản nộp trong tag (`_final`: 25 trang chính, 28 trang phụ lục); slide báo cáo tiến độ |
 | [`Evidence/`](Evidence) | Bảng truy vết từ khẳng định tới dữ liệu và chương trình, kể cả giả thuyết không được ủng hộ |
 | [`Research/`](Research) | Ma trận tính mới và định hướng nghiên cứu tiếp theo |
 | `INSTALL.md`, `REPRODUCE.md`, `REVIEW_RESPONSE.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md` | Cài đặt, tái lập, trả lời góp ý, đóng góp, sử dụng AI |
